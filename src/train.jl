@@ -318,8 +318,8 @@ function __setreadout(layer::AbstractReservoirTrainableLayer, p::NamedTuple, W)
 end
 
 @generated function __addreadout(
-        layers::NamedTuple{K}, ps::NamedTuple{K}, W, ::Val{S} = Val(false)
-    ) where {K, S}
+        layers::NamedTuple{K}, ps::NamedTuple{K}, W, ::Val{Mode} = Val(:pending)
+    ) where {K, Mode}
     if length(K) == 0
         return :(NamedTuple())
     end
@@ -328,25 +328,29 @@ end
     tailKq = __quote_keys(tailK)
 
     L = fieldtype(layers, 1)
-    trainable = L <: AbstractReservoirTrainableLayer
-    head_val = if S
-        :(getfield(ps, 1))
-    elseif L <: SVMReadout
-        :(__svmreadout_matrix_error())
-    elseif L <: LinearReadout
+    head_val = if L <: SVMReadout
+        Mode === :pending ? :(__svmreadout_matrix_error()) :
+            :(__require_svmreadout_models(getfield(ps, 1)))
+    elseif L <: LinearReadout && Mode !== :custom
         :(__setweight_rt(getfield(ps, 1), W))
-    elseif trainable
+    elseif Mode === :pending && L <: AbstractReservoirTrainableLayer
         :(__setreadout(getfield(layers, 1), getfield(ps, 1), W))
     else
         :(getfield(ps, 1))
     end
 
+    # Keep the chain-wide linear installation when the first fit is built-in.
+    tail_mode = if Mode === :pending && L <: AbstractReservoirTrainableLayer
+        L <: LinearReadout ? :linear : :custom
+    else
+        Mode
+    end
     tail_call = :(
         __addreadout(
             NamedTuple{$tailKq}(Base.tail(layers)),
             NamedTuple{$tailKq}(Base.tail(ps)),
             W,
-            Val($(S || trainable))
+            Val($(QuoteNode(tail_mode)))
         )
     )
 

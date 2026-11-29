@@ -58,6 +58,16 @@ parameterlength(::SVMReadout) = 0
 statelength(::SVMReadout) = 0
 outputsize(ro::SVMReadout, _, ::AbstractRNG) = (ro.out_dims,)
 
+function __require_svmreadout_models(parameters)
+    (parameters isa NamedTuple && haskey(parameters, :models)) || throw(
+        ArgumentError(
+            "SVMReadout has no fitted models; train it with a LIBSVM objective " *
+                "(e.g. `LIBSVM.EpsilonSVR()`) first."
+        )
+    )
+    return parameters
+end
+
 # NOTE: forward for SVMReadout will be defined in the LIBSVM extension,
 # because it calls LIBSVM.predict.
 
