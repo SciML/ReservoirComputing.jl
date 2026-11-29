@@ -586,6 +586,20 @@ begin
         @test iszero(only(second_output))
     end
 
+    @testset "ResESNCell preserves the sign of an unsigned dot product" begin
+        weight = typemax(UInt8)
+        large_input_dim = typemax(Int32) ÷ Int(weight)^2 + 1
+        for input_dim in (1, large_input_dim)
+            cell = ResESNCell(input_dim => 1, sign; alpha = -1, beta = 1)
+            ps = (;
+                input_matrix = fill(weight, 1, input_dim), reservoir_matrix = UInt8[0;;],
+                orthogonal_matrix = Int16[1;;],
+            )
+            (y, _), _ = cell((fill(weight, input_dim), (Int16[0],)), ps, NamedTuple())
+            @test only(y) == 1
+        end
+    end
+
     @testset "ResESNCell uses signed bias with unsigned weights and negative beta" begin
         cell = ResESNCell(1 => 1, identity; alpha = 0, beta = -1, use_bias = true)
         ps = (;
