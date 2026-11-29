@@ -186,16 +186,13 @@ end
 
 function (esn::ESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     T = __cell_eltype((esn.leak_coefficient,), inp, hidden_state, ps.input_matrix, ps.reservoir_matrix)
-    if T <: AbstractFloat && eltype(inp) <: Rational && esn.leak_coefficient isa Union{Rational, AbstractVector{<:Rational}}
-        # Keep the carry coefficient exact before combining it with the floating-point candidate.
-        T = promote_type(eltype(inp), eltype(esn.leak_coefficient))
-    end
     bias = safe_getproperty(ps, Val(:bias))
     win_inp = dense_bias(ps.input_matrix, inp, nothing)
     w_state = dense_bias(ps.reservoir_matrix, hidden_state, bias)
     candidate_h = esn.activation.(win_inp .+ w_state)
     lc = __format_leak(T, esn.leak_coefficient)
-    h_new = __one_minus_leak(T, lc) .* hidden_state .+ lc .* candidate_h
+    carry_coefficient = __one_minus_leak(T, esn.leak_coefficient, lc)
+    h_new = carry_coefficient .* hidden_state .+ lc .* candidate_h
     return (h_new, (h_new,)), st
 end
 
@@ -204,17 +201,12 @@ __concrete_eltype_or_bottom(::Type{T}) where {T} = isconcretetype(T) ? T : Union
 __integer_coefficient(x::Number) = isinteger(x)
 __integer_coefficient(x::AbstractArray) = all(isinteger, x)
 
-__negative_coefficient(x::Number) = x isa Real && x < 0
-__negative_coefficient(x::AbstractArray) = any(__negative_coefficient, x)
-
 function __cell_eltype(coefficients::Tuple, xs::AbstractArray...)
     T = promote_type(map(x -> __concrete_eltype_or_bottom(eltype(x)), xs)...)
     if T === Union{}
         return Float64
     elseif T <: Integer && !all(__integer_coefficient, coefficients)
         return float(T)
-    elseif T <: Unsigned && eltype(first(xs)) <: Signed && any(__negative_coefficient, coefficients)
-        return signed(T)
     end
     return T
 end
@@ -233,6 +225,18 @@ end
 
 function __one_minus_leak(::Type{T}, leak::AbstractArray) where {T <: Number}
     return one(T) .- leak
+end
+
+__one_minus_leak(T, leak, formatted_leak) = __one_minus_leak(T, formatted_leak)
+
+# Subtract before rounding a rational leak, then use the floating-point
+# computation type for the carry product to avoid fixed-width rational overflow.
+function __one_minus_leak(::Type{T}, leak::Rational, _) where {T <: AbstractFloat}
+    return convert(T, one(leak) - leak)
+end
+
+function __one_minus_leak(::Type{T}, leak::AbstractVector{<:Rational}, _) where {T <: AbstractFloat}
+    return reshape(convert.(T, one.(leak) .- leak), :, 1)
 end
 
 function Base.show(io::IO, esn::ESNCell)

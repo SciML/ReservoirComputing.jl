@@ -536,13 +536,23 @@ begin
     @testset "ESNCell preserves a rational carry coefficient with Float32 weights" begin
         leak = 1 - 1 // 2^26
         cell = ESNCell(1 => 1, identity; leak_coefficient = leak)
-        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
-        (y, _), _ = cell(([0 // 1], ([2^26 // 1],)), ps, NamedTuple())
-        @test only(y) === 1.0f0
-
         vector_cell = ESNCell(1 => 1, identity; leak_coefficient = [leak])
-        (vector_y, _), _ = vector_cell(([0 // 1], ([2^26 // 1],)), ps, NamedTuple())
-        @test vector_y == Float32[1;;]
+        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
+        for input in ([0 // 1], Float32[0])
+            (y, _), _ = cell((input, ([2^26 // 1],)), ps, NamedTuple())
+            @test only(y) === 1.0f0
+
+            (vector_y, _), _ = vector_cell((input, ([2^26 // 1],)), ps, NamedTuple())
+            @test vector_y == Float32[1;;]
+            @test eltype(vector_y) === Float32
+        end
+    end
+
+    @testset "ESNCell scales large rational carries in floating-point arithmetic" begin
+        cell = ESNCell(1 => 1, identity; leak_coefficient = 1 // 3)
+        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
+        (y, _), _ = cell(([0 // 1], ([typemax(Int) // 1],)), ps, NamedTuple())
+        @test only(y) === Float32(2 // 3) * Float32(typemax(Int))
     end
 
     @testset "ResESNCell accepts negative scaling with an unsigned reservoir" begin
@@ -553,6 +563,13 @@ begin
         )
         (y, _), _ = cell(([2], ([1],)), ps, NamedTuple())
         @test y == [1]
+        for input in ([0], UInt[0], [-2])
+            @testset "input $input" begin
+                (output, _), _ = cell((input, ([1],)), ps, NamedTuple())
+                @test eltype(output) <: Signed
+                @test only(output) == Int(only(input)) - 1
+            end
+        end
     end
 
     @testset "integer input with fractional leak follows Float32 weights" begin

@@ -110,7 +110,14 @@ function initialparameters(rng::AbstractRNG, esn::ResESNCell)
 end
 
 function (esn::ResESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
-    T = __cell_eltype((esn.alpha, esn.beta), inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
+    operands = (inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
+    T = __cell_eltype((esn.alpha, esn.beta), operands...)
+    if T <: Unsigned && any(x -> eltype(x) <: Signed, operands) && (esn.alpha < 0 || esn.beta < 0)
+        # Widen the state and input so mixed matrix products and the residual sum stay signed.
+        T = widen(signed(T))
+        inp = convert.(T, inp)
+        hidden_state = convert.(T, hidden_state)
+    end
     bias = safe_getproperty(ps, Val(:bias))
     t_alpha = T(esn.alpha)
     t_beta = T(esn.beta)
