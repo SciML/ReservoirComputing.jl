@@ -596,6 +596,26 @@ begin
         @test only(y) == 1
     end
 
+    @testset "ResESNCell preserves integer dot products with floating bias" begin
+        cell = ResESNCell(2 => 1, identity; alpha = -1, beta = 1, use_bias = true)
+        ps = (;
+            input_matrix = [1 -1], reservoir_matrix = UInt8[0;;],
+            orthogonal_matrix = [1;;], bias = Float32[0],
+        )
+        (y, _), _ = cell(([2^24 + 1, 2^24], ([0],)), ps, NamedTuple())
+        @test only(y) === 1.0f0
+    end
+
+    @testset "ResESNCell preserves fractional values in abstract carries" begin
+        cell = ResESNCell(1 => 1, identity; alpha = -1, beta = 1)
+        ps = (;
+            input_matrix = [0;;], reservoir_matrix = UInt8[0;;],
+            orthogonal_matrix = [1;;],
+        )
+        (y, _), _ = cell(([0], (Real[0.5],)), ps, NamedTuple())
+        @test only(y) === -0.5
+    end
+
     @testset "integer input with fractional leak follows Float32 weights" begin
         cell = ESNCell(1 => 1, identity; leak_coefficient = 0.5)
         ps = (; input_matrix = ones(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))

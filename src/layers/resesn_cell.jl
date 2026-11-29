@@ -109,6 +109,15 @@ function initialparameters(rng::AbstractRNG, esn::ResESNCell)
     return ps
 end
 
+__resesn_signed_type(::Type{T}) where {T <: Unsigned} = widen(signed(T))
+__resesn_signed_type(::Type{T}) where {T} = T
+
+function __resesn_signed_operand(::Type{T}, value::Integer) where {T}
+    return convert(__resesn_signed_type(promote_type(T, typeof(value))), value)
+end
+
+__resesn_signed_operand(::Type, value) = value
+
 function (esn::ResESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     operands = (inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
     coefficients = (esn.alpha, esn.beta)
@@ -116,12 +125,14 @@ function (esn::ResESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple
     bias = safe_getproperty(ps, Val(:bias))
     if T <: Integer && (esn.alpha < 0 || esn.beta < 0)
         arithmetic_operands = bias === nothing ? operands : (operands..., bias)
-        if any(x -> eltype(x) <: Signed, arithmetic_operands) && any(x -> eltype(x) <: Unsigned, arithmetic_operands)
-            arithmetic_type = __cell_eltype(coefficients, arithmetic_operands...)
-            T = arithmetic_type <: Unsigned ? widen(signed(arithmetic_type)) : arithmetic_type
-            # Each matrix product needs the wider operand even when the carry was already widened.
-            inp = convert.(T, inp)
-            hidden_state = convert.(T, hidden_state)
+        operand_types = map(eltype, arithmetic_operands)
+        if any(t -> t <: Signed, operand_types) && any(t -> t <: Unsigned, operand_types)
+            integer_types = map(t -> t <: Integer ? __concrete_eltype_or_bottom(t) : Union{}, operand_types)
+            product_type = __resesn_signed_type(promote_type(integer_types...))
+            T = T <: Unsigned ? product_type : T
+            # Widen integer products on every step while preserving fractional operand values.
+            inp = __resesn_signed_operand.(product_type, inp)
+            hidden_state = __resesn_signed_operand.(product_type, hidden_state)
         end
     end
     t_alpha = T(esn.alpha)
