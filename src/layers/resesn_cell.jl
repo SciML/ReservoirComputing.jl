@@ -111,14 +111,19 @@ end
 
 function (esn::ResESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     operands = (inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
-    T = __cell_eltype((esn.alpha, esn.beta), operands...)
-    if T <: Unsigned && any(x -> eltype(x) <: Signed, operands) && (esn.alpha < 0 || esn.beta < 0)
-        # Widen the state and input so mixed matrix products and the residual sum stay signed.
-        T = widen(signed(T))
-        inp = convert.(T, inp)
-        hidden_state = convert.(T, hidden_state)
-    end
+    coefficients = (esn.alpha, esn.beta)
+    T = __cell_eltype(coefficients, operands...)
     bias = safe_getproperty(ps, Val(:bias))
+    if T <: Integer && (esn.alpha < 0 || esn.beta < 0)
+        arithmetic_operands = bias === nothing ? operands : (operands..., bias)
+        if any(x -> eltype(x) <: Signed, arithmetic_operands) && any(x -> eltype(x) <: Unsigned, arithmetic_operands)
+            arithmetic_type = __cell_eltype(coefficients, arithmetic_operands...)
+            T = arithmetic_type <: Unsigned ? widen(signed(arithmetic_type)) : arithmetic_type
+            # Each matrix product needs the wider operand even when the carry was already widened.
+            inp = convert.(T, inp)
+            hidden_state = convert.(T, hidden_state)
+        end
+    end
     t_alpha = T(esn.alpha)
     t_beta = T(esn.beta)
     win_inp = dense_bias(ps.input_matrix, inp, nothing)

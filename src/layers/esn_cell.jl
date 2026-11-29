@@ -235,8 +235,8 @@ function __one_minus_leak(::Type{T}, leak::Rational, _) where {T <: AbstractFloa
     return convert(T, one(leak) - leak)
 end
 
-function __one_minus_leak(::Type{T}, leak::AbstractVector{<:Rational}, _) where {T <: AbstractFloat}
-    return reshape(convert.(T, one.(leak) .- leak), :, 1)
+function __one_minus_leak(::Type{T}, leak::AbstractVector, formatted_leak) where {T <: AbstractFloat}
+    return __one_minus_leak.(T, reshape(leak, :, 1), formatted_leak)
 end
 
 function Base.show(io::IO, esn::ESNCell)
