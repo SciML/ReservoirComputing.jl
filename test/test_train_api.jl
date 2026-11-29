@@ -153,6 +153,35 @@ end
     end
 end
 
+@testset "ridge preserves a downstream linear readout with different dimensions" begin
+    rng = MersenneTwister(42)
+    x = Float32[1 0 0 -1 0 0; 0 1 0 0 -1 0; 0 0 1 0 0 -1]
+    weight = Float32[2 0 0; 0 3 1]
+    downstream_weight = Float32[1 2; -1 1]
+    held_out = Float32[0.25, -0.75, 0.5]
+    rc = ReservoirChain(
+        LinearReadout(3 => 2),
+        LinearReadout(2 => 2; init_weight = (_, _, _) -> downstream_weight)
+    )
+    ps, st = setup(rng, rc)
+    ps2, st2 = train(rc, x, weight * x, ps, st)
+    @test ps2.layer_2.weight ≈ weight
+    @test last(ps2).weight === downstream_weight
+    @test first(rc(held_out, ps2, st2)) ≈ downstream_weight * (weight * held_out)
+
+    expanding_weight = Float32[1 0; 0 1; 1 1]
+    expanded_rc = ReservoirChain(
+        LinearReadout(3 => 2),
+        LinearReadout(2 => 3; init_weight = (_, _, _) -> expanding_weight),
+        LinearReadout(3 => 2)
+    )
+    ps, st = setup(rng, expanded_rc)
+    ps2, st2 = train(expanded_rc, x, weight * x, ps, st)
+    @test ps2.layer_4.weight === expanding_weight
+    @test last(ps2).weight ≈ weight
+    @test first(expanded_rc(held_out, ps2, st2)) ≈ weight * (expanding_weight * (weight * held_out))
+end
+
 @testset "train on a Conceptor checks target rows" begin
     rng = MersenneTwister(78)
     X = rand(rng, Float32, 1, 30)

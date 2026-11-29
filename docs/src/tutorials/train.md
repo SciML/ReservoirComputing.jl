@@ -101,9 +101,13 @@ The columns of `states` and `target_data` are aligned training samples. A
 matrix-valued result must have size `(n_outputs, n_features)` and is installed
 in the first trainable layer of the chain: a standard linear readout, or a
 custom [`ReservoirComputing.AbstractReservoirTrainableLayer`](@ref) whose parameters
-have a `weight` matrix of that size. Backends that return another fitted object must
-also implement `ReservoirComputing.addreadout!` for compatible model and
-readout types.
+have a `weight` matrix of that size. If the first trainable layer is a standard
+linear readout, later linear readouts also receive the matrix when it matches
+their incoming feature count and output dimension. Downstream SVM readouts
+must already have fitted models when the backend returns a matrix.
+
+Backends that return another fitted object must also implement
+`ReservoirComputing.addreadout!` for compatible model and readout types.
 
 The model-level [`train`](@ref) function omits the `solver` keyword when the
 user supplies `solver=nothing`; otherwise it forwards the solver together with

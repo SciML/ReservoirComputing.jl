@@ -317,8 +317,14 @@ function __setreadout(layer::AbstractReservoirTrainableLayer, p::NamedTuple, W)
     return __setweight_rt(p, W)
 end
 
+function __linear_weight_dims(layer::LinearReadout, parameters)
+    weight = get(parameters, :weight, nothing)
+    return weight isa AbstractMatrix ? size(weight) : (layer.out_dims, layer.in_dims)
+end
+
 @generated function __addreadout(
-        layers::NamedTuple{K}, ps::NamedTuple{K}, W, ::Val{Mode} = Val(:pending)
+        layers::NamedTuple{K}, ps::NamedTuple{K}, W,
+        ::Val{Mode} = Val(:pending), input_rows = nothing
     ) where {K, Mode}
     if length(K) == 0
         return :(NamedTuple())
@@ -330,31 +336,52 @@ end
     L = fieldtype(layers, 1)
     head_val = if L <: SVMReadout
         Mode === :pending ? :(__svmreadout_matrix_error()) :
-            :(__require_svmreadout_models(getfield(ps, 1)))
-    elseif L <: LinearReadout && Mode !== :custom
-        :(__setweight_rt(getfield(ps, 1), W))
+            :(__require_svmreadout_models(parameters))
+    elseif L <: LinearReadout && Mode === :pending
+        :(__setweight_rt(parameters, W))
+    elseif L <: LinearReadout && Mode === :linear
+        quote
+            layer = getfield(layers, 1)
+            incoming = isnothing(input_rows) ?
+                last(__linear_weight_dims(layer, parameters)) : input_rows
+            size(W) == (layer.out_dims, incoming) ? __setweight_rt(parameters, W) : parameters
+        end
     elseif Mode === :pending && L <: AbstractReservoirTrainableLayer
-        :(__setreadout(getfield(layers, 1), getfield(ps, 1), W))
+        :(__setreadout(getfield(layers, 1), parameters, W))
     else
-        :(getfield(ps, 1))
+        :parameters
     end
 
-    # Keep the chain-wide linear installation when the first fit is built-in.
+    # The first trainable layer selects whether compatible linear readouts reuse the fit.
     tail_mode = if Mode === :pending && L <: AbstractReservoirTrainableLayer
         L <: LinearReadout ? :linear : :custom
     else
         Mode
+    end
+    tail_input_rows = if tail_mode === :linear && L <: LinearReadout
+        :(first(__linear_weight_dims(getfield(layers, 1), fitted)))
+    elseif Mode === :linear && L <: SVMReadout
+        :(getfield(layers, 1).out_dims)
+    elseif L <: Collect
+        :input_rows
+    else
+        :nothing
     end
     tail_call = :(
         __addreadout(
             NamedTuple{$tailKq}(Base.tail(layers)),
             NamedTuple{$tailKq}(Base.tail(ps)),
             W,
-            Val($(QuoteNode(tail_mode)))
+            Val($(QuoteNode(tail_mode))),
+            $tail_input_rows
         )
     )
 
-    return :(NamedTuple{$Kq}(($head_val, Base.values($tail_call)...)))
+    return quote
+        parameters = getfield(ps, 1)
+        fitted = $head_val
+        NamedTuple{$Kq}((fitted, Base.values($tail_call)...))
+    end
 end
 
 function addreadout!(
