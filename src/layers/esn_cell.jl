@@ -186,6 +186,10 @@ end
 
 function (esn::ESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     T = __cell_eltype((esn.leak_coefficient,), inp, hidden_state, ps.input_matrix, ps.reservoir_matrix)
+    if T <: AbstractFloat && eltype(inp) <: Rational && esn.leak_coefficient isa Union{Rational, AbstractVector{<:Rational}}
+        # Keep the carry coefficient exact before combining it with the floating-point candidate.
+        T = promote_type(eltype(inp), eltype(esn.leak_coefficient))
+    end
     bias = safe_getproperty(ps, Val(:bias))
     win_inp = dense_bias(ps.input_matrix, inp, nothing)
     w_state = dense_bias(ps.reservoir_matrix, hidden_state, bias)
@@ -200,12 +204,17 @@ __concrete_eltype_or_bottom(::Type{T}) where {T} = isconcretetype(T) ? T : Union
 __integer_coefficient(x::Number) = isinteger(x)
 __integer_coefficient(x::AbstractArray) = all(isinteger, x)
 
+__negative_coefficient(x::Number) = x isa Real && x < 0
+__negative_coefficient(x::AbstractArray) = any(__negative_coefficient, x)
+
 function __cell_eltype(coefficients::Tuple, xs::AbstractArray...)
     T = promote_type(map(x -> __concrete_eltype_or_bottom(eltype(x)), xs)...)
     if T === Union{}
         return Float64
     elseif T <: Integer && !all(__integer_coefficient, coefficients)
         return float(T)
+    elseif T <: Unsigned && eltype(first(xs)) <: Signed && any(__negative_coefficient, coefficients)
+        return signed(T)
     end
     return T
 end

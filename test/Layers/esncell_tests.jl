@@ -533,6 +533,28 @@ begin
         end
     end
 
+    @testset "ESNCell preserves a rational carry coefficient with Float32 weights" begin
+        leak = 1 - 1 // 2^26
+        cell = ESNCell(1 => 1, identity; leak_coefficient = leak)
+        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
+        (y, _), _ = cell(([0 // 1], ([2^26 // 1],)), ps, NamedTuple())
+        @test only(y) === 1.0f0
+
+        vector_cell = ESNCell(1 => 1, identity; leak_coefficient = [leak])
+        (vector_y, _), _ = vector_cell(([0 // 1], ([2^26 // 1],)), ps, NamedTuple())
+        @test vector_y == Float32[1;;]
+    end
+
+    @testset "ResESNCell accepts negative scaling with an unsigned reservoir" begin
+        cell = ResESNCell(1 => 1, identity; alpha = -1, beta = 1)
+        ps = (;
+            input_matrix = ones(Int, 1, 1), reservoir_matrix = zeros(UInt, 1, 1),
+            orthogonal_matrix = ones(Int, 1, 1),
+        )
+        (y, _), _ = cell(([2], ([1],)), ps, NamedTuple())
+        @test y == [1]
+    end
+
     @testset "integer input with fractional leak follows Float32 weights" begin
         cell = ESNCell(1 => 1, identity; leak_coefficient = 0.5)
         ps = (; input_matrix = ones(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
