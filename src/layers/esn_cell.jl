@@ -191,7 +191,8 @@ function (esn::ESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     w_state = dense_bias(ps.reservoir_matrix, hidden_state, bias)
     candidate_h = esn.activation.(win_inp .+ w_state)
     lc = __format_leak(T, esn.leak_coefficient)
-    h_new = __one_minus_leak(T, lc) .* hidden_state .+ lc .* candidate_h
+    carry_coefficient = __one_minus_leak(T, esn.leak_coefficient, lc)
+    h_new = carry_coefficient .* hidden_state .+ lc .* candidate_h
     return (h_new, (h_new,)), st
 end
 
@@ -224,6 +225,18 @@ end
 
 function __one_minus_leak(::Type{T}, leak::AbstractArray) where {T <: Number}
     return one(T) .- leak
+end
+
+__one_minus_leak(T, leak, formatted_leak) = __one_minus_leak(T, formatted_leak)
+
+# Subtract before rounding a rational leak, then use the floating-point
+# computation type for the carry product to avoid fixed-width rational overflow.
+function __one_minus_leak(::Type{T}, leak::Rational, _) where {T <: AbstractFloat}
+    return convert(T, one(leak) - leak)
+end
+
+function __one_minus_leak(::Type{T}, leak::AbstractVector, formatted_leak) where {T <: AbstractFloat}
+    return __one_minus_leak.(T, reshape(leak, :, 1), formatted_leak)
 end
 
 function Base.show(io::IO, esn::ESNCell)

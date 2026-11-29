@@ -533,6 +533,103 @@ begin
         end
     end
 
+    @testset "ESNCell preserves a rational carry coefficient with Float32 weights" begin
+        leak = 1 - 1 // 2^26
+        cell = ESNCell(1 => 1, identity; leak_coefficient = leak)
+        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
+        for input in ([0 // 1], Float32[0])
+            (y, _), _ = cell((input, ([2^26 // 1],)), ps, NamedTuple())
+            @test only(y) === 1.0f0
+
+            for vector_leak in ([leak], Real[leak])
+                vector_cell = ESNCell(1 => 1, identity; leak_coefficient = vector_leak)
+                (vector_y, _), _ = vector_cell((input, ([2^26 // 1],)), ps, NamedTuple())
+                @test vector_y == Float32[1;;]
+                @test eltype(vector_y) === Float32
+            end
+        end
+    end
+
+    @testset "ESNCell scales large rational carries in floating-point arithmetic" begin
+        cell = ESNCell(1 => 1, identity; leak_coefficient = 1 // 3)
+        ps = (; input_matrix = zeros(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))
+        (y, _), _ = cell(([0 // 1], ([typemax(Int) // 1],)), ps, NamedTuple())
+        @test only(y) === Float32(2 // 3) * Float32(typemax(Int))
+    end
+
+    @testset "ResESNCell accepts negative scaling with an unsigned reservoir" begin
+        cell = ResESNCell(1 => 1, identity; alpha = -1, beta = 1)
+        ps = (;
+            input_matrix = ones(Int, 1, 1), reservoir_matrix = zeros(UInt, 1, 1),
+            orthogonal_matrix = ones(Int, 1, 1),
+        )
+        (y, _), _ = cell(([2], ([1],)), ps, NamedTuple())
+        @test y == [1]
+        for input in ([0], UInt[0], [-2])
+            @testset "input $input" begin
+                (output, _), _ = cell((input, ([1],)), ps, NamedTuple())
+                @test eltype(output) <: Signed
+                @test only(output) == Int(only(input)) - 1
+            end
+        end
+    end
+
+    @testset "ResESNCell keeps mixed integer products widened across steps" begin
+        cell = ResESNCell(1 => 1, identity; alpha = -1, beta = 1)
+        ps = (;
+            input_matrix = UInt8[16;;], reservoir_matrix = UInt8[0;;],
+            orthogonal_matrix = Int8[1;;],
+        )
+        (first_output, carry), st = cell((UInt8[16], (Int8[0],)), ps, NamedTuple())
+        (second_output, _), _ = cell((UInt8[16], carry), ps, st)
+        @test only(first_output) == 256
+        @test iszero(only(second_output))
+    end
+
+    @testset "ResESNCell preserves the sign of an unsigned dot product" begin
+        weight = typemax(UInt8)
+        large_input_dim = typemax(Int32) ÷ Int(weight)^2 + 1
+        for input_dim in (1, large_input_dim)
+            cell = ResESNCell(input_dim => 1, sign; alpha = -1, beta = 1)
+            ps = (;
+                input_matrix = fill(weight, 1, input_dim), reservoir_matrix = UInt8[0;;],
+                orthogonal_matrix = Int16[1;;],
+            )
+            (y, _), _ = cell((fill(weight, input_dim), (Int16[0],)), ps, NamedTuple())
+            @test only(y) == 1
+        end
+    end
+
+    @testset "ResESNCell uses signed bias with unsigned weights and negative beta" begin
+        cell = ResESNCell(1 => 1, identity; alpha = 0, beta = -1, use_bias = true)
+        ps = (;
+            input_matrix = UInt[0;;], reservoir_matrix = UInt[0;;],
+            orthogonal_matrix = UInt[0;;], bias = [-1],
+        )
+        (y, _), _ = cell((UInt[0], (UInt[0],)), ps, NamedTuple())
+        @test only(y) == 1
+    end
+
+    @testset "ResESNCell preserves integer dot products with floating bias" begin
+        cell = ResESNCell(2 => 1, identity; alpha = -1, beta = 1, use_bias = true)
+        ps = (;
+            input_matrix = [1 -1], reservoir_matrix = UInt8[0;;],
+            orthogonal_matrix = [1;;], bias = Float32[0],
+        )
+        (y, _), _ = cell(([2^24 + 1, 2^24], ([0],)), ps, NamedTuple())
+        @test only(y) === 1.0f0
+    end
+
+    @testset "ResESNCell preserves fractional values in abstract carries" begin
+        cell = ResESNCell(1 => 1, identity; alpha = -1, beta = 1)
+        ps = (;
+            input_matrix = [0;;], reservoir_matrix = UInt8[0;;],
+            orthogonal_matrix = [1;;],
+        )
+        (y, _), _ = cell(([0], (Real[0.5],)), ps, NamedTuple())
+        @test only(y) === -0.5
+    end
+
     @testset "integer input with fractional leak follows Float32 weights" begin
         cell = ESNCell(1 => 1, identity; leak_coefficient = 0.5)
         ps = (; input_matrix = ones(Float32, 1, 1), reservoir_matrix = zeros(Float32, 1, 1))

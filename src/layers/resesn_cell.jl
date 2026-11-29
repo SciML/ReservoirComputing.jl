@@ -109,9 +109,57 @@ function initialparameters(rng::AbstractRNG, esn::ResESNCell)
     return ps
 end
 
+__resesn_signed_type(::Type{T}) where {T <: Unsigned} = widen(signed(T))
+__resesn_signed_type(::Type{T}) where {T} = T
+
+function __resesn_signed_operand(::Type{T}, value::Integer) where {T}
+    return convert(__resesn_signed_type(promote_type(T, typeof(value))), value)
+end
+
+__resesn_signed_operand(::Type, value) = value
+
+__resesn_unsigned_dot_type(weights, values) = Union{}
+
+function __resesn_unsigned_dot_type(
+        weights::AbstractMatrix{W}, values::AbstractArray{V}
+    ) where {W <: Unsigned, V <: Unsigned}
+    if !isconcretetype(W) || !isconcretetype(V)
+        return Union{}
+    end
+    # Reserve bits for every term in the dot product and for the sign of the update.
+    product_bits = 8 * (sizeof(W) + sizeof(V))
+    sum_bits = Sys.WORD_SIZE - leading_zeros(max(size(weights, 2) - 1, 0))
+    required_bits = product_bits + sum_bits + 1
+    for T in (Int32, Int64, Int128)
+        if required_bits <= 8 * sizeof(T)
+            return T
+        end
+    end
+    return BigInt
+end
+
 function (esn::ResESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
-    T = __cell_eltype((esn.alpha, esn.beta), inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
+    operands = (inp, hidden_state, ps.input_matrix, ps.reservoir_matrix, ps.orthogonal_matrix)
+    coefficients = (esn.alpha, esn.beta)
+    T = __cell_eltype(coefficients, operands...)
     bias = safe_getproperty(ps, Val(:bias))
+    if T <: Integer && (esn.alpha < 0 || esn.beta < 0)
+        arithmetic_operands = bias === nothing ? operands : (operands..., bias)
+        operand_types = map(eltype, arithmetic_operands)
+        if any(t -> t <: Signed, operand_types) && any(t -> t <: Unsigned, operand_types)
+            integer_types = map(t -> t <: Integer ? __concrete_eltype_or_bottom(t) : Union{}, operand_types)
+            unsigned_dot_types = (
+                __resesn_unsigned_dot_type(ps.input_matrix, inp),
+                __resesn_unsigned_dot_type(ps.reservoir_matrix, hidden_state),
+                __resesn_unsigned_dot_type(ps.orthogonal_matrix, hidden_state),
+            )
+            product_type = __resesn_signed_type(promote_type(integer_types..., unsigned_dot_types...))
+            T = T <: Unsigned ? product_type : T
+            # Widen integer products on every step while preserving fractional operand values.
+            inp = __resesn_signed_operand.(product_type, inp)
+            hidden_state = __resesn_signed_operand.(product_type, hidden_state)
+        end
+    end
     t_alpha = T(esn.alpha)
     t_beta = T(esn.beta)
     win_inp = dense_bias(ps.input_matrix, inp, nothing)
