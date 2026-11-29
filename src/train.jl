@@ -362,7 +362,7 @@ end
         :(first(__linear_weight_dims(getfield(layers, 1), fitted)))
     elseif Mode === :linear && L <: SVMReadout
         :(getfield(layers, 1).out_dims)
-    elseif L <: Collect
+    elseif L <: Union{Collect, WrappedFunction{typeof(identity)}}
         :input_rows
     else
         :nothing

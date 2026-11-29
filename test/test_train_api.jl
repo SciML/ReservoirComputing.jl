@@ -141,9 +141,11 @@ end
     weight = Float32[2 0; 0 3]
     held_out = Float32[0.25, -0.75]
 
-    for downstream_input in (2, 100)
-        @testset "downstream readout initialized with $downstream_input inputs" begin
-            rc = ReservoirChain(LinearReadout(2 => 2), LinearReadout(downstream_input => 2))
+    for (downstream_input, intervening) in ((2, ()), (100, ()), (100, (identity,)))
+        @testset "downstream readout with $downstream_input inputs and $intervening" begin
+            rc = ReservoirChain(
+                LinearReadout(2 => 2), intervening..., LinearReadout(downstream_input => 2)
+            )
             ps, st = setup(rng, rc)
             ps2, st2 = train(rc, x, weight * x, ps, st)
             @test ps2.layer_2.weight ≈ weight
@@ -151,6 +153,17 @@ end
             @test first(rc(held_out, ps2, st2)) ≈ weight * (weight * held_out)
         end
     end
+
+    expand(x) = [x[1], x[2], sum(x)]
+    expanded_weight = Float32[1 0 2; 0 1 -1]
+    rc = ReservoirChain(
+        LinearReadout(2 => 2), expand,
+        LinearReadout(3 => 2; init_weight = (_, _, _) -> expanded_weight)
+    )
+    ps, st = setup(rng, rc)
+    ps2, st2 = train(rc, x, weight * x, ps, st)
+    @test last(ps2).weight === expanded_weight
+    @test first(rc(held_out, ps2, st2)) ≈ expanded_weight * expand(weight * held_out)
 end
 
 @testset "ridge preserves a downstream linear readout with different dimensions" begin
