@@ -279,6 +279,7 @@ LuxCore.initialstates(::AbstractRNG, ::CustomSVMMatrixReadout) = NamedTuple()
 
         rc = ReservoirChain(CustomSVMMatrixReadout(), SVMReadout(2 => 2))
         ps, st = setup(rng, rc)
+        @test_throws ArgumentError train(rc, x, target * x, ps, st)
         ps = merge(ps, (; layer_3 = last(fitted_ps)))
         @test length(first(rc(x[:, end], ps, st))) == 2
         ps2, st2 = train(rc, x, target * x, ps, st)
@@ -287,4 +288,25 @@ LuxCore.initialstates(::AbstractRNG, ::CustomSVMMatrixReadout) = NamedTuple()
         @test ps2.layer_3.models === ps.layer_3.models
         @test length(first(rc(x[:, end], ps2, st2))) == 2
     end
+end
+
+@testset "ridge requires fitted downstream SVM models after a linear readout" begin
+    rng = MersenneTwister(42)
+    x = [1.0 0.0 -1.0 0.0; 0.0 1.0 0.0 -1.0]
+    weight = [2.0 0.0; 0.0 3.0]
+    held_out = [0.25, -0.75]
+    rc = ReservoirChain(LinearReadout(2 => 2), SVMReadout(2 => 2))
+    ps, st = setup(rng, rc)
+    @test_throws ArgumentError train(rc, x, weight * x, ps, st)
+
+    svm = ReservoirChain(SVMReadout(2 => 2))
+    svm_ps, svm_st = setup(rng, svm)
+    objective = EpsilonSVR(kernel = LIBSVM.Kernel.Linear, epsilon = 0.0, tolerance = 1.0e-8)
+    fitted_ps, _ = train(svm, x, x, svm_ps, svm_st; objective)
+    ps = merge(ps, (; layer_4 = last(fitted_ps)))
+
+    ps2, st2 = train(rc, x, weight * x, ps, st)
+    @test ps2.layer_2.weight ≈ weight
+    @test last(ps2).models === last(fitted_ps).models
+    @test first(rc(held_out, ps2, st2)) ≈ weight * held_out
 end

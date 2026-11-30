@@ -1,7 +1,7 @@
 module RCLIBSVMExt
 
 using LIBSVM: LIBSVM
-using ReservoirComputing: SVMReadout, AbstractReservoirComputer
+using ReservoirComputing: SVMReadout, AbstractReservoirComputer, __require_svmreadout_models
 import ReservoirComputing: __fit_readout, addreadout!
 
 function __fit_readout(
@@ -39,16 +39,8 @@ function __fit_readout(
     end
 end
 
-__has_models(ps) = (ps isa NamedTuple) && (:models in propertynames(ps))
-
 function (svmro::SVMReadout)(inp::AbstractArray, ps, st::NamedTuple)
-    __has_models(ps) || throw(
-        ArgumentError(
-            "SVMReadout has no fitted models; train it with a LIBSVM objective " *
-                "(e.g. `LIBSVM.EpsilonSVR()`) first."
-        )
-    )
-    models = getfield(ps, :models)
+    models = getfield(__require_svmreadout_models(ps), :models)
 
     vec_like = false
     if ndims(inp) == 1

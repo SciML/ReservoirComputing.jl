@@ -71,7 +71,10 @@ its input dimension matches the stable feature dimension produced before it.
 
 [`train`](@ref) installs the fitted matrix in the first trainable layer of the
 chain, which may be a [`LinearReadout`](@ref) or a subtype of this marker.
-Later trainable layers are left unchanged. For a custom subtype, the
+If the first trainable layer is a `LinearReadout`, later linear readouts reuse
+the matrix when its columns match their incoming feature count and its rows
+match their output dimension. When the incoming feature count is unknown,
+training uses the existing readout's input width. For a custom subtype, the
 parameters must be a `NamedTuple` with a `weight` field holding an
 `(n_outputs, n_features)` matrix. The fitted matrix replaces `weight`, and
 training throws a `DimensionMismatch` if the size differs from the initialized
