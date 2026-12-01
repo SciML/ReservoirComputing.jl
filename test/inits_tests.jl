@@ -40,6 +40,7 @@ begin
         band_init,
         block_diagonal,
         chaotic_init,
+        circulant_init,
         cycle_jumps,
         delay_line,
         delayline_backward,
@@ -566,6 +567,34 @@ begin
             ]
             dl = init(res_size, res_size)
             @test sort(unique(dl)) == Float32.([0.0, 0.1])
+        end
+
+        @testset "circulant_init" begin
+            # Fully dense: exactly circulant (cyclic-shift invariant, one shared
+            # weight per wrapped diagonal) with the requested spectral radius.
+            for n in (2, 3, 5, 8)
+                W = circulant_init(Xoshiro(42), Float64, n, n; sparsity = 0.0)
+                @test count(!iszero, W) == n * n
+                @test all(
+                    W[i, j] == W[mod1(i + 1, n), mod1(j + 1, n)] for i in 1:n, j in 1:n
+                )
+                for k in 0:(n - 1)
+                    diag_vals = [W[i, mod1(i + k, n)] for i in 1:n]
+                    @test all(==(diag_vals[1]), diag_vals)
+                end
+                @test check_radius(W, 1.0)
+            end
+            # Approximate sparsity target is hit exactly
+            W = circulant_init(Xoshiro(1), Float64, 10, 10; sparsity = 0.7)
+            @test count(!iszero, W) == round(Int, 100 * 0.3)
+            # Sparse return type and custom radius
+            Ws = circulant_init(Xoshiro(1), Float32, 8, 8; sparsity = 0.5, return_sparse = true)
+            @test Ws isa SparseMatrixCSC{Float32}
+            Wr = circulant_init(Xoshiro(1), Float64, 8, 8; sparsity = 0.5, radius = 0.5)
+            @test check_radius(Wr, 0.5)
+            # Sparsity validation
+            @test_throws ArgumentError circulant_init(Xoshiro(1), Float32, 5, 5; sparsity = 1.5)
+            @test_throws ArgumentError circulant_init(Xoshiro(1), Float32, 5, 5; sparsity = -0.1)
         end
 
         @testset "pseudo_svd keeps the singular values of the diagonal" begin

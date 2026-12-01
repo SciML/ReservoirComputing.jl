@@ -3119,6 +3119,130 @@ function toeplitz_init(
     return return_init_as(Val(return_sparse), reservoir_matrix)
 end
 
+@doc raw"""
+    circulant_init([rng], [T], dims...; radius=1.0, sparsity=0.9, return_sparse=false)
+
+Create and return a sparse reservoir matrix with a circulant-like topology [Cossu2025](@cite).
+A circulant matrix is fully determined by one weight per wrapped diagonal: every element
+on the same wrapped diagonal shares a single random uniform weight in the range `(-1, 1)`,
+i.e. `W[i, j] = c[(j - i) mod n]`. This function builds outward from the main diagonal,
+adding one wrapped diagonal at a time on each side (the lower side first, wrapping around
+the corners, so the simple cycle is the first wrapped diagonal added) until the target
+`sparsity` is reached. Note that, as with [`toeplitz_init`](@ref), a partially filled
+outermost diagonal is only approximately circulant.
+
+## Arguments
+
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
+  - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
+  - `dims`: Dimensions of the reservoir matrix. Must be square.
+
+## Keyword arguments
+
+  - `radius`: The desired spectral radius of the reservoir. Defaults to 1.0.
+  - `sparsity`: The approximate target fraction of zero elements in the matrix.
+    To closely approximate this target, if the required number of connections does not
+    completely fill the outermost active wrapped diagonals, the remaining weights are
+    randomly distributed across the available indices. Defaults to 0.9.
+  - `return_sparse`: Flag for returning a `SparseMatrixCSC` instead of a dense matrix.
+    Setting to `true` requires `SparseArrays` to be loaded. Defaults to `false`.
+
+## Examples
+
+Default call (creating a dense matrix with shared weights along each wrapped diagonal):
+
+```jldoctest circulant
+julia> W = circulant_init(MersenneTwister(123), 5, 5; sparsity=0.5);
+
+julia> size(W) == (5, 5) && eltype(W) == Float32
+true
+```
+
+With `sparsity=0.0` every wrapped diagonal is filled, so the matrix is exactly
+circulant: shifting every row and column cyclically leaves it unchanged.
+
+```jldoctest circulant
+julia> W_full = circulant_init(MersenneTwister(123), 5, 5; sparsity=0.0);
+
+julia> all(W_full[i, j] == W_full[mod1(i + 1, 5), mod1(j + 1, 5)] for i in 1:5, j in 1:5)
+true
+```
+
+Returning a SparseMatrixCSC:
+
+```jldoctest circulant
+julia> W_sparse = circulant_init(MersenneTwister(123), 6, 6; sparsity=0.6, return_sparse=true);
+
+julia> W_sparse isa SparseMatrixCSC{Float32} && size(W_sparse) == (6, 6)
+true
+```
+
+Scaling to a custom spectral radius:
+
+```jldoctest circulant
+julia> W_scaled = circulant_init(MersenneTwister(123), Float16, 4, 4; radius=2.5);
+
+julia> size(W_scaled) == (4, 4) && eltype(W_scaled) == Float16 && count(!iszero, W_scaled) >= 4
+true
+```
+"""
+function circulant_init(
+        rng::AbstractRNG, ::Type{T}, dims::Integer...;
+        radius = T(1.0), sparsity = 0.9, return_sparse = false
+    ) where {T <: Number}
+
+    throw_sparse_error(return_sparse)
+    check_res_size(dims...)
+
+    # Sparsity value check
+    if !(0 <= sparsity <= 1)
+        throw(ArgumentError("sparsity must be in the range [0, 1], got $sparsity"))
+    end
+
+    res_size = dims[1]
+
+    reservoir_matrix = DeviceAgnostic.zeros(rng, T, res_size, res_size)
+
+    # 1. MAIN DIAGONAL: Generate one scalar, copy it across the whole diagonal
+    main_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+    weights = DeviceAgnostic.ones(rng, T, res_size) .* main_val
+    self_loop!(rng, reservoir_matrix, weights)
+
+    target_non_zeros = round(Int, res_size * res_size * (1.0 - sparsity))
+    current_non_zeros = res_size # from the self-loops
+    shift = 1
+
+    # Wrapped diagonals come in pairs (k = shift and k = res_size - shift), one on
+    # each side of the main diagonal. At shift == res_size / 2 (even sizes) the pair
+    # coincides into a single wrapped diagonal, filled only once.
+    while current_non_zeros < target_non_zeros && 2 * shift <= res_size
+        lower_k = res_size - shift
+        upper_k = shift
+        ks = lower_k == upper_k ? (lower_k,) : (lower_k, upper_k)
+        for k in ks
+            current_non_zeros >= target_non_zeros && break
+            remaining_non_zeros = target_non_zeros - current_non_zeros
+            fill_length = min(res_size, remaining_non_zeros)
+
+            # Generate ONE scalar value for the entire wrapped diagonal
+            diag_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+
+            # A wrapped diagonal has exactly res_size entries: (i, mod1(i + k, res_size)).
+            # If only part of it is needed, distribute the weights randomly across it.
+            active_rows = Random.randperm(rng, res_size)[1:fill_length]
+            for i in active_rows
+                reservoir_matrix[i, mod1(i + k, res_size)] = diag_val
+            end
+            current_non_zeros += fill_length
+        end
+        shift += 1
+    end
+
+    scale_radius!(reservoir_matrix, radius)
+
+    return return_init_as(Val(return_sparse), reservoir_matrix)
+end
+
 ### fallbacks
 #fallbacks for initializers #eventually to remove once migrated to WeightInitializers.jl
 for initializer in (
@@ -3129,7 +3253,7 @@ for initializer in (
         :selfloop_cycle, :selfloop_backward_cycle, :selfloop_delayline_backward, :selfloop_forwardconnection,
         :forward_connection, :true_doublecycle, :block_diagonal, :permutation_init,
         :diagonal_init, :wigner_init, :rand_hyper, :band_init, :toeplitz_init,
-        :dale_sparse, :scale_free, :small_world,
+        :dale_sparse, :scale_free, :small_world, :circulant_init,
     )
     @eval begin
         function ($initializer)(dims::Integer...; kwargs...)
