@@ -595,6 +595,45 @@ begin
             # Sparsity validation
             @test_throws ArgumentError circulant_init(Xoshiro(1), Float32, 5, 5; sparsity = 1.5)
             @test_throws ArgumentError circulant_init(Xoshiro(1), Float32, 5, 5; sparsity = -0.1)
+            # A raw draw of exactly 0.5 maps to a zero weight, which used to
+            # erase a whole diagonal (Float16, seeded): the 8x8 case threw in
+            # `scale_radius!` and the 20x20 cases came back short.
+            W = circulant_init(Xoshiro(897), Float16, 8, 8; sparsity = 0.9)
+            @test count(!iszero, diag(W)) == 8
+            @test isapprox(
+                maximum(abs.(eigvals(Matrix{Float64}(W)))), 1.0; atol = 1.0e-2
+            )
+            for seed in (897, 299)
+                W = circulant_init(Xoshiro(seed), Float64, 20, 20; sparsity = 0.9)
+                @test count(!iszero, W) == 40
+            end
+            # Narrow integer dimensions must not overflow the sparsity budget
+            W = circulant_init(
+                Xoshiro(1), Float64, Int16(200), Int16(200); sparsity = 0.5
+            )
+            @test size(W) == (200, 200)
+            @test count(!iszero, W) == 20_000
+            # Sparsity floor: the main diagonal is always selected
+            W = circulant_init(Xoshiro(1), Float64, 8, 8; sparsity = 1.0)
+            @test count(!iszero, W) == 8
+            @test check_radius(W, 1.0)
+        end
+
+        @testset "toeplitz_init zero draws and narrow dims" begin
+            # Same zero-draw hazard as `circulant_init`: a zero shared weight
+            # erased a whole diagonal (Float16, seeded).
+            W = toeplitz_init(Xoshiro(897), Float16, 8, 8; sparsity = 0.9)
+            @test count(!iszero, W) == 8
+            for seed in (897, 299)
+                W = toeplitz_init(Xoshiro(seed), Float64, 20, 20; sparsity = 0.9)
+                @test count(!iszero, W) == 40
+            end
+            # Narrow integer dimensions must not overflow the sparsity budget
+            W = toeplitz_init(
+                Xoshiro(1), Float64, Int16(200), Int16(200); sparsity = 0.5
+            )
+            @test size(W) == (200, 200)
+            @test count(!iszero, W) == 20_000
         end
 
         @testset "pseudo_svd keeps the singular values of the diagonal" begin

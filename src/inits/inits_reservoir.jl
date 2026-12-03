@@ -3005,6 +3005,19 @@ function band_init(
     return return_init_as(Val(return_sparse), reservoir_matrix)
 end
 
+# Draw one uniform(-1, 1) weight of type `T`, redrawing the (exactly
+# representable, e.g. `Float16(0.5)`) raw draw that maps to zero. A zero
+# weight shared by a whole diagonal would erase that diagonal, silently
+# drop the requested connections and can leave a zero spectral radius that
+# `scale_radius!` cannot rescale.
+function _nonzero_uniform_draw(rng::AbstractRNG, ::Type{T}) where {T <: Number}
+    val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+    while iszero(val)
+        val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+    end
+    return val
+end
+
 @doc raw"""
     toeplitz_init([rng], [T], dims...; radius=1.0, sparsity=0.9, return_sparse=false)
 
@@ -3071,11 +3084,14 @@ function toeplitz_init(
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, res_size, res_size)
 
     # 1. MAIN DIAGONAL: Generate one scalar, copy it across the whole diagonal
-    main_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+    main_val = _nonzero_uniform_draw(rng, T)
     weights = DeviceAgnostic.ones(rng, T, res_size) .* main_val
     self_loop!(rng, reservoir_matrix, weights)
 
-    target_non_zeros = round(Int, res_size * res_size * (1.0 - sparsity))
+    # Budget from the allocated matrix, not from `res_size * res_size`: with
+    # narrow integer dimensions (e.g. `Int16(200)`) the product overflows
+    # before it is converted to `Int`.
+    target_non_zeros = round(Int, length(reservoir_matrix) * (1.0 - sparsity))
     current_non_zeros = res_size # from the self-loops
     shift = 1
 
@@ -3088,7 +3104,7 @@ function toeplitz_init(
         weights_lower = DeviceAgnostic.zeros(rng, T, diag_length)
 
         # Generate ONE scalar value for the entire lower sub-diagonal
-        lower_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+        lower_val = _nonzero_uniform_draw(rng, T)
 
         lower_index = Random.randperm(rng, diag_length)[1:fill_length_lower]
         weights_lower[lower_index] = DeviceAgnostic.ones(rng, T, fill_length_lower) .* lower_val
@@ -3102,7 +3118,7 @@ function toeplitz_init(
             weights_upper = DeviceAgnostic.zeros(rng, T, diag_length)
 
             # Generate ONE scalar value for the entire upper sub-diagonal
-            upper_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+            upper_val = _nonzero_uniform_draw(rng, T)
 
             upper_index = Random.randperm(rng, diag_length)[1:fill_length_upper]
             weights_upper[upper_index] = DeviceAgnostic.ones(rng, T, fill_length_upper) .* upper_val
@@ -3143,7 +3159,9 @@ outermost diagonal is only approximately circulant.
   - `sparsity`: The approximate target fraction of zero elements in the matrix.
     To closely approximate this target, if the required number of connections does not
     completely fill the outermost active wrapped diagonals, the remaining weights are
-    randomly distributed across the available indices. Defaults to 0.9.
+    randomly distributed across the available indices. The main diagonal is always
+    selected, which caps the target sparsity at `1 - 1/n` for an `n × n` reservoir.
+    Defaults to 0.9.
   - `return_sparse`: Flag for returning a `SparseMatrixCSC` instead of a dense matrix.
     Setting to `true` requires `SparseArrays` to be loaded. Defaults to `false`.
 
@@ -3204,11 +3222,14 @@ function circulant_init(
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, res_size, res_size)
 
     # 1. MAIN DIAGONAL: Generate one scalar, copy it across the whole diagonal
-    main_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+    main_val = _nonzero_uniform_draw(rng, T)
     weights = DeviceAgnostic.ones(rng, T, res_size) .* main_val
     self_loop!(rng, reservoir_matrix, weights)
 
-    target_non_zeros = round(Int, res_size * res_size * (1.0 - sparsity))
+    # Budget from the allocated matrix, not from `res_size * res_size`: with
+    # narrow integer dimensions (e.g. `Int16(200)`) the product overflows
+    # before it is converted to `Int`.
+    target_non_zeros = round(Int, length(reservoir_matrix) * (1.0 - sparsity))
     current_non_zeros = res_size # from the self-loops
     shift = 1
 
@@ -3225,7 +3246,7 @@ function circulant_init(
             fill_length = min(res_size, remaining_non_zeros)
 
             # Generate ONE scalar value for the entire wrapped diagonal
-            diag_val = DeviceAgnostic.rand(rng, T) .* T(2.0) .- T(1.0)
+            diag_val = _nonzero_uniform_draw(rng, T)
 
             # A wrapped diagonal has exactly res_size entries: (i, mod1(i + k, res_size)).
             # If only part of it is needed, distribute the weights randomly across it.
