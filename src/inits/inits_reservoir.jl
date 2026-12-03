@@ -3150,7 +3150,8 @@ outermost diagonal is only approximately circulant.
 ## Arguments
 
   - `rng`: Random number generator. Default is `Xoshiro(1234)`.
-  - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
+  - `T`: Type of the elements in the reservoir matrix. Use `Float16`,
+    `Float32`, or `Float64` for `T`. The default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix. Must be square.
 
 ## Keyword arguments

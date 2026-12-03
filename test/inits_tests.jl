@@ -603,10 +603,20 @@ begin
             @test isapprox(
                 maximum(abs.(eigvals(Matrix{Float64}(W)))), 1.0; atol = 1.0e-2
             )
-            for seed in (897, 299)
-                W = circulant_init(Xoshiro(seed), Float64, 20, 20; sparsity = 0.9)
-                @test count(!iszero, W) == 40
-            end
+            # Scripted Float16 zero draws: seed 299 draws a raw 0.5 (which
+            # maps to a zero weight) for the first wrapped diagonal at size
+            # 20, and seed 343 does the same for the second wrapped diagonal
+            # at size 8. These are regression tests that fail on the
+            # unfixed implementation (20 and 16 nonzeros respectively): a
+            # plain Float64 seed check passes there too, so it proves nothing.
+            W = circulant_init(Xoshiro(299), Float16, 20, 20; sparsity = 0.9)
+            @test count(!iszero, W) == 40
+            first_wrapped = [W[i, mod1(i + 19, 20)] for i in 1:20]
+            @test all(!iszero, first_wrapped)
+            @test all(==(first_wrapped[1]), first_wrapped)
+            W = circulant_init(Xoshiro(343), Float16, 8, 8; sparsity = 0.6875)
+            @test count(!iszero, W) == 20
+            @test count(!iszero, [W[i, mod1(i + 1, 8)] for i in 1:8]) == 4
             # Narrow integer dimensions must not overflow the sparsity budget
             W = circulant_init(
                 Xoshiro(1), Float64, Int16(200), Int16(200); sparsity = 0.5
@@ -617,6 +627,9 @@ begin
             W = circulant_init(Xoshiro(1), Float64, 8, 8; sparsity = 1.0)
             @test count(!iszero, W) == 8
             @test check_radius(W, 1.0)
+            # The main diagonal is a single wrapped diagonal with one shared
+            # weight, so after rescaling every entry on it has magnitude one.
+            @test all(x -> abs(x) ≈ 1.0, diag(W))
         end
 
         @testset "toeplitz_init zero draws and narrow dims" begin
