@@ -2905,13 +2905,17 @@ with random uniform weights in the range `(-1, 1)` until the target `sparsity` i
 
 ## Keyword arguments
 
-  - `radius`: The desired spectral radius of the reservoir. Defaults to 1.0.
+  - `radius`: The desired spectral radius of the reservoir. Scaling is
+    applied after the weights are drawn, so a very small radius can round
+    small weights to zero in narrow element types (e.g. `Float16`);
+    `radius = 0` returns a zero matrix. Defaults to 1.0.
   - `sparsity`: The approximate target fraction of zero elements in the matrix. 
     To closely approximate this target, if the required number of connections does not 
     completely fill the outermost active diagonals, the remaining weights are randomly 
     distributed across the available indices. Note: because lower sub-diagonals (delay lines) 
     are populated before their corresponding upper sub-diagonals (backward connections), 
     there is an inherent structural bias where the final partial band may favor lower connections. 
+    The weights described here are the weights as drawn, before the spectral-radius scaling below.
     Defaults to 0.9.
   - `return_sparse`: Flag for returning a `SparseMatrixCSC` instead of a dense matrix. 
     Setting to `true` requires `SparseArrays` to be loaded. Defaults to `false`.
@@ -3035,13 +3039,17 @@ minimal-complexity Echo State Networks (ESNs).
 
 ## Keyword arguments
 
-  - `radius`: The desired spectral radius of the reservoir. Defaults to 1.0.
+  - `radius`: The desired spectral radius of the reservoir. Scaling is
+    applied after the weights are drawn, so a very small radius can round
+    small weights to zero in narrow element types (e.g. `Float16`);
+    `radius = 0` returns a zero matrix. Defaults to 1.0.
   - `sparsity`: The approximate target fraction of zero elements in the matrix. 
     To closely approximate this target, if the required number of connections does not 
     completely fill the outermost active diagonals, the remaining weights are randomly 
     distributed across the available indices. Note: because lower sub-diagonals (delay lines) 
     are populated before their corresponding upper sub-diagonals (backward connections), 
     there is an inherent structural bias where the final partial band may favor lower connections. 
+    The weights described here are the weights as drawn, before the spectral-radius scaling below.
     Defaults to 0.9.
   - `return_sparse`: Flag for returning a `SparseMatrixCSC` instead of a dense matrix. 
     Setting to `true` requires `SparseArrays` to be loaded. Defaults to `false`.
@@ -3156,12 +3164,18 @@ outermost diagonal is only approximately circulant.
 
 ## Keyword arguments
 
-  - `radius`: The desired spectral radius of the reservoir. Defaults to 1.0.
+  - `radius`: The desired spectral radius of the reservoir. Scaling is
+    applied after the weights are drawn, so a very small radius can round
+    small weights to zero in narrow element types (e.g. `Float16`);
+    `radius = 0` returns a zero matrix. Defaults to 1.0.
   - `sparsity`: The approximate target fraction of zero elements in the matrix.
     To closely approximate this target, if the required number of connections does not
     completely fill the outermost active wrapped diagonals, the remaining weights are
     randomly distributed across the available indices. The main diagonal is always
     selected, which caps the target sparsity at `1 - 1/n` for an `n × n` reservoir.
+    That selection describes the weights as drawn, before the spectral-radius
+    scaling: scaling can round a small drawn weight to zero in a narrow element
+    type, so a selected diagonal may still come back empty.
     Defaults to 0.9.
   - `return_sparse`: Flag for returning a `SparseMatrixCSC` instead of a dense matrix.
     Setting to `true` requires `SparseArrays` to be loaded. Defaults to `false`.
@@ -3177,8 +3191,9 @@ julia> size(W) == (5, 5) && eltype(W) == Float32
 true
 ```
 
-With `sparsity=0.0` every wrapped diagonal is filled, so the matrix is exactly
-circulant: shifting every row and column cyclically leaves it unchanged.
+With `sparsity=0.0` every wrapped diagonal is filled as drawn (before the
+spectral-radius scaling), so the matrix is exactly circulant: shifting every
+row and column cyclically leaves it unchanged.
 
 ```jldoctest circulant
 julia> W_full = circulant_init(MersenneTwister(123), 5, 5; sparsity=0.0);

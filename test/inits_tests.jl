@@ -25,6 +25,39 @@ begin
         return isapprox(spectral_radius, target_radius; atol = tolerance)
     end
 
+    # Scripted RNG for the zero-draw regression tests: every scalar
+    # uniform draw returns 0.5 on its first call and 0.75 on the next,
+    # alternating — the 0.5 maps to a zero weight, which
+    # `_nonzero_uniform_draw` must redraw. The fixture has to intercept
+    # the array fill itself: scalar draws in this package go through
+    # `rand!` on a 0-d array, not through `rand(rng, ::Type{T})`
+    # (Float16 draws go through a `UInt10` reinterpret path). `randperm`
+    # and all other draws delegate to the inner RNG, so the fixture does
+    # not depend on Julia's RNG stream — the seeded checks it replaces
+    # passed on unfixed code under Julia 1.10.
+    mutable struct ScriptedDrawRNG{R<:AbstractRNG} <: AbstractRNG
+        inner::R
+        calls::Int
+    end
+    ScriptedDrawRNG(inner::AbstractRNG) = ScriptedDrawRNG(inner, 0)
+    function _scripted_draw!(rng::ScriptedDrawRNG, ::Type{T}) where {T<:AbstractFloat}
+        rng.calls += 1
+        return isodd(rng.calls) ? T(0.5) : T(0.75)
+    end
+    function Random.rand!(
+            rng::ScriptedDrawRNG, A::AbstractArray{T}, sp::Random.Sampler
+        ) where {T<:AbstractFloat}
+        for i in eachindex(A)
+            A[i] = _scripted_draw!(rng, T)
+        end
+        return A
+    end
+    # Primitives `randperm` needs, delegated to the inner RNG.
+    Random.rng_native_52(rng::ScriptedDrawRNG) = Random.rng_native_52(rng.inner)
+    Random.rand(rng::ScriptedDrawRNG, ::Random.SamplerType{UInt64}) = rand(rng.inner, UInt64)
+    Random.rand(rng::ScriptedDrawRNG, ::Random.SamplerType{UInt128}) = rand(rng.inner, UInt128)
+    Random.rand(rng::ScriptedDrawRNG, ::Random.SamplerType{Int128}) = rand(rng.inner, Int128)
+
     function one_per_column(::Type{T}, n, sparsity) where {T}
         W = ReservoirComputing.__sparse_init(Xoshiro(1), T, n, n; sparsity, std = one(T))
         return all(==(1), count(!iszero, W; dims = 1))
@@ -617,6 +650,32 @@ begin
             W = circulant_init(Xoshiro(343), Float16, 8, 8; sparsity = 0.6875)
             @test count(!iszero, W) == 20
             @test count(!iszero, [W[i, mod1(i + 1, 8)] for i in 1:8]) == 4
+            # Scripted zero draws (independent of Julia's RNG stream):
+            # every scalar draw returns 0.5 first — which maps to a zero
+            # weight — then 0.75 on the redraw. All three diagonal kinds
+            # (main, lower-wrapped, upper-wrapped) must survive. On the
+            # unfixed implementation the 20x20 case came back with 20
+            # nonzeros and the 8x8 case with 16.
+            W = circulant_init(ScriptedDrawRNG(Xoshiro(1)), Float16, 20, 20; sparsity = 0.9)
+            @test count(!iszero, W) == 40
+            first_wrapped = [W[i, mod1(i + 19, 20)] for i in 1:20]
+            @test all(!iszero, first_wrapped)
+            @test all(==(first_wrapped[1]), first_wrapped)
+            W = circulant_init(ScriptedDrawRNG(Xoshiro(1)), Float16, 8, 8; sparsity = 0.6875)
+            @test count(!iszero, W) == 20
+            @test count(!iszero, [W[i, mod1(i + 1, 8)] for i in 1:8]) == 4
+            # Radius edge cases (review round 3): a tiny radius in Float64
+            # keeps every diagonal — scaling cannot underflow there. In
+            # Float16 the same call can erase a diagonal whose drawn
+            # weight is small; that is documented in the docstring, not a
+            # bug: the scaled value is below Float16's smallest subnormal.
+            W = circulant_init(Xoshiro(316), Float64, 200, 200; sparsity = 0.0, radius = 1e-4)
+            @test count(!iszero, W) == 200 * 200
+            @test count(!iszero, diag(W)) == 200
+            @test check_radius(W, 1e-4; tolerance = 1.0e-9)
+            # radius = 0 returns a zero matrix
+            @test all(iszero, circulant_init(Xoshiro(1), Float64, 5, 5; sparsity = 0.0, radius = 0.0))
+            @test all(iszero, toeplitz_init(Xoshiro(1), Float64, 5, 5; sparsity = 0.0, radius = 0.0))
             # Narrow integer dimensions must not overflow the sparsity budget
             W = circulant_init(
                 Xoshiro(1), Float64, Int16(200), Int16(200); sparsity = 0.5
@@ -641,6 +700,13 @@ begin
                 W = toeplitz_init(Xoshiro(seed), Float64, 20, 20; sparsity = 0.9)
                 @test count(!iszero, W) == 40
             end
+            # Scripted zero draws (independent of Julia's RNG stream),
+            # as in `circulant_init` above: the main, lower, and upper
+            # diagonals must all survive the redraw.
+            W = toeplitz_init(ScriptedDrawRNG(Xoshiro(1)), Float16, 8, 8; sparsity = 0.9)
+            @test count(!iszero, W) == 8
+            W = toeplitz_init(ScriptedDrawRNG(Xoshiro(1)), Float64, 20, 20; sparsity = 0.9)
+            @test count(!iszero, W) == 40
             # Narrow integer dimensions must not overflow the sparsity budget
             W = toeplitz_init(
                 Xoshiro(1), Float64, Int16(200), Int16(200); sparsity = 0.5
