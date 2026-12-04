@@ -39,6 +39,8 @@ where full details and examples are provided.
     reservoir with constant-valued square blocks.
 - [`chaotic_init`](inits/chaotic_init.md): Generates a reservoir from a digital
     chaotic adjacency graph with rescaled spectral radius.
+- [`circulant_init`](inits/circulant_init.md): Creates a circulant sparse reservoir
+    topology with a single weight for each wrapped diagonal.
 - [`cycle_jumps`](inits/cycle_jumps.md): Builds a cycle reservoir augmented
     with periodic jump connections.
 - [`delay_line`](inits/delay_line.md): Creates a delay-line reservoir using
