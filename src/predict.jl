@@ -149,7 +149,7 @@ function __predict(
     return error(
         "Autoregressive `predict(rc, steps, ps, st; initialdata)` for a " *
             "`SciMLProblemReservoir` requires the `RCODEReservoirExt` extension. " *
-            "Load `SciMLBase` and `DataInterpolations` (plus an OrdinaryDiffEq " *
+            "Load `DataInterpolations` (plus an OrdinaryDiffEq " *
             "solver package — `OrdinaryDiffEqTsit5`, `OrdinaryDiffEq`, …) to enable it."
     )
 end
@@ -161,7 +161,7 @@ function __predict(
     return error(
         "Teacher-forced `predict(rc, data, ps, st)` for a " *
             "`SciMLProblemReservoir` requires the `RCODEReservoirExt` extension. " *
-            "Load `SciMLBase` and `DataInterpolations` (plus an OrdinaryDiffEq " *
+            "Load `DataInterpolations` (plus an OrdinaryDiffEq " *
             "solver package — `OrdinaryDiffEqTsit5`, `OrdinaryDiffEq`, …) to enable it."
     )
 end

@@ -23,6 +23,13 @@ fitted weight matrix is `(n_outputs, n_features)`.
 """
 @concrete struct RidgeRegression
     reg <: Number
+
+    function RidgeRegression(reg::Real)
+        reg < 0 && throw(
+            ArgumentError("RidgeRegression regularization must be ≥ 0, got reg=$reg")
+        )
+        return new{typeof(reg)}(reg)
+    end
 end
 
 function RidgeRegression(::Type{T}, reg) where {T <: Number}
@@ -46,8 +53,6 @@ function __apply_washout(states::AbstractMatrix, targets::AbstractMatrix, washou
     return states_wo, targets_wo
 end
 
-__set_readout(ps, m::ReservoirChain, W) = first(addreadout!(m, W, ps, NamedTuple()))
-
 """
     AbstractReservoirComputingSolver
 
@@ -68,28 +73,22 @@ private training helpers from another package.
 ## Example
 
 ```julia
-weights = train(RidgeRegression(1.0e-3), states, targets;
-    solver = QRFactorization())
+ps, st = train(rc, train_data, target_data, ps, st;
+    objective = RidgeRegression(1.0e-3), solver = QRSolver())
 ```
 """
 abstract type AbstractReservoirComputingSolver end
-
-@doc raw"""
-    QRFactorization()
-
-Default solver for [`RidgeRegression`](@ref). This is ReservoirComputing's
-owned solver facade; it dispatches to LinearSolve's QR factorization
-implementation. For other algorithms, load LinearSolve.jl and pass a
-documented LinearSolve algorithm as `solver`.
-"""
-struct QRFactorization <: AbstractReservoirComputingSolver end
 
 @doc raw"""
     QRSolver()
 
 Legacy built-in QR solver for [`RidgeRegression`](@ref).
 
-Prefer [`QRFactorization`](@ref) unless you need this path explicitly.
+Solves the ridge system with a column-pivoted QR factorization, so rank-deficient
+`Float32` or `Float64` features (for example with `reg = 0`) give the minimum-norm
+least-squares solution; other element types need `reg > 0` in that case.
+Prefer `QRFactorization()` (LinearSolve's QR algorithm, available from
+`using ReservoirComputing`) unless you need this path explicitly.
 """
 struct QRSolver <: AbstractReservoirComputingSolver end
 
@@ -142,17 +141,8 @@ function __train_ridge(
         states::AbstractMatrix, target_data::AbstractMatrix; kwargs...
     )
     design, rhs = __ridge_augmented_system(objective, states, target_data)
-    weight_transpose = qr(design) \ rhs
+    weight_transpose = design \ rhs
     return Matrix(weight_transpose')
-end
-
-function __train_ridge(
-        ::QRFactorization, objective::RidgeRegression,
-        states::AbstractMatrix, targets::AbstractMatrix; kwargs...
-    )
-    return __train_ridge(
-        LinearSolveQRFactorization(), objective, states, targets; kwargs...
-    )
 end
 
 function __train_ridge(
@@ -192,57 +182,54 @@ function __train_ridge(
         )
     end
     successful_retcode(solution) && return Matrix(solution.u')
-    # LinearSolve QR NoPivot reports Failure on rank-deficient least squares.
-    solver isa LinearSolveQRFactorization || throw(
+    solver isa QRFactorization || throw(
         ArgumentError("solver $(typeof(solver)) failed to solve the ridge regression system")
     )
-    return Matrix((qr(design) \ rhs)')
+    return Matrix((design \ rhs)')
 end
 
 function __shift_teacher(target_data::AbstractMatrix)
-    teacher = similar(target_data)
-    n_samples = size(target_data, 2)
-    teacher[:, 1] .= zero(eltype(target_data))
-    n_samples > 1 && (teacher[:, 2:n_samples] .= view(target_data, :, 1:(n_samples - 1)))
+    teacher = fill!(similar(target_data), zero(eltype(target_data)))
+    teacher[:, 2:end] .= view(target_data, :, 1:(size(target_data, 2) - 1))
     return teacher
 end
 
-function __train_collect_args(rc, train_data::AbstractMatrix, target_data)
-    size(target_data, 2) == size(train_data, 2) || throw(
-        DimensionMismatch(
-            "train data has $(size(train_data, 2)) samples, " *
-                "targets have $(size(target_data, 2))"
-        )
-    )
-    size(target_data, 1) == Int(__reservoir_cell(rc).feedback_dims) || throw(
-        DimensionMismatch(
-            "targets have $(size(target_data, 1)) rows, expected " *
-                "feedback_dims=$(__reservoir_cell(rc).feedback_dims)"
-        )
-    )
-    return (train_data, __shift_teacher(target_data))
+__collection_data(_, train_data, _) = train_data
+function __collection_data(rc, train_data::AbstractMatrix, target_data)
+    return __has_output_feedback(rc) ? (train_data, __shift_teacher(target_data)) :
+        train_data
 end
 
-function __train_fit(
-        rc, train_data, target_data, ps, st;
-        objective = RidgeRegression(0.0),
-        solver = nothing,
-        washout::Integer = 0,
-        return_states::Bool = false,
-        kwargs...
-    )
-    raw_states, st_after = collectstates(rc, train_data, ps, st)
-    states_wo,
-        targets_wo = washout > 0 ? __apply_washout(raw_states, target_data, washout) :
-        (raw_states, target_data)
-    output_matrix = if isnothing(solver)
-        __fit_readout(objective, states_wo, targets_wo; kwargs...)
-    else
-        __fit_readout(objective, states_wo, targets_wo; solver = solver, kwargs...)
-    end
-    ps2, st_after = addreadout!(rc, output_matrix, ps, st_after)
-    return return_states ? ((ps2, st_after), states_wo) : (ps2, st_after)
+__readout_out_dims(::Any) = nothing
+__readout_out_dims(ro::Union{LinearReadout, SVMReadout}) = ro.out_dims
+function __readout_out_dims(rc::AbstractReservoirComputer)
+    return hasproperty(rc, :readout) ? __readout_out_dims(rc.readout) : nothing
 end
+function __readout_out_dims(rc::ReservoirChain)
+    for layer in rc.layers
+        layer isa Union{LinearReadout, SVMReadout} && return layer.out_dims
+    end
+    return nothing
+end
+
+function __check_target_rows(rc, target_data)
+    target_data isa AbstractMatrix || return nothing
+    out_dims = __readout_out_dims(rc)
+    (out_dims === nothing || size(target_data, 1) == out_dims) && return nothing
+    throw(
+        DimensionMismatch(
+            "target_data has $(size(target_data, 1)) rows, but the readout has " *
+                "out_dims=$out_dims"
+        )
+    )
+end
+
+__svmreadout_matrix_error() = throw(
+    ArgumentError(
+        "SVMReadout must be trained with a LIBSVM `AbstractSVR` objective " *
+            "(e.g. `LIBSVM.EpsilonSVR()`); the given objective produced a weight matrix."
+    )
+)
 
 @doc raw"""
     train(rc, train_data, target_data, ps, st;
@@ -260,7 +247,7 @@ and returns new parameters and states (inputs `ps` / `st` are not mutated).
     [`ReservoirChain`](@ref)).
   - `train_data`: inputs; columns are time steps. For a reservoir with
     output feedback, pass `(train_data, teacher_data)` to supply the
-    feedback \(\mathbf{y}\) aligned with each input column. If only the
+    feedback ``\mathbf{y}(t-1)`` aligned with each input column. If only the
     input matrix is given, the teacher is `target_data` shifted one step,
     with a zero column at the first time step.
   - `target_data`: targets aligned with `train_data`.
@@ -271,7 +258,10 @@ and returns new parameters and states (inputs `ps` / `st` are not mutated).
 
   - `objective`: what to fit. Default [`RidgeRegression`](@ref).
   - `solver`: how to solve when needed. For ridge, `nothing` uses
-    [`QRFactorization`](@ref).
+    `QRFactorization()` from LinearSolve.jl, which ReservoirComputing reexports. If
+    that factorization fails because the features are rank deficient, a pivoted QR
+    returns the minimum-norm solution instead for `Float32` and `Float64`; other
+    element types need `reg > 0` in that case.
   - `washout`: initial time steps to drop from features and targets. Default `0`.
   - `return_states`: if `true`, also return the feature matrix used for the fit.
   - `kwargs...`: passed to the objective's backend when applicable.
@@ -279,41 +269,34 @@ and returns new parameters and states (inputs `ps` / `st` are not mutated).
 ## Returns
 
   - `(ps, st)`, or `((ps, st), states)` if `return_states=true`.
+
+## Throws
+
+  - `ArgumentError`: if `washout` is negative or not smaller than the number of
+    time steps.
 """
 function train(
-        rc, train_data::AbstractMatrix, target_data, ps, st;
+        rc, train_data, target_data, ps, st;
         objective = RidgeRegression(0.0),
         solver = nothing,
         washout::Integer = 0,
         return_states::Bool = false,
         kwargs...
     )
-    if __has_output_feedback(rc)
-        return train(
-            rc, __train_collect_args(rc, train_data, target_data),
-            target_data, ps, st;
-            objective, solver, washout, return_states, kwargs...
-        )
+    __check_target_rows(rc, target_data)
+    raw_states, st_after = collectstates(
+        rc, __collection_data(rc, train_data, target_data), ps, st
+    )
+    states_wo,
+        targets_wo = washout != 0 ? __apply_washout(raw_states, target_data, washout) :
+        (raw_states, target_data)
+    output_matrix = if isnothing(solver)
+        __fit_readout(objective, states_wo, targets_wo; kwargs...)
+    else
+        __fit_readout(objective, states_wo, targets_wo; solver = solver, kwargs...)
     end
-    return __train_fit(
-        rc, train_data, target_data, ps, st;
-        objective, solver, washout, return_states, kwargs...
-    )
-end
-
-function train(
-        rc, train_data::Tuple{<:AbstractMatrix, <:AbstractMatrix}, target_data, ps, st;
-        objective = RidgeRegression(0.0),
-        solver = nothing,
-        washout::Integer = 0,
-        return_states::Bool = false,
-        kwargs...
-    )
-    __require_output_feedback(rc)
-    return __train_fit(
-        rc, train_data, target_data, ps, st;
-        objective, solver, washout, return_states, kwargs...
-    )
+    ps2, st_after = addreadout!(rc, output_matrix, ps, st_after)
+    return return_states ? ((ps2, st_after), states_wo) : (ps2, st_after)
 end
 
 @generated function __setweight_rt(p::NamedTuple{K}, W) where {K}
@@ -371,6 +354,7 @@ function addreadout!(
                 "$(propertynames(rc.layers))"
         )
     )
+    any(Base.Fix2(isa, SVMReadout), rc.layers) && __svmreadout_matrix_error()
     new_ps = __addreadout(rc.layers, ps, W)
     return new_ps, st
 end

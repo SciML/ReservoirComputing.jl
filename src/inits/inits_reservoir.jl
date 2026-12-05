@@ -6,10 +6,12 @@ Create and return a random sparse reservoir matrix.
 The matrix will be of size specified by `dims`, with specified `sparsity`
 and scaled spectral radius according to `radius`.
 
+Every column keeps at least one nonzero entry, whatever the size and `sparsity`, so
+the matrix is never all zero and can be scaled to `radius`.
+
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -18,8 +20,10 @@ and scaled spectral radius according to `radius`.
 
   - `radius`: The desired spectral radius of the reservoir.
     Defaults to 1.0.
-  - `sparsity`: The sparsity level of the reservoir matrix,
-    controlling the fraction of zero elements. Defaults to 0.1.
+  - `sparsity`: Fraction of nonzero entries in each column of the reservoir matrix.
+    Each column has about `sparsity * n` nonzero entries for an `n`-by-`n` matrix and
+    never fewer than one, so reservoirs with `n < 1 / sparsity` get a single nonzero
+    entry per column. Defaults to 0.1.
   - `return_sparse`: flag for returning a `sparse` matrix.
     `true` requires `SparseArrays` to be loaded.
     Default is `false`.
@@ -37,6 +41,15 @@ julia> dense_matrix = rand_sparse(rng, 5, 5; sparsity = 0.8);
 
 julia> size(sparse_matrix) == size(dense_matrix) == (5, 5) &&
        count(!iszero, sparse_matrix) < count(!iszero, dense_matrix)
+true
+```
+
+Small reservoirs keep one nonzero entry per column:
+
+```jldoctest randsparse
+julia> small_matrix = rand_sparse(MersenneTwister(123), 5, 5);
+
+julia> all(==(1), count(!iszero, small_matrix; dims = 1))
 true
 ```
 
@@ -60,9 +73,296 @@ function rand_sparse(
     throw_sparse_error(return_sparse)
     check_res_size(dims...)
     lcl_sparsity = T(1) - sparsity #consistency with current implementations
-    reservoir_matrix = sparse_init(rng, T, dims...; sparsity = lcl_sparsity, std = std)
+    reservoir_matrix = __sparse_init(rng, T, dims...; sparsity = lcl_sparsity, std = std)
     reservoir_matrix = scale_radius!(reservoir_matrix, T(radius))
     check_inf_nan(reservoir_matrix)
+    return return_init_as(Val(return_sparse), reservoir_matrix)
+end
+
+@doc raw"""
+    small_world([rng], [T], dims...;
+        num_neighbors, rewiring_probability, radius=1.0, return_sparse=false)
+
+Create a reservoir whose connection topology follows the Watts-Strogatz small-world
+model. The initial ring lattice connects every node to `num_neighbors` neighbours;
+each clockwise edge is then rewired with probability `rewiring_probability`.
+Connection weights are sampled uniformly from ``[-1, 1]`` before the matrix is
+scaled to the requested spectral radius.
+
+## Arguments
+
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
+  - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
+  - `dims`: Dimensions of the reservoir matrix.
+
+## Keyword arguments
+
+  - `num_neighbors`: Even number of neighbours for each node in the initial ring
+    lattice. It must be at least two and smaller than the number of nodes.
+  - `rewiring_probability`: Probability in `[0, 1]` of rewiring each clockwise
+    lattice edge.
+  - `radius`: Desired spectral radius of the reservoir. Defaults to 1.0.
+  - `return_sparse`: Flag for returning a `sparse` matrix. `true` requires
+    `SparseArrays` to be loaded. Default is `false`.
+
+## Examples
+
+Create a ring lattice by disabling rewiring:
+
+```jldoctest smallworld
+julia> reservoir_matrix = small_world(MersenneTwister(123), 5, 5;
+           num_neighbors = 2, rewiring_probability = 0.0);
+
+julia> all(==(2), count(!iszero, reservoir_matrix; dims = 1))
+true
+```
+
+Request a sparse reservoir matrix:
+
+```jldoctest smallworld
+julia> reservoir_matrix = small_world(MersenneTwister(123), 5, 5;
+           num_neighbors = 2, rewiring_probability = 0.5, return_sparse = true);
+
+julia> reservoir_matrix isa SparseMatrixCSC{Float32} && size(reservoir_matrix) == (5, 5)
+true
+```
+"""
+function small_world(
+        rng::AbstractRNG, ::Type{T}, dims::Integer...;
+        num_neighbors::Integer,
+        rewiring_probability::Real,
+        radius::Real = one(T),
+        return_sparse::Bool = false
+    ) where {T <: Number}
+    throw_sparse_error(return_sparse)
+    check_res_size(dims...)
+    num_nodes = first(dims)
+
+    2 <= num_neighbors < num_nodes || throw(
+        ArgumentError(
+            "num_neighbors must be at least two and smaller than the number of nodes " *
+                "(got num_neighbors=$(num_neighbors), num_nodes=$(num_nodes))"
+        )
+    )
+    iseven(num_neighbors) || throw(
+        ArgumentError("num_neighbors must be even, got $(num_neighbors)")
+    )
+    zero(rewiring_probability) <= rewiring_probability <= one(rewiring_probability) || throw(
+        ArgumentError(
+            "rewiring_probability must be between zero and one, got $(rewiring_probability)"
+        )
+    )
+
+    adjacency_matrix = falses(num_nodes, num_nodes)
+    half_neighbors = num_neighbors ÷ 2
+    for current_node in 1:num_nodes, offset in 1:half_neighbors
+        neighbor_node = mod1(current_node + offset, num_nodes)
+        adjacency_matrix[current_node, neighbor_node] = true
+        adjacency_matrix[neighbor_node, current_node] = true
+    end
+
+    for current_node in 1:num_nodes, offset in 1:half_neighbors
+        neighbor_node = mod1(current_node + offset, num_nodes)
+        if rand(rng) < rewiring_probability
+            potential_new_neighbors = findall(
+                candidate -> candidate != current_node && !adjacency_matrix[current_node, candidate],
+                1:num_nodes,
+            )
+            isempty(potential_new_neighbors) && continue
+            new_neighbor_node = rand(rng, potential_new_neighbors)
+            adjacency_matrix[current_node, neighbor_node] = false
+            adjacency_matrix[neighbor_node, current_node] = false
+            adjacency_matrix[current_node, new_neighbor_node] = true
+            adjacency_matrix[new_neighbor_node, current_node] = true
+        end
+    end
+
+    weights = T(2) .* DeviceAgnostic.rand(rng, T, num_nodes, num_nodes) .- T(1)
+    weights = ifelse.(iszero.(weights), eps(T), weights)
+    reservoir_matrix = weights .* adjacency_matrix
+    reservoir_matrix = scale_radius!(reservoir_matrix, radius)
+    check_inf_nan(reservoir_matrix)
+
+    return return_init_as(Val(return_sparse), reservoir_matrix)
+end
+
+@doc raw"""
+    scale_free([rng], [T], dims...;
+        initial_nodes, attachments, radius=1.0, return_sparse=false)
+
+Create a reservoir whose undirected connection topology follows the
+Barabási-Albert preferential-attachment model. The network starts with a complete
+graph of `initial_nodes` nodes. Each remaining node connects to `attachments`
+different existing nodes, sampled with probability proportional to their degree.
+Connection weights are sampled uniformly from ``[-1, 1]`` before the matrix is
+scaled to the requested spectral radius.
+
+## Arguments
+
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
+  - `T`: Real floating-point type of the elements in the reservoir matrix.
+    Default is `Float32`.
+  - `dims`: Dimensions of the reservoir matrix.
+
+## Keyword arguments
+
+  - `initial_nodes`: Number of nodes in the initial complete graph. It must be at
+    least two and no larger than the total number of nodes.
+  - `attachments`: Number of existing nodes that each new node connects to. It
+    must be positive and no larger than `initial_nodes`.
+  - `radius`: Desired spectral radius of the reservoir. Defaults to 1.0.
+  - `return_sparse`: Flag for returning a `sparse` matrix. `true` requires
+    `SparseArrays` to be loaded. Default is `false`.
+
+## References
+
+Barabási, A.-L. and Albert, R. (1999). Emergence of scaling in random networks.
+*Science*, 286(5439), 509-512. [doi:10.1126/science.286.5439.509](https://doi.org/10.1126/science.286.5439.509)
+
+## Examples
+
+Create a scale-free reservoir:
+
+```jldoctest scalefree
+julia> reservoir_matrix = scale_free(MersenneTwister(123), 8, 8;
+           initial_nodes = 3, attachments = 2);
+
+julia> size(reservoir_matrix) == (8, 8) &&
+       (reservoir_matrix .!= 0) == transpose(reservoir_matrix .!= 0)
+true
+```
+
+Request a sparse reservoir matrix:
+
+```jldoctest scalefree
+julia> reservoir_matrix = scale_free(MersenneTwister(123), 8, 8;
+           initial_nodes = 3, attachments = 2, return_sparse = true);
+
+julia> reservoir_matrix isa SparseMatrixCSC{Float32} && size(reservoir_matrix) == (8, 8)
+true
+```
+"""
+function scale_free(
+        rng::AbstractRNG, ::Type{T}, dims::Integer...;
+        initial_nodes::Integer,
+        attachments::Integer,
+        radius = one(T),
+        return_sparse::Bool = false
+    ) where {T <: Number}
+    throw_sparse_error(return_sparse)
+    check_res_size(dims...)
+    num_nodes = first(dims)
+
+    T <: AbstractFloat || throw(
+        ArgumentError("scale_free requires a real floating-point element type, got $T")
+    )
+    radius isa Real || throw(ArgumentError("radius must be real, got $(typeof(radius))"))
+    isfinite(radius) || throw(
+        ArgumentError("radius must be finite, got $radius")
+    )
+    radius >= zero(radius) || throw(
+        ArgumentError("radius must be nonnegative, got $radius")
+    )
+    converted_radius = T(radius)
+    isfinite(converted_radius) || throw(
+        ArgumentError("radius must be finite after conversion to $T, got $radius")
+    )
+    radius > zero(radius) && iszero(converted_radius) && throw(
+        ArgumentError("positive radius $radius rounds to zero after conversion to $T")
+    )
+
+    2 <= initial_nodes <= num_nodes || throw(
+        ArgumentError(
+            "initial_nodes must be at least two and no larger than the number of nodes " *
+                "(got initial_nodes=$(initial_nodes), num_nodes=$(num_nodes))"
+        )
+    )
+    1 <= attachments <= initial_nodes || throw(
+        ArgumentError(
+            "attachments must be positive and no larger than initial_nodes " *
+                "(got attachments=$(attachments), initial_nodes=$(initial_nodes))"
+        )
+    )
+
+    adjacency_matrix = falses(num_nodes, num_nodes)
+    degrees = zeros(Int, num_nodes)
+    for first_node in 1:(initial_nodes - 1), second_node in (first_node + 1):initial_nodes
+        adjacency_matrix[first_node, second_node] = true
+        adjacency_matrix[second_node, first_node] = true
+        degrees[first_node] += 1
+        degrees[second_node] += 1
+    end
+
+    for new_node in (initial_nodes + 1):num_nodes
+        selected_nodes = falses(new_node - 1)
+        for _ in 1:attachments
+            available_degree = sum(
+                node -> selected_nodes[node] ? 0 : degrees[node], 1:(new_node - 1)
+            )
+            draw = rand(rng, 1:available_degree)
+            cumulative_degree = 0
+            selected_node = 0
+            for existing_node in 1:(new_node - 1)
+                selected_nodes[existing_node] && continue
+                cumulative_degree += degrees[existing_node]
+                if draw <= cumulative_degree
+                    selected_node = existing_node
+                    break
+                end
+            end
+
+            adjacency_matrix[new_node, selected_node] = true
+            adjacency_matrix[selected_node, new_node] = true
+            selected_nodes[selected_node] = true
+            degrees[new_node] += 1
+            degrees[selected_node] += 1
+        end
+    end
+
+    working_type = promote_type(T, Float64)
+    target_radius = working_type(converted_radius)
+    radius_tolerance = sqrt(eps(T))
+    max_weight_attempts = 100
+
+    reservoir_matrix = zeros(T, num_nodes, num_nodes)
+    accepted = false
+    for _ in 1:max_weight_attempts
+        weights = T(2) .* DeviceAgnostic.rand(rng, T, num_nodes, num_nodes) .- T(1)
+        weights = ifelse.(iszero.(weights), eps(T), weights)
+        reservoir_matrix .= weights .* adjacency_matrix
+
+        if iszero(converted_radius)
+            fill!(reservoir_matrix, zero(T))
+            accepted = true
+            break
+        end
+
+        spectral_radius = maximum(abs, eigvals(working_type.(reservoir_matrix)))
+        (!isfinite(spectral_radius) || iszero(spectral_radius)) && continue
+        reservoir_matrix .*= T(target_radius / spectral_radius)
+        any(!isfinite, reservoir_matrix) && continue
+        (reservoir_matrix .!= 0) == adjacency_matrix || continue
+
+        normalized_matrix = working_type.(reservoir_matrix) ./ target_radius
+        realized_radius = maximum(abs, eigvals(normalized_matrix))
+        if isapprox(
+                realized_radius, one(working_type);
+                rtol = radius_tolerance,
+                atol = zero(working_type)
+            )
+            accepted = true
+            break
+        end
+    end
+
+    accepted || throw(
+        ArgumentError(
+            "could not generate weights with spectral radius $converted_radius after " *
+                "$max_weight_attempts attempts; use a wider floating-point element type"
+        )
+    )
+    check_inf_nan(reservoir_matrix)
+
     return return_init_as(Val(return_sparse), reservoir_matrix)
 end
 
@@ -79,8 +379,7 @@ the top `top_k` connections, and scales the spectral radius to `radius`.
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -208,8 +507,7 @@ Returns an initializer to build a sparse reservoir matrix with the given
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -218,8 +516,11 @@ Returns an initializer to build a sparse reservoir matrix with the given
 
   - `max_value`: The maximum absolute value of elements in the matrix.
     Default is 1.0
-  - `sparsity`: The desired sparsity level of the reservoir matrix.
-    Default is 0.1
+  - `sparsity`: Threshold on the ratio of nonzero to zero entries of the matrix.
+    Random rotations are applied to the diagonal matrix until
+    `count(!iszero, W) / count(iszero, W) > sparsity`, so the fraction of nonzero
+    entries ends up slightly above `sparsity / (1 + sparsity)` (for example, about
+    9% for `0.1`, and about 37.5% for `0.6`). Default is 0.1
   - `sorted`: A boolean indicating whether to sort the singular values before
     creating the diagonal matrix. Default is `true`.
   - `reverse_sort`: A boolean indicating whether to reverse the sorted
@@ -290,6 +591,7 @@ function pseudo_svd(
         return_diag::Bool = false
     ) where {T <: Number}
     isempty(dims) && throw(ArgumentError("expected at least one dimension, got none"))
+    length(dims) == 1 || check_res_size(dims...)
     res_dim = Int(dims[1])
 
     reservoir_matrix = create_diag(
@@ -302,7 +604,9 @@ function pseudo_svd(
         i = rand_range(rng, res_dim)
         j = rand_range(rng, res_dim)
         θ = DeviceAgnostic.rand(rng, T) * T(2) .- T(1)
-        reservoir_matrix = reservoir_matrix * create_qmatrix(rng, T, res_dim, i, j, θ)
+        if i != j
+            reservoir_matrix = reservoir_matrix * create_qmatrix(rng, T, res_dim, i, j, θ)
+        end
         tmp = get_sparsity(reservoir_matrix, res_dim)
     end
     check_inf_nan(reservoir_matrix)
@@ -378,8 +682,7 @@ closest valid order is used.
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -405,7 +708,7 @@ julia> size(res_matrix)
 """
 function chaotic_init(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
-        extra_edge_probability::AbstractFloat = T(0.1f0), radius::AbstractFloat = one(T),
+        extra_edge_probability::Real = T(0.1f0), radius::Real = one(T),
         return_sparse::Bool = false
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
@@ -440,7 +743,7 @@ function chaotic_init(
     reservoir_matrix = random_weight_matrix .* adjacency_matrix
     current_spectral_radius = maximum(abs, eigvals(reservoir_matrix))
     if current_spectral_radius != 0
-        reservoir_matrix .*= radius / current_spectral_radius
+        reservoir_matrix .*= float(radius) / current_spectral_radius
     end
     check_inf_nan(reservoir_matrix)
 
@@ -449,7 +752,7 @@ end
 
 function digital_chaotic_adjacency(
         rng::AbstractRNG, bit_precision::Integer;
-        extra_edge_probability::AbstractFloat = 0.1
+        extra_edge_probability::Real = 0.1
     )
     matrix_order = 2^(2 * bit_precision)
     adjacency_matrix = DeviceAgnostic.zeros(rng, Int, matrix_order, matrix_order)
@@ -469,8 +772,8 @@ end
 
 """
     low_connectivity([rng], [T], dims...;
-        connected=false, in_degree = 1, radius = 1.0,
-        cut_cycle = false, radius=nothing, return_sparse = false)
+        connected=false, in_degree = 1, cut_cycle = false,
+        radius=nothing, return_sparse = false)
 
 Construct an internal reservoir connectivity matrix with low connectivity.
 
@@ -481,8 +784,7 @@ otherwise, it generates a random connectivity pattern.
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -493,8 +795,6 @@ otherwise, it generates a random connectivity pattern.
     Default is `false`.
   - `in_degree`: The number of incoming connections per node.
     Must not exceed the number of nodes. Default is 1.
-  - `radius`: The desired spectral radius of the reservoir.
-    Defaults to 1.0.
   - `cut_cycle`: If `true`, removes one edge from the cycle to cut it.
     Default is `false`.
   - `radius`: The desired spectral radius of the reservoir.
@@ -516,7 +816,7 @@ true
 function low_connectivity(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         return_sparse::Bool = false, connected::Bool = false,
-        in_degree::Integer = 1, radius::Union{AbstractFloat, Nothing} = nothing,
+        in_degree::Integer = 1, radius::Union{Real, Nothing} = nothing,
         kwargs...
     ) where {T <: Number}
     check_res_size(dims...)
@@ -545,8 +845,7 @@ end
 
 function build_cycle(
         ::Val{false}, rng::AbstractRNG, ::Type{T}, res_size::Int;
-        in_degree::Integer = 1, radius::Number = T(1.0f0),
-        cut_cycle::Bool = false
+        in_degree::Integer = 1, cut_cycle::Bool = false
     ) where {T <: Number}
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, res_size, res_size)
     for idx in 1:res_size
@@ -555,13 +854,12 @@ function build_cycle(
             reservoir_matrix[idx, jdx] = T(randn(rng))
         end
     end
-    reservoir_matrix = scale_radius!(reservoir_matrix, T(radius))
     return reservoir_matrix
 end
 
 function build_cycle(
         ::Val{true}, rng::AbstractRNG, ::Type{T}, res_size::Int;
-        in_degree::Integer = 1, radius::Number = T(1.0f0), cut_cycle::Bool = false
+        in_degree::Integer = 1, cut_cycle::Bool = false
     ) where {
         T <:
         Number,
@@ -572,7 +870,6 @@ function build_cycle(
         reservoir_matrix[perm[idx], perm[idx + 1]] = T(randn(rng))
     end
     reservoir_matrix[perm[res_size], perm[1]] = T(randn(rng))
-    reservoir_matrix = scale_radius!(reservoir_matrix, T(radius))
     if cut_cycle
         cut_cycle_edge!(reservoir_matrix, rng)
     end
@@ -610,8 +907,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -713,7 +1009,7 @@ julia> res_matrix = delay_line(5, 5; return_sparse=true)
 function delay_line(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         delay_weight::Union{Number, AbstractVector} = T(0.1f0), delay_shift::Integer = 1,
-        return_sparse::Bool = false, radius::Union{AbstractFloat, Nothing} = nothing,
+        return_sparse::Bool = false, radius::Union{Real, Nothing} = nothing,
         kwargs...
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
@@ -744,8 +1040,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -873,7 +1168,7 @@ function delayline_backward(
         delay_weight::Union{Number, AbstractVector} = T(0.1f0),
         fb_weight::Union{Number, AbstractVector} = T(0.1f0), delay_shift::Integer = 1,
         fb_shift::Integer = 1, return_sparse::Bool = false,
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         delay_kwargs::NamedTuple = NamedTuple(),
         fb_kwargs::NamedTuple = NamedTuple()
     ) where {T <: Number}
@@ -908,8 +1203,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix.
     Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
@@ -1031,7 +1325,7 @@ function cycle_jumps(
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
         jump_weight::Union{Number, AbstractVector} = T(0.1f0),
         jump_size::Integer = 3, return_sparse::Bool = false,
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         cycle_kwargs::NamedTuple = NamedTuple(),
         jump_kwargs::NamedTuple = NamedTuple()
     ) where {T <: Number}
@@ -1063,8 +1357,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1151,7 +1444,7 @@ julia> res_matrix = simple_cycle(5, 5; return_sparse=true)
 function simple_cycle(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
-        return_sparse::Bool = false, radius::Union{AbstractFloat, Nothing} = nothing,
+        return_sparse::Bool = false, radius::Union{Real, Nothing} = nothing,
         kwargs...
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
@@ -1182,16 +1475,17 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
 ## Keyword arguments
 
   - `cycle_weight`: Weight of the upper cycle connections in the reservoir matrix.
+    This can be provided as a single value or as a vector of length `res_size`.
     Default is 0.1.
   - `second_cycle_weight`: Weight of the lower cycle connections in the reservoir matrix.
+    This can be provided as a single value or as a vector of length `res_size`.
     Default is 0.1.
   - `radius`: The desired spectral radius of the reservoir.
     If `nothing` is passed, no scaling takes place.
@@ -1230,22 +1524,25 @@ function double_cycle(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
         second_cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         return_sparse::Bool = false
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
     check_res_size(dims...)
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
+    res_size = size(reservoir_matrix, 1)
+    first_weights = __expand_weight(T, cycle_weight, res_size)
+    second_weights = __expand_weight(T, second_cycle_weight, res_size)
 
     for uidx in first(axes(reservoir_matrix, 1)):(last(axes(reservoir_matrix, 1)) - 1)
-        reservoir_matrix[uidx + 1, uidx] = T.(cycle_weight)
+        reservoir_matrix[uidx + 1, uidx] = first_weights[uidx]
     end
     for lidx in (first(axes(reservoir_matrix, 1)) + 1):last(axes(reservoir_matrix, 1))
-        reservoir_matrix[lidx - 1, lidx] = T.(second_cycle_weight)
+        reservoir_matrix[lidx - 1, lidx] = second_weights[lidx - 1]
     end
 
-    reservoir_matrix[1, dims[1]] = T.(second_cycle_weight)
-    reservoir_matrix[dims[1], 1] = T.(cycle_weight)
+    reservoir_matrix[1, dims[1]] = second_weights[end]
+    reservoir_matrix[dims[1], 1] = first_weights[end]
     scale_radius!(reservoir_matrix, radius)
     return return_init_as(Val(return_sparse), reservoir_matrix)
 end
@@ -1271,8 +1568,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1371,7 +1667,7 @@ function true_doublecycle(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
         second_cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
-        return_sparse::Bool = false, radius::Union{AbstractFloat, Nothing} = nothing,
+        return_sparse::Bool = false, radius::Union{Real, Nothing} = nothing,
         cycle_kwargs::NamedTuple = NamedTuple(),
         second_cycle_kwargs::NamedTuple = NamedTuple()
     ) where {T <: Number}
@@ -1408,8 +1704,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1517,7 +1812,7 @@ function selfloop_cycle(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
         selfloop_weight::Union{Number, AbstractVector} = T(0.1f0),
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         return_sparse::Bool = false, selfloop_kwargs::NamedTuple = NamedTuple(),
         cycle_kwargs::NamedTuple = NamedTuple()
     ) where {T <: Number}
@@ -1553,8 +1848,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1566,8 +1860,10 @@ W_{i,j} =
     you want to populate.
     Default is 0.1.
   - `selfloop_weight`: Weight of the self loops in the reservoir matrix.
+    This can be provided as a single value or as a vector of length `res_size`.
     Default is 0.1.
-  - `fb_weight`: Weight of the self loops in the reservoir matrix.
+  - `fb_weight`: Weight of the backward connections in the reservoir matrix.
+    This can be provided as a single value or as a vector of length `res_size`.
     Default is 0.1.
   - `radius`: The desired spectral radius of the reservoir.
     If `nothing` is passed, no scaling takes place.
@@ -1601,23 +1897,25 @@ function selfloop_backward_cycle(
         cycle_weight::Union{Number, AbstractVector} = T(0.1f0),
         selfloop_weight::Union{Number, AbstractVector} = T(0.1f0),
         fb_weight::Union{Number, AbstractVector} = T(0.1f0),
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         return_sparse::Bool = false
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
     check_res_size(dims...)
     reservoir_matrix = simple_cycle(
         rng, T, dims...;
-        cycle_weight = T.(cycle_weight), return_sparse = false
+        cycle_weight = __expand_weight(T, cycle_weight, first(dims)), return_sparse = false
     )
+    selfloop_weights = __expand_weight(T, selfloop_weight, size(reservoir_matrix, 1))
+    fb_weights = __expand_weight(T, fb_weight, size(reservoir_matrix, 1))
     for idx in axes(reservoir_matrix, 1)
         if isodd(idx)
-            reservoir_matrix[idx, idx] = T.(selfloop_weight)
+            reservoir_matrix[idx, idx] = selfloop_weights[idx]
         end
     end
     for idx in (first(axes(reservoir_matrix, 1)) + 1):last(axes(reservoir_matrix, 1))
         if iseven(idx)
-            reservoir_matrix[idx - 1, idx] = T.(fb_weight)
+            reservoir_matrix[idx - 1, idx] = fb_weights[idx]
         end
     end
     scale_radius!(reservoir_matrix, radius)
@@ -1647,8 +1945,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1790,7 +2087,7 @@ function selfloop_delayline_backward(
         delay_weight::Union{Number, AbstractVector} = T(0.1f0),
         fb_weight::Union{Number, AbstractVector} = delay_weight,
         selfloop_weight::Union{Number, AbstractVector} = T(0.1f0),
-        return_sparse::Bool = false, radius::Union{AbstractFloat, Nothing} = nothing,
+        return_sparse::Bool = false, radius::Union{Real, Nothing} = nothing,
         delay_kwargs::NamedTuple = NamedTuple(),
         fb_kwargs::NamedTuple = NamedTuple(),
         selfloop_kwargs::NamedTuple = NamedTuple()
@@ -1827,8 +2124,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -1936,7 +2232,7 @@ function selfloop_forwardconnection(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         forward_weight::Union{Number, AbstractVector} = T(0.1f0),
         selfloop_weight::Union{Number, AbstractVector} = T(0.1f0), shift::Integer = 2,
-        return_sparse::Bool = false, radius::Union{AbstractFloat, Nothing} = nothing,
+        return_sparse::Bool = false, radius::Union{Real, Nothing} = nothing,
         delay_kwargs::NamedTuple = NamedTuple(),
         selfloop_kwargs::NamedTuple = NamedTuple()
     ) where {T <: Number}
@@ -1968,8 +2264,7 @@ W_{i,j} =
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -2061,7 +2356,7 @@ julia> reservoir_matrix = forward_connection(10, 10; return_sparse=true)
 function forward_connection(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         forward_weight::Union{Number, AbstractVector} = T(0.1f0),
-        radius::Union{AbstractFloat, Nothing} = nothing, return_sparse::Bool = false,
+        radius::Union{Real, Nothing} = nothing, return_sparse::Bool = false,
         kwargs...
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
@@ -2097,8 +2392,7 @@ W_{i,j} =
 
 # Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()` from
-    WeightInitializers.
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Element type of the matrix. Default is `Float32`.
   - `dims`: Dimensions of the output matrix (must be two-dimensional).
 
@@ -2157,7 +2451,7 @@ julia> res_matrix = block_diagonal(10, 10; block_size=2, block_weight=[0.5, 2.0,
 function block_diagonal(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         block_weight::Union{Number, AbstractVector} = T(1),
-        block_size::Integer = 1, radius::Union{AbstractFloat, Nothing} = nothing,
+        block_size::Integer = 1, radius::Union{Real, Nothing} = nothing,
         return_sparse::Bool = false
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
@@ -2211,8 +2505,7 @@ This construction yields:
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -2238,37 +2531,28 @@ This construction yields:
 Default kwargs:
 
 ```jldoctest forcon
-julia> reservoir_matrix = permutation_init(5, 5)
-5×5 Matrix{Float32}:
- 0.0  0.0  0.0  0.0  0.1
- 0.0  0.1  0.0  0.0  0.0
- 0.1  0.0  0.0  0.0  0.0
- 0.0  0.0  0.1  0.0  0.0
- 0.0  0.0  0.0  0.1  0.0
+julia> m = permutation_init(5, 5);
+
+julia> size(m) == (5, 5) && count(!iszero, m) == 5 && sort(vec(m[m .!= 0])) == fill(0.1f0, 5)
+true
 ```
 
 Changing the weights magnitudes to a different unique value:
 
 ```jldoctest forcon
-julia> reservoir_matrix = permutation_init(5, 5; weight=0.99)
-5×5 Matrix{Float32}:
- 0.0   0.0   0.0   0.0   0.99
- 0.0   0.99  0.0   0.0   0.0
- 0.99  0.0   0.0   0.0   0.0
- 0.0   0.0   0.99  0.0   0.0
- 0.0   0.0   0.0   0.99  0.0
+julia> m = permutation_init(5, 5; weight=0.99);
+
+julia> size(m) == (5, 5) && count(!iszero, m) == 5 && sort(vec(m[m .!= 0])) == fill(0.99f0, 5)
+true
 ```
 
 Changing the weights signs with different sign patterns:
 
 ```jldoctest forcon
-julia> reservoir_matrix = permutation_init(5, 5; signs = RandomSigns())
-5×5 Matrix{Float32}:
- 0.0  0.1   0.0  0.0   0.0
- 0.0  0.0  -0.1  0.0   0.0
- 0.1  0.0   0.0  0.0   0.0
- 0.0  0.0   0.0  0.0  -0.1
- 0.0  0.0   0.0  0.1   0.0
+julia> m = permutation_init(5, 5; signs = RandomSigns());
+
+julia> size(m) == (5, 5) && count(!iszero, m) == 5 && sort(abs.(vec(m[m .!= 0]))) == fill(0.1f0, 5)
+true
 ```
 
 Changing the weights to random numbers. Note that the length of the given array
@@ -2286,13 +2570,11 @@ true
 Returning a sparse matrix:
 
 ```jldoctest forcon
-julia> reservoir_matrix = permutation_init(5, 5; return_sparse=true)
-5×5 SparseMatrixCSC{Float32, Int64} with 5 stored entries:
-  ⋅    ⋅    ⋅    ⋅   0.1
-  ⋅   0.1   ⋅    ⋅    ⋅
- 0.1   ⋅    ⋅    ⋅    ⋅
-  ⋅    ⋅   0.1   ⋅    ⋅
-  ⋅    ⋅    ⋅   0.1   ⋅
+julia> reservoir_matrix = permutation_init(MersenneTwister(123), 5, 5; return_sparse=true);
+
+julia> reservoir_matrix isa SparseMatrixCSC && size(reservoir_matrix) == (5, 5) &&
+           nnz(reservoir_matrix) == 5 && sort(abs.(nonzeros(reservoir_matrix))) == fill(0.1f0, 5)
+true
 ```
 
 """
@@ -2300,10 +2582,11 @@ function permutation_init(
         rng::AbstractRNG, ::Type{T}, dims::Integer...;
         weight = T(0.1), return_sparse::Bool = false,
         permutation_matrix::Union{Nothing, AbstractMatrix} = nothing,
-        radius::Union{AbstractFloat, Nothing} = nothing,
+        radius::Union{Real, Nothing} = nothing,
         kwargs...
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
+    check_res_size(dims...)
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
     self_loop!(rng, reservoir_matrix, weight; kwargs...)
     permute_matrix!(rng, reservoir_matrix, permutation_matrix)
@@ -2320,8 +2603,7 @@ Creates a diagonal reservoir [Fette2005](@cite).
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()`from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix.
 
@@ -2422,6 +2704,7 @@ function diagonal_init(
         return_diag::Bool = false, kwargs...
     ) where {T <: Number}
     throw_sparse_error(return_sparse)
+    check_res_size(dims...)
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
     self_loop!(rng, reservoir_matrix, weight; kwargs...)
     if return_diag
@@ -2518,8 +2801,7 @@ It guarantees structural symmetry by only adding complete diagonals.
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()` from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix. Must be square.
 
@@ -2617,8 +2899,7 @@ with random uniform weights in the range `(-1, 1)` until the target `sparsity` i
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()` from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix. Must be square.
 
@@ -2735,8 +3016,7 @@ minimal-complexity Echo State Networks (ESNs).
 
 ## Arguments
 
-  - `rng`: Random number generator. Default is `Utils.default_rng()` from
-    [WeightInitializers](https://lux.csail.mit.edu/stable/api/Building_Blocks/WeightInitializers).
+  - `rng`: Random number generator. Default is `Xoshiro(1234)`.
   - `T`: Type of the elements in the reservoir matrix. Default is `Float32`.
   - `dims`: Dimensions of the reservoir matrix. Must be square.
 
@@ -2849,7 +3129,7 @@ for initializer in (
         :selfloop_cycle, :selfloop_backward_cycle, :selfloop_delayline_backward, :selfloop_forwardconnection,
         :forward_connection, :true_doublecycle, :block_diagonal, :permutation_init,
         :diagonal_init, :wigner_init, :rand_hyper, :band_init, :toeplitz_init,
-        :dale_sparse,
+        :dale_sparse, :scale_free, :small_world,
     )
     @eval begin
         function ($initializer)(dims::Integer...; kwargs...)
