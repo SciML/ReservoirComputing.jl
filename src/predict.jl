@@ -1,6 +1,6 @@
 @doc raw"""
     predict(rc, steps::Integer, ps, st; initialdata)
-    predict(rc, data::AbstractMatrix, ps, st)
+    predict(rc, data::AbstractMatrix, ps, st; initial_feedback=nothing)
 
 Run the model either in (1) closed-loop (auto-regressive) mode for a fixed number
 of steps, or in (2) teacher-forced (point-by-point) mode over a given input
@@ -50,6 +50,12 @@ sequence.
   `(data, teacher_data)` when forcing output feedback.
 - `ps`: Model parameters.
 - `st`: Model states.
+
+### Keyword Arguments
+
+- `initial_feedback`: Output fed back at the first column, for models with output
+  feedback. Pass the last target or last prediction to continue a sequence.
+  Default: zeros.
 
 ### Returns
 
@@ -127,18 +133,26 @@ function predict(
     return __predict(res, rc, steps, ps, st; initialdata = initialdata)
 end
 
-function predict(rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st)
+function predict(
+        rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st;
+        initial_feedback::Union{Nothing, AbstractVector} = nothing
+    )
+    __has_output_feedback(rc) &&
+        return __feedback_predict(rc, data, ps, st, initial_feedback)
+    initial_feedback === nothing || throw(
+        ArgumentError("initial_feedback requires a model with output feedback")
+    )
     res = hasfield(typeof(rc), :reservoir) ? rc.reservoir : nothing
     return __predict(res, rc, data, ps, st)
 end
 
 function predict(
         rc::AbstractReservoirComputer,
-        data::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        (input_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
         ps, st
     )
-    res = hasfield(typeof(rc), :reservoir) ? rc.reservoir : nothing
-    return __predict(res, rc, data, ps, st)
+    __validate_feedback_data(rc, input_data, teacher_data, "predict")
+    return __feedback_predict(rc, input_data, ps, st, teacher_data)
 end
 
 function __predict(
@@ -179,39 +193,40 @@ function __predict(
     return __autoregressive_predict(rc, steps, ps, st, initialdata)
 end
 
-function __zero_feedback(data::AbstractMatrix, fb_dims::Integer)
-    y0 = similar(data, fb_dims)
-    fill!(y0, zero(eltype(data)))
-    return y0
+__first_feedback(teacher::AbstractMatrix, _, _) = teacher[:, 1]
+__first_feedback(::Nothing, data, fb_dims) = fill!(similar(data, fb_dims), zero(eltype(data)))
+function __first_feedback(initial_feedback::AbstractVector, _, fb_dims)
+    length(initial_feedback) == fb_dims || throw(
+        DimensionMismatch(
+            "initial_feedback has length $(length(initial_feedback)), expected " *
+                "feedback_dims=$fb_dims"
+        )
+    )
+    return initial_feedback
 end
 
-function __feedback_predict(rc, data, ps, st, teacher)
+__next_feedback(teacher::AbstractMatrix, _, t) = teacher[:, t]
+__next_feedback(_, previous_output, _) = previous_output
+
+function __feedback_predict(rc, data, ps, st, feedback)
     __require_nonempty_data(data, "predict")
     n_samples = size(data, 2)
     fb_dims = Int(__reservoir_cell(rc).feedback_dims)
-    y_fb = if teacher === nothing
-        __zero_feedback(data, fb_dims)
-    else
-        __validate_feedback_data(rc, data, teacher, "predict")
-        teacher[:, 1]
-    end
-
-    first_output, st = apply(rc, (data[:, 1], y_fb), ps, st)
-    __require_closed_loop_dimension(first_output, fb_dims, 1)
-    outputs = similar(first_output, size(first_output, 1), n_samples)
-    outputs[:, 1] .= first_output
+    y_fb = __first_feedback(feedback, data, fb_dims)
+    current_output, st = apply(rc, (data[:, 1], y_fb), ps, st)
+    __require_closed_loop_dimension(current_output, fb_dims, 1)
+    outputs = similar(current_output, size(current_output, 1), n_samples)
+    outputs[:, 1] .= current_output
 
     for t in 2:n_samples
-        y_fb = teacher === nothing ? outputs[:, t - 1] : teacher[:, t]
+        y_fb = __next_feedback(feedback, current_output, t)
         current_output, st = apply(rc, (data[:, t], y_fb), ps, st)
-        __require_closed_loop_dimension(current_output, fb_dims, t)
         outputs[:, t] .= current_output
     end
     return outputs, st
 end
 
 function __predict(::Any, rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st)
-    __has_output_feedback(rc) && return __feedback_predict(rc, data, ps, st, nothing)
     __require_nonempty_data(data, "predict")
     n_samples = size(data, 2)
 
@@ -225,23 +240,4 @@ function __predict(::Any, rc::AbstractReservoirComputer, data::AbstractMatrix, p
         outputs[:, idx] .= current_output
     end
     return outputs, st
-end
-
-function __predict(
-        ::Any, rc::AbstractReservoirComputer,
-        data::Tuple{<:AbstractMatrix, <:AbstractMatrix}, ps, st
-    )
-    train_data, teacher_data = data
-    return __feedback_predict(rc, train_data, ps, st, teacher_data)
-end
-
-function __predict(
-        ::AbstractSciMLProblemReservoir,
-        ::AbstractReservoirComputer,
-        ::Tuple{<:AbstractMatrix, <:AbstractMatrix}, ::Any, ::Any
-    )
-    return error(
-        "Teacher-forced `predict(rc, (data, teacher), ps, st)` for a " *
-            "`SciMLProblemReservoir` requires the `RCODEReservoirExt` extension."
-    )
 end

@@ -67,9 +67,13 @@ and optional output feedback [Jaeger2004](@cite).
 \end{aligned}
 ```
 
-The \(\mathbf{W}_{\mathrm{fb}}\mathbf{y}(t-1)\) term is included only when
-`use_feedback=true`. During training, \(\mathbf{y}\) is the teacher signal;
+The ``\mathbf{W}_{\mathrm{fb}}\mathbf{y}(t-1)`` term is included only when
+`use_feedback=true`. During training, ``\mathbf{y}`` is the teacher signal;
 after training it is the model's previous output.
+
+[`ESN`](@ref) and [`ReservoirComputer`](@ref) supply the feedback signal in
+[`train`](@ref), [`collectstates`](@ref) and [`predict`](@ref).
+[`ReservoirChain`](@ref) and [`DeepESN`](@ref) do not support output feedback.
 
 ## Arguments
 
@@ -241,12 +245,12 @@ end
 function __esncell_step(esn::ESNCell, inp, hidden_state, ps, st, feedback)
     T = eltype(inp)
     bias = safe_getproperty(ps, Val(:bias))
-    preact = dense_bias(ps.input_matrix, inp, nothing) .+
-        dense_bias(ps.reservoir_matrix, hidden_state, bias)
+    win_inp = dense_bias(ps.input_matrix, inp, nothing)
     if feedback !== nothing
-        preact = preact .+ dense_bias(ps.feedback_matrix, feedback, nothing)
+        win_inp = win_inp .+ dense_bias(ps.feedback_matrix, feedback, nothing)
     end
-    candidate_h = esn.activation.(preact)
+    w_state = dense_bias(ps.reservoir_matrix, hidden_state, bias)
+    candidate_h = esn.activation.(win_inp .+ w_state)
     lc = __format_leak(T, esn.leak_coefficient)
     h_new = __one_minus_leak(T, lc) .* hidden_state .+ lc .* candidate_h
     return (h_new, (h_new,)), st
@@ -255,7 +259,9 @@ end
 function (esn::ESNCell)((inp, (hidden_state,))::InputType, ps, st::NamedTuple)
     has_feedback(esn) && throw(
         ArgumentError(
-            "ESNCell with use_feedback=true expects input (u, y_prev), got a single array"
+            "ESNCell with use_feedback=true expects input (u, y_prev), got a single " *
+                "array. ESN and ReservoirComputer supply y_prev; ReservoirChain does not " *
+                "support output feedback"
         )
     )
     return __esncell_step(esn, inp, hidden_state, ps, st, nothing)

@@ -26,7 +26,7 @@ Echo State Network [Jaeger2004](@cite).
 \end{aligned}
 ```
 
-The \(\mathbf{W}_{\mathrm{fb}}\mathbf{y}(t-1)\) term is included only when
+The ``\mathbf{W}_{\mathrm{fb}}\mathbf{y}(t-1)`` term is included only when
 `use_feedback=true`. Train with teacher forcing; `predict` then feeds the
 previous model output back through `W_fb`.
 
@@ -109,10 +109,20 @@ function ESN(
         readout_activation = identity,
         state_modifiers = (),
         readout_in_dims = nothing,
+        use_feedback::BoolType = False(),
+        feedback_dims::IntegerType = out_dims,
         kwargs...
     )
+    Int(feedback_dims) == Int(out_dims) || throw(
+        ArgumentError(
+            "feedback_dims must equal out_dims=$out_dims in an ESN, got $feedback_dims"
+        )
+    )
     cell = StatefulLayer(
-        ESNCell(in_dims => res_dims, activation; kwargs..., feedback_dims = out_dims)
+        ESNCell(
+            in_dims => res_dims, activation; use_feedback,
+            feedback_dims = known(static(use_feedback)) ? out_dims : 0, kwargs...
+        )
     )
     mods_tuple = state_modifiers isa Tuple || state_modifiers isa AbstractVector ?
         Tuple(state_modifiers) : (state_modifiers,)

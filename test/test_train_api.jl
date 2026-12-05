@@ -171,6 +171,64 @@ end
     )
 end
 
+@testset "ESN output feedback: continuing a driven prediction" begin
+    ones_init(rng, dims...) = ones(Float32, dims...)
+    zeros_init(rng, dims...) = zeros(Float32, dims...)
+    model = ESN(
+        1, 1, 1, identity;
+        use_feedback = true, init_input = ones_init, init_feedback = ones_init,
+        init_reservoir = zeros_init, init_state = zeros_init,
+    )
+    ps, st = setup(MersenneTwister(0), model)
+    ps = merge(ps, (readout = (; weight = ones(Float32, 1, 1)),))
+    data = ones(Float32, 1, 4)
+
+    full, _ = predict(model, data, ps, st)
+    @test full == Float32[1 2 3 4]
+    head, st_head = predict(model, data[:, 1:2], ps, st)
+    tail, _ = predict(model, data[:, 3:4], ps, st_head; initial_feedback = head[:, end])
+    @test hcat(head, tail) == full
+
+    targets = Float32[1 2 3 4]
+    ps_trained, st_trained = train(model, data, targets, ps, st)
+    continued, _ = predict(
+        model, data, ps_trained, st_trained; initial_feedback = targets[:, end]
+    )
+    @test continued ≈ Float32[5 6 7 8]
+
+    @test_throws DimensionMismatch predict(
+        model, data, ps, st; initial_feedback = zeros(Float32, 2)
+    )
+    plain = ESN(1, 5, 1)
+    ps_plain, st_plain = setup(MersenneTwister(0), plain)
+    @test_throws ArgumentError predict(
+        plain, data, ps_plain, st_plain; initial_feedback = zeros(Float32, 1)
+    )
+end
+
+@testset "output feedback is limited to models that supply it" begin
+    @test_throws ArgumentError ESN(3, 20, 2; use_feedback = true, feedback_dims = 7)
+
+    chain = ReservoirChain(
+        StatefulLayer(ESNCell(3 => 20; use_feedback = true, feedback_dims = 2)),
+        LinearReadout(20 => 2)
+    )
+    ps, st = setup(MersenneTwister(0), chain)
+    X, Y = rand(Float32, 3, 30), rand(Float32, 2, 30)
+    @test_throws "ReservoirChain does not support" train(chain, X, Y, ps, st)
+    @test_throws "ReservoirChain does not support" predict(chain, X, ps, st)
+    @test_throws "such as ESN or ReservoirComputer" train(chain, (X, Y), Y, ps, st)
+end
+
+@testset "ReservoirComputer accepts reservoir-defined inputs" begin
+    rc = ReservoirComputer(
+        ReservoirChain(x -> Float32[x]), LinearReadout(1 => 1; include_collect = false)
+    )
+    ps, st = setup(MersenneTwister(0), rc)
+    ps = merge(ps, (readout = (; weight = ones(Float32, 1, 1)),))
+    @test first(rc(2.0f0, ps, st)) == Float32[2]
+end
+
 @testset "train rejects targets with wrong number of rows" begin
     rng = MersenneTwister(77)
     X = randn(rng, Float32, 2, 30)

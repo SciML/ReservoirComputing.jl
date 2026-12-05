@@ -132,12 +132,7 @@ function __resolve_readout_in_dims(
     return Int(readout_in_dims)
 end
 
-@inline __driving_input(inp::AbstractArray) = inp
-@inline function __driving_input(
-        (inp, _)::Tuple{<:AbstractArray, <:AbstractArray}
-    )
-    return inp
-end
+@inline __driving_input(rc, inp) = __has_output_feedback(rc) ? first(inp) : inp
 
 function __reservoir_cell(rc)
     res = getproperty(rc, Val(:reservoir))
@@ -150,7 +145,8 @@ __has_output_feedback(rc) = has_feedback(__reservoir_cell(rc))
 function __require_output_feedback(rc)
     __has_output_feedback(rc) || throw(
         ArgumentError(
-            "teacher data requires a reservoir with use_feedback=true"
+            "teacher data requires a model such as ESN or ReservoirComputer whose " *
+                "reservoir cell has use_feedback=true"
         )
     )
     return nothing
@@ -179,7 +175,7 @@ end
 function __partial_apply(rc::AbstractReservoirComputer, inp, ps, st)
     out, st_res = apply(rc.reservoir, inp, ps.reservoir, st.reservoir)
     out, st_mods = __apply_state_modifiers(
-        rc.state_modifiers, out, __driving_input(inp),
+        rc.state_modifiers, out, __driving_input(rc, inp),
         ps.state_modifiers, st.state_modifiers
     )
     return out, (reservoir = st_res, state_modifiers = st_mods)
@@ -198,7 +194,7 @@ Harvest reservoir features over the columns of `data`.
 
 When the reservoir has output feedback (`use_feedback=true`), `data` must be
 `(train_data, teacher_data)` with matching column counts. Column `t` of
-`teacher_data` is the feedback \(\mathbf{y}(t-1)\) used with input column `t`.
+`teacher_data` is the feedback ``\mathbf{y}(t-1)`` used with input column `t`.
 """
 function collectstates(
         rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st::NamedTuple
@@ -207,17 +203,14 @@ function collectstates(
 end
 
 function collectstates(
-        rc::AbstractReservoirComputer,
-        data::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        rc::AbstractLuxLayer,
+        (train_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
         ps, st::NamedTuple
     )
-    res = getproperty(rc, Val(:reservoir))
-    res === nothing && throw(
-        ArgumentError(
-            "teacher data requires a reservoir with use_feedback=true"
-        )
+    __validate_feedback_data(rc, train_data, teacher_data, "collectstates")
+    return __harvest_states(
+        rc, zip(eachcol(train_data), eachcol(teacher_data)), train_data, ps, st
     )
-    return __collectstates(res, rc, data, ps, st)
 end
 
 function __collectstates(
@@ -259,17 +252,6 @@ function __collectstates(
         )
     )
     return __harvest_states(rc, eachcol(data), data, ps, st)
-end
-
-function __collectstates(
-        _, rc::AbstractReservoirComputer,
-        data::Tuple{<:AbstractMatrix, <:AbstractMatrix}, ps, st::NamedTuple
-    )
-    train_data, teacher_data = data
-    __validate_feedback_data(rc, train_data, teacher_data, "collectstates")
-    return __harvest_states(
-        rc, zip(eachcol(train_data), eachcol(teacher_data)), train_data, ps, st
-    )
 end
 
 __set_readout_weight(ps_readout::NamedTuple, wro) = merge(ps_readout, (; weight = wro))
