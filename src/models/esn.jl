@@ -66,7 +66,10 @@ Composition:
 
 ## Inputs
 
-  - `x :: AbstractArray (in_dims, batch)`
+  - `x :: AbstractArray (in_dims, batch)` when `use_feedback=false`.
+  - `(x, y_prev)` when `use_feedback=true`, with
+    `y_prev :: AbstractArray (out_dims, batch)`. Each driving column in `x`
+    needs a corresponding feedback column in `y_prev`.
 
 ## Returns
 

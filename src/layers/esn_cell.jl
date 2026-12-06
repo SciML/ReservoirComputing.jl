@@ -102,13 +102,15 @@ after training it is the model's previous output.
 
 ## Inputs
 
-  - **Case 1:** `x :: AbstractArray (in_dims, batch)`
+  - **Case 1:** `x :: AbstractArray (in_dims, batch)` when `use_feedback=false`.
     A fresh state is created via `init_state`; the call is forwarded to Case 2.
-  - **Case 2:** `(x, (h,))` where `h :: AbstractArray (out_dims, batch)`
+  - **Case 2:** `(x, (h,))` when `use_feedback=false`, where
+    `h :: AbstractArray (out_dims, batch)`.
     Computes the update and returns the new state.
   - **Case 3:** `((x, y), (h,))` when `use_feedback=true`, with
     `y :: AbstractArray (feedback_dims, batch)` the previous output
-    (or teacher). A first call `(x, y)` with no carry is also accepted.
+    (or teacher). Each column of `x` needs a corresponding column of `y`.
+    A first call `(x, y)` with no carry is also accepted.
 
 In all cases, the forward returns `((h_new, (h_new,)), st_out)` where `st_out`
 contains any updated internal state.
@@ -148,6 +150,8 @@ Created by `initialstates(rng, esn)`:
     use_bias <: StaticBool
     use_feedback <: StaticBool
 end
+
+has_feedback(esn::ESNCell) = known(esn.use_feedback)
 
 function ESNCell(
         (in_dims, out_dims)::Pair{<:IntegerType, <:IntegerType},
@@ -272,6 +276,12 @@ function (esn::ESNCell)(
     )
     has_feedback(esn) || throw(
         ArgumentError("ESNCell received (u, y_prev) but use_feedback=false")
+    )
+    input_width, feedback_width = size(inp, 2), size(feedback, 2)
+    input_width == feedback_width || throw(
+        DimensionMismatch(
+            "driving input has $input_width batch columns, feedback has $feedback_width"
+        )
     )
     return __esncell_step(esn, inp, hidden_state, ps, st, feedback)
 end

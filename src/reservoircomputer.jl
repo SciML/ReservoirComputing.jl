@@ -136,8 +136,7 @@ end
 
 function __reservoir_cell(rc)
     res = getproperty(rc, Val(:reservoir))
-    res === nothing && return nothing
-    return getproperty(res, Val(:cell))
+    return res isa StatefulLayer ? res.cell : nothing
 end
 
 __has_output_feedback(rc) = has_feedback(__reservoir_cell(rc))

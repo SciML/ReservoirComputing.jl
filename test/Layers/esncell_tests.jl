@@ -347,6 +347,30 @@ begin
         @test_throws ArgumentError cell_off(((u, y_prev), (h0,)), ps_off, NamedTuple())
     end
 
+    @testset "ESNCell: batched output feedback" begin
+        cell = ESNCell(
+            1 => 1, identity; use_bias = true, use_feedback = true,
+            feedback_dims = 1, leak_coefficient = 0.5f0, init_state = init_state3
+        )
+        ps = (
+            input_matrix = fill(2.0f0, 1, 1),
+            reservoir_matrix = fill(3.0f0, 1, 1),
+            feedback_matrix = fill(-2.0f0, 1, 1),
+            bias = Float32[1],
+        )
+        st = initialstates(MersenneTwister(0), cell)
+        u = Float32[2 -1]
+        y_prev = Float32[4 7]
+        (h, carry), st_next = cell((u, y_prev), ps, st)
+        @test h == Float32[-1.5 -7.5]
+        @test carry == (h,)
+        @test first(first(cell(((u, y_prev), carry), ps, st_next))) == Float32[-4.5 -22.5]
+
+        singleton_feedback = y_prev[:, 1:1]
+        @test_throws DimensionMismatch cell((u, singleton_feedback), ps, st)
+        @test_throws DimensionMismatch cell(((u, singleton_feedback), carry), ps, st_next)
+    end
+
     @testset "integer scalar keywords are accepted" begin
         @test ESNCell(2 => 5; leak_coefficient = 1).leak_coefficient == 1
         @test EuSNCell(2 => 5; leak_coefficient = 1, diffusion = 1).diffusion == 1
