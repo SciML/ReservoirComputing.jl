@@ -304,6 +304,73 @@ begin
         end
     end
 
+    @testset "ESNCell: output feedback" begin
+        @test_throws ArgumentError ESNCell(3 => 5; use_feedback = true)
+
+        cell = ESNCell(
+            3 => 3, identity;
+            use_bias = False(),
+            use_feedback = true,
+            feedback_dims = 3,
+            leak_coefficient = 1.0,
+            init_input = _W_I,
+            init_reservoir = _W_ZZ,
+            init_feedback = _W_I,
+            init_state = _Z32,
+        )
+        ps = initialparameters(MersenneTwister(0), cell)
+        @test size(ps.feedback_matrix) == (3, 3)
+        shown = sprint(show, cell)
+        @test occursin("use_feedback=true", shown)
+        @test occursin("feedback_dims=3", shown)
+        @test !occursin("use_feedback", sprint(show, ESNCell(3 => 5)))
+
+        u = Float32[1, 2, 3]
+        y_prev = Float32[4, 5, 6]
+        h0 = zeros(Float32, 3)
+        (h_tuple, _) = cell(((u, y_prev), (h0,)), ps, NamedTuple())
+        h_new, (hcarry,) = h_tuple
+        @test h_new ≈ u .+ y_prev
+        @test hcarry ≈ h_new
+
+        @test_throws ArgumentError cell((u, (h0,)), ps, NamedTuple())
+
+        cell_off = ESNCell(
+            3 => 3, identity;
+            use_bias = False(),
+            init_input = _W_I,
+            init_reservoir = _W_ZZ,
+            init_state = _Z32,
+        )
+        ps_off = initialparameters(MersenneTwister(0), cell_off)
+        @test !haskey(ps_off, :feedback_matrix)
+        @test_throws ArgumentError cell_off(((u, y_prev), (h0,)), ps_off, NamedTuple())
+    end
+
+    @testset "ESNCell: batched output feedback" begin
+        cell = ESNCell(
+            1 => 1, identity; use_bias = true, use_feedback = true,
+            feedback_dims = 1, leak_coefficient = 0.5f0, init_state = init_state3
+        )
+        ps = (
+            input_matrix = fill(2.0f0, 1, 1),
+            reservoir_matrix = fill(3.0f0, 1, 1),
+            feedback_matrix = fill(-2.0f0, 1, 1),
+            bias = Float32[1],
+        )
+        st = initialstates(MersenneTwister(0), cell)
+        u = Float32[2 -1]
+        y_prev = Float32[4 7]
+        (h, carry), st_next = cell((u, y_prev), ps, st)
+        @test h == Float32[-1.5 -7.5]
+        @test carry == (h,)
+        @test first(first(cell(((u, y_prev), carry), ps, st_next))) == Float32[-4.5 -22.5]
+
+        singleton_feedback = y_prev[:, 1:1]
+        @test_throws DimensionMismatch cell((u, singleton_feedback), ps, st)
+        @test_throws DimensionMismatch cell(((u, singleton_feedback), carry), ps, st_next)
+    end
+
     @testset "integer scalar keywords are accepted" begin
         @test ESNCell(2 => 5; leak_coefficient = 1).leak_coefficient == 1
         @test EuSNCell(2 => 5; leak_coefficient = 1, diffusion = 1).diffusion == 1

@@ -1,6 +1,6 @@
 @doc raw"""
     predict(rc, steps::Integer, ps, st; initialdata)
-    predict(rc, data::AbstractMatrix, ps, st)
+    predict(rc, data::AbstractMatrix, ps, st; initial_feedback=nothing)
 
 Run the model either in (1) closed-loop (auto-regressive) mode for a fixed number
 of steps, or in (2) teacher-forced (point-by-point) mode over a given input
@@ -39,13 +39,23 @@ sequence.
 
 - Feeds each column of `data` as input; the model state is threaded across time,
   and an output is produced for each input column.
+- If the reservoir has output feedback, previous model outputs are fed back
+  through `W_fb`. Pass `(data, teacher_data)` to teacher-force that feedback
+  instead.
 
 ### Arguments
 
 - `rc`: The reservoir chain / model.
-- `data`: Input sequence of shape `(in_dims, T)` (columns are time).
+- `data`: Input sequence of shape `(in_dims, T)` (columns are time), or
+  `(data, teacher_data)` when forcing output feedback.
 - `ps`: Model parameters.
 - `st`: Model states.
+
+### Keyword Arguments
+
+- `initial_feedback`: Output fed back at the first column, for models with output
+  feedback. Pass the last target or last prediction to continue a sequence.
+  Default: zeros.
 
 ### Returns
 
@@ -123,9 +133,26 @@ function predict(
     return __predict(res, rc, steps, ps, st; initialdata = initialdata)
 end
 
-function predict(rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st)
+function predict(
+        rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st;
+        initial_feedback::Union{Nothing, AbstractVector} = nothing
+    )
+    __has_output_feedback(rc) &&
+        return __feedback_predict(rc, data, ps, st, initial_feedback)
+    initial_feedback === nothing || throw(
+        ArgumentError("initial_feedback requires a model with output feedback")
+    )
     res = hasfield(typeof(rc), :reservoir) ? rc.reservoir : nothing
     return __predict(res, rc, data, ps, st)
+end
+
+function predict(
+        rc::AbstractReservoirComputer,
+        (input_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        ps, st
+    )
+    __validate_feedback_data(rc, input_data, teacher_data, "predict")
+    return __feedback_predict(rc, input_data, ps, st, teacher_data)
 end
 
 function __predict(
@@ -157,7 +184,46 @@ function __predict(
         ::Any, rc::AbstractReservoirComputer, steps::Integer, ps, st;
         initialdata::AbstractVector
     )
+    __has_output_feedback(rc) && throw(
+        ArgumentError(
+            "autoregressive predict is not defined for models with output " *
+                "feedback; use predict(rc, data, ps, st) with a driving input"
+        )
+    )
     return __autoregressive_predict(rc, steps, ps, st, initialdata)
+end
+
+__first_feedback(teacher::AbstractMatrix, _, _) = teacher[:, 1]
+__first_feedback(::Nothing, data, fb_dims) = fill!(similar(data, fb_dims), zero(eltype(data)))
+function __first_feedback(initial_feedback::AbstractVector, _, fb_dims)
+    length(initial_feedback) == fb_dims || throw(
+        DimensionMismatch(
+            "initial_feedback has length $(length(initial_feedback)), expected " *
+                "feedback_dims=$fb_dims"
+        )
+    )
+    return initial_feedback
+end
+
+__next_feedback(teacher::AbstractMatrix, _, t) = teacher[:, t]
+__next_feedback(_, previous_output, _) = previous_output
+
+function __feedback_predict(rc, data, ps, st, feedback)
+    __require_nonempty_data(data, "predict")
+    n_samples = size(data, 2)
+    fb_dims = Int(__reservoir_cell(rc).feedback_dims)
+    y_fb = __first_feedback(feedback, data, fb_dims)
+    current_output, st = apply(rc, (data[:, 1], y_fb), ps, st)
+    __require_closed_loop_dimension(current_output, fb_dims, 1)
+    outputs = similar(current_output, size(current_output, 1), n_samples)
+    outputs[:, 1] .= current_output
+
+    for t in 2:n_samples
+        y_fb = __next_feedback(feedback, current_output, t)
+        current_output, st = apply(rc, (data[:, t], y_fb), ps, st)
+        outputs[:, t] .= current_output
+    end
+    return outputs, st
 end
 
 function __predict(::Any, rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st)
