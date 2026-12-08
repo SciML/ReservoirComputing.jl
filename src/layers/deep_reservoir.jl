@@ -214,11 +214,15 @@ function __reset_deep_carry(
     initializer isa Function || throw(
         ArgumentError("each init_carry entry must be nothing or a function")
     )
-    dimensions = st.carry === nothing ? __carry_dimensions(layer.cell) :
-        map(state -> size(state, 1), st.carry)
-    carry = map(dim -> __asvec(initializer(rng, dim)), dimensions)
+    carry = st.carry === nothing ?
+        map(dim -> __asvec(initializer(rng, dim)), __carry_dimensions(layer.cell)) :
+        map(state -> __carry_like(initializer(rng, size(state, 1)), state), st.carry)
     return __reset_window(layer, merge(st, (; carry)), carry)
 end
+
+# A vector state takes a different BLAS kernel than a column and drifts in the last bits.
+__carry_like(new_state, ::AbstractMatrix) = reshape(new_state, size(new_state, 1), :)
+__carry_like(new_state, _) = __asvec(new_state)
 
 __reset_deep_carry(::AbstractRNG, ::AbstractLuxLayer, st, ::Nothing) = st
 function __reset_deep_carry(
