@@ -35,18 +35,18 @@ begin
     # and all other draws delegate to the inner RNG, so the fixture does
     # not depend on Julia's RNG stream — the seeded checks it replaces
     # passed on unfixed code under Julia 1.10.
-    mutable struct ScriptedDrawRNG{R<:AbstractRNG} <: AbstractRNG
+    mutable struct ScriptedDrawRNG{R <: AbstractRNG} <: AbstractRNG
         inner::R
         calls::Int
     end
     ScriptedDrawRNG(inner::AbstractRNG) = ScriptedDrawRNG(inner, 0)
-    function _scripted_draw!(rng::ScriptedDrawRNG, ::Type{T}) where {T<:AbstractFloat}
+    function _scripted_draw!(rng::ScriptedDrawRNG, ::Type{T}) where {T <: AbstractFloat}
         rng.calls += 1
         return isodd(rng.calls) ? T(0.5) : T(0.75)
     end
     function Random.rand!(
             rng::ScriptedDrawRNG, A::AbstractArray{T}, sp::Random.Sampler
-        ) where {T<:AbstractFloat}
+        ) where {T <: AbstractFloat}
         for i in eachindex(A)
             A[i] = _scripted_draw!(rng, T)
         end
@@ -669,10 +669,10 @@ begin
             # Float16 the same call can erase a diagonal whose drawn
             # weight is small; that is documented in the docstring, not a
             # bug: the scaled value is below Float16's smallest subnormal.
-            W = circulant_init(Xoshiro(316), Float64, 200, 200; sparsity = 0.0, radius = 1e-4)
+            W = circulant_init(Xoshiro(316), Float64, 200, 200; sparsity = 0.0, radius = 1.0e-4)
             @test count(!iszero, W) == 200 * 200
             @test count(!iszero, diag(W)) == 200
-            @test check_radius(W, 1e-4; tolerance = 1.0e-9)
+            @test check_radius(W, 1.0e-4; tolerance = 1.0e-9)
             # radius = 0 returns a zero matrix
             @test all(iszero, circulant_init(Xoshiro(1), Float64, 5, 5; sparsity = 0.0, radius = 0.0))
             @test all(iszero, toeplitz_init(Xoshiro(1), Float64, 5, 5; sparsity = 0.0, radius = 0.0))
