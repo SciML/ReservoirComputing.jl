@@ -89,12 +89,13 @@ end
 
 function __teacher_forced_predict(rc, data::AbstractMatrix, input_cols, ps, st)
     __require_nonempty_data(data, "predict")
-    current_output, st = apply(rc, first(input_cols), ps, st)
+    first_col, cursor = iterate(input_cols)
+    current_output, st = apply(rc, first_col, ps, st)
     outputs = similar(current_output, length(current_output), size(data, 2))
     outputs[:, 1] .= current_output
-    for (idx, input_col) in Iterators.drop(enumerate(input_cols), 1)
+    for (idx, input_col) in enumerate(Iterators.rest(input_cols, cursor))
         current_output, st = apply(rc, input_col, ps, st)
-        outputs[:, idx] .= current_output
+        outputs[:, idx + 1] .= current_output
     end
     return outputs, st
 end
