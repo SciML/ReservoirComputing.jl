@@ -8,7 +8,7 @@ using LinearAlgebra: eigvals, eigen, I, Diagonal, diag, mul!, Symmetric, norm,
 using LinearSolve: LinearProblem, solve, QRFactorization
 using LuxCore: AbstractLuxLayer, AbstractLuxContainerLayer, AbstractLuxWrapperLayer,
     setup, apply, replicate
-import LuxCore: initialparameters, initialstates, statelength, outputsize
+import LuxCore: initialparameters, initialstates, parameterlength, statelength, outputsize
 using NNlib: tanh_fast
 using Random: Random, AbstractRNG, randperm
 using SciMLBase: AbstractLinearAlgorithm, AbstractSciMLAlgorithm, successful_retcode
@@ -104,7 +104,7 @@ export chebyshev_mapping, informed_init, logistic_mapping, minimal_init,
     modified_lm, scaled_rand, weighted_init, weighted_minimal
 export band_init, block_diagonal, chaotic_init, cycle_jumps, delay_line, delayline_backward,
     diagonal_init, double_cycle, forward_connection, low_connectivity, lower_triangular, permutation_init,
-    pseudo_svd, rand_hyper, rand_sparse, dale_sparse, selfloop_backward_cycle, selfloop_cycle, selfloop_delayline_backward,
+    pseudo_svd, rand_hyper, rand_sparse, scale_free, small_world, dale_sparse, selfloop_backward_cycle, selfloop_cycle, selfloop_delayline_backward,
     selfloop_forwardconnection, simple_cycle, toeplitz_init, true_doublecycle, wigner_init
 export add_jumps!, backward_connection!, delay_line!, permute_matrix!, reverse_simple_cycle!,
     scale_radius!, self_loop!, simple_cycle!

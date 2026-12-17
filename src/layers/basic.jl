@@ -280,29 +280,33 @@ that time step.
 - `st`: Updated model states.
 
 """
+@inline function __chain_collect_step(::Tuple{}, ::Tuple{}, _, st, inp, state_vec)
+    return (state_vec === nothing ? copy(inp) : state_vec), st
+end
+
+@inline function __chain_collect_step(layers::Tuple, names::Tuple, ps, st, inp, state_vec)
+    layer = first(layers)
+    if layer isa AbstractReservoirTrainableLayer
+        return (state_vec === nothing ? copy(inp) : state_vec), st
+    end
+    name = first(names)
+    out, st_i = layer(inp, ps[name], st[name])
+    st = merge(st, NamedTuple{(name,)}((st_i,)))
+    if layer isa AbstractReservoirCollectionLayer
+        state_vec = state_vec === nothing ? copy(out) : vcat(state_vec, out)
+    end
+    return __chain_collect_step(Base.tail(layers), Base.tail(names), ps, st, out, state_vec)
+end
+
 function collectstates(rc::AbstractLuxLayer, data::AbstractMatrix, ps, st::NamedTuple)
     __require_nonempty_data(data, "collectstates")
-    newst = st
-    collected = Any[]
-    for inp in eachcol(data)
-        inp_tmp = inp
-        state_vec = nothing
-        for (name, layer) in pairs(rc.layers)
-            if layer isa AbstractReservoirTrainableLayer
-                break
-            end
-            inp_tmp, st_i = layer(inp_tmp, ps[name], newst[name])
-            newst = merge(newst, (; name => st_i))
-            if layer isa AbstractReservoirCollectionLayer
-                state_vec = state_vec === nothing ? copy(inp_tmp) : vcat(state_vec, inp_tmp)
-            end
-        end
-        push!(collected, state_vec === nothing ? copy(inp_tmp) : state_vec)
-    end
-    firstcol = collected[1]
-    states = similar(firstcol, eltype(data), length(firstcol), length(collected))
-    for idx in eachindex(collected)
-        states[:, idx] .= collected[idx]
+    cols = eachcol(data)
+    col, newst = __chain_collect_step(values(rc.layers), keys(rc.layers), ps, st, first(cols), nothing)
+    states = similar(col, eltype(data), length(col), size(data, 2))
+    states[:, 1] .= col
+    for (idx, inp) in Base.Iterators.drop(Base.enumerate(cols), 1)
+        col, newst = __chain_collect_step(values(rc.layers), keys(rc.layers), ps, newst, inp, nothing)
+        states[:, idx] .= col
     end
     return states, newst
 end
@@ -337,9 +341,9 @@ sequence, delayed entries correspond to zero padding.
 
   - `num_delays`: Number of delayed copies to keep. The output
     will have `(num_delays + 1) * input_dim` entries: the current vector plus
-    `num_delays` past vectors. Default is 2.
+    `num_delays` past vectors. Must be non-negative. Default is 2.
   - `stride`: Delay stride in layer calls. The internal buffer
-    is updated only when `clock % stride == 0`. Default is 1.
+    is updated only when `clock % stride == 0`. Must be at least 1. Default is 1.
   - `init_delay`: Initializer(s) for the delays. Must be either a
     single function (e.g. `zeros32`, `randn32`) or an `NTuple` of
     `num_delays` functions, e.g. `(zeros32, randn32)`. If a single function
@@ -380,6 +384,10 @@ None
 end
 
 function DelayLayer(in_dims; num_delays::Int = 2, stride::Int = 1, init_delay = zeros32)
+    num_delays >= 0 || throw(
+        ArgumentError("num_delays must be non-negative, got $num_delays")
+    )
+    stride >= 1 || throw(ArgumentError("stride must be positive, got $stride"))
     if init_delay isa Tuple
         length(init_delay) == num_delays || throw(
             DimensionMismatch(
@@ -544,17 +552,15 @@ function initialstates(rng::AbstractRNG, l::NonlinearFeaturesLayer)
 end
 
 function (nfl::NonlinearFeaturesLayer)(inp::AbstractVector, ps, st)
-    feature_vector = Any[]
-    if known(nfl.include_input) === true
-        push!(feature_vector, inp)
-    end
-    for func in nfl.features
-        nonlin_feat = func(inp)
-        push!(feature_vector, nonlin_feat)
-    end
-    out = reduce(vcat, feature_vector)
+    feats = map(func -> func(inp), nfl.features)
+    out = known(nfl.include_input) === true ? reduce(vcat, feats; init = inp) : reduce(vcat, feats)
 
     return out, st
+end
+
+function (nfl::NonlinearFeaturesLayer)(inp::AbstractMatrix, ps, st)
+    cols = map(col -> first(nfl(col, ps, st)), eachcol(inp))
+    return reduce(hcat, cols), st
 end
 
 function Base.show(io::IO, nfl::NonlinearFeaturesLayer)

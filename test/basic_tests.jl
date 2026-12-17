@@ -49,6 +49,7 @@ begin
 
             ro_b = LinearReadout(7 => 5; use_bias = True())
             @test LuxCore.parameterlength(ro_b) == 5 * 7 + 5
+            @test ReservoirComputing.parameterlength === LuxCore.parameterlength
         end
 
         @testset "forward pass: vector, no-bias, identity" begin
@@ -188,6 +189,18 @@ begin
             init2(rng, d, b) = fill(Float32(2), d, b)
             dl2 = DelayLayer(3; num_delays = 2, init_delay = (init1, init2))
             @test dl2.init_delay === (init1, init2)
+        end
+
+        @testset "constructor validation" begin
+            @test_throws ArgumentError DelayLayer(3; stride = 0)
+            @test_throws ArgumentError DelayLayer(3; stride = -2)
+            @test_throws ArgumentError DelayLayer(3; num_delays = -1)
+            @test DelayLayer(3; num_delays = 0).num_delays == 0
+            @test_throws ArgumentError NGRC(2, 2; num_delays = 2, stride = 0)
+            @test_throws ArgumentError InputDelayESN(2, 10, 2; stride = 0)
+            @test_throws ArgumentError StateDelayESN(2, 10, 2; stride = 0)
+            @test_throws ArgumentError DelayESN(2, 10, 2; input_stride = 0)
+            @test_throws ArgumentError DelayESN(2, 10, 2; state_stride = 0)
         end
 
         @testset "initialstates & init_delay_history" begin
@@ -368,6 +381,34 @@ begin
             @test length(nfl_id.features) == 0
             ii_id = ReservoirComputing.known(nfl_id.include_input)
             @test ii_id === true
+        end
+
+        @testset "matrix input applies features per column" begin
+            kr = x -> kron(x, x)
+            nfl = NonlinearFeaturesLayer(kr, x -> x .^ 2)
+            X = rand(MersenneTwister(1), Float32, 3, 4)
+            Y, _ = nfl(X, NamedTuple(), NamedTuple())
+            @test size(Y) == (3 + 9 + 3, 4)
+            for j in 1:4
+                @test Y[:, j] == first(nfl(X[:, j], NamedTuple(), NamedTuple()))
+            end
+            Y1, _ = nfl(X[:, 1:1], NamedTuple(), NamedTuple())
+            @test Y1 == Y[:, 1:1]
+        end
+
+        @testset "inside a ReservoirChain after a reservoir cell" begin
+            chain = ReservoirChain(
+                StatefulLayer(ESNCell(3 => 5)),
+                NonlinearFeaturesLayer(x -> x .^ 2),
+                LinearReadout(10 => 2)
+            )
+            ps, st = setup(MersenneTwister(2), chain)
+            X = rand(MersenneTwister(3), Float32, 3, 12)
+            states, _ = collectstates(chain, X, ps, st)
+            @test size(states) == (10, 12)
+            (ps_t, st_t) = train(chain, X, X[1:2, :], ps, st; objective = RidgeRegression(Float32, 1.0f-6))
+            out, _ = predict(chain, X, ps_t, st_t)
+            @test size(out) == (2, 12)
         end
 
         @testset "initialparameters / initialstates" begin
