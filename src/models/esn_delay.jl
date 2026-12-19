@@ -124,6 +124,7 @@ function InputDelayESN(
         num_delays::Int = 2, stride::Int = 1, readout_activation = identity,
         state_modifiers = (), readout_in_dims = nothing, kwargs...
     )
+    __reject_unsupported_feedback("InputDelayESN", kwargs)
     input_mods = DelayLayer(in_dims; num_delays = num_delays, stride = stride)
     augmented_in_dims = in_dims * (num_delays + 1)
     cell = StatefulLayer(ESNCell(augmented_in_dims => res_dims, activation; kwargs...))
@@ -288,6 +289,7 @@ function StateDelayESN(
         num_delays::Int = 2, stride::Int = 1, readout_activation = identity,
         state_modifiers = (), readout_in_dims = nothing, kwargs...
     )
+    __reject_unsupported_feedback("StateDelayESN", kwargs)
     cell = StatefulLayer(ESNCell(in_dims => res_dims, activation; kwargs...))
     delay = DelayLayer(res_dims; num_delays = num_delays, stride = stride)
     mods_tuple = state_modifiers isa Tuple || state_modifiers isa AbstractVector ?
@@ -478,6 +480,7 @@ function DelayESN(
         readout_in_dims = nothing, kwargs...
     )
 
+    __reject_unsupported_feedback("DelayESN", kwargs)
     input_delay = DelayLayer(in_dims; num_delays = num_input_delays, stride = input_stride)
     augmented_in_dims = in_dims * (num_input_delays + 1)
 

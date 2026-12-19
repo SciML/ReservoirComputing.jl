@@ -2,6 +2,7 @@
     ESN(in_dims, res_dims, out_dims, activation=tanh;
         leak_coefficient=1.0, init_reservoir=rand_sparse, init_input=scaled_rand,
         init_bias=zeros32, init_state=randn32, use_bias=false,
+        use_feedback=false, feedback_dims=out_dims, init_feedback=scaled_rand,
         state_modifiers=(), readout_activation=identity, readout_in_dims=nothing)
 
 Echo State Network [Jaeger2004](@cite).
@@ -17,6 +18,7 @@ Echo State Network [Jaeger2004](@cite).
 \begin{aligned}
     \mathbf{x}(t) &= (1-\alpha)\, \mathbf{x}(t-1) + \alpha\, \phi\!\left(
         \mathbf{W}_{\text{in}}\, \mathbf{u}(t) + \mathbf{W}_r\, \mathbf{x}(t-1)
+        + \mathbf{W}_{\mathrm{fb}}\, \mathbf{y}(t-1)
         + \mathbf{b} \right) \\
     \mathbf{z}(t) &= \mathrm{Mods}\!\left(\mathbf{x}(t)\right) \\
     \mathbf{y}(t) &= \rho\!\left(
@@ -24,6 +26,10 @@ Echo State Network [Jaeger2004](@cite).
         + \mathbf{b}_{\text{out}} \right)
 \end{aligned}
 ```
+
+The ``\mathbf{W}_{\mathrm{fb}}\mathbf{y}(t-1)`` term is included only when
+`use_feedback=true`. Train with teacher forcing; [`predict`](@ref) then feeds
+the previous model output back through `W_fb`.
 
 ## Arguments
 
@@ -45,6 +51,12 @@ Reservoir (passed to [`ESNCell`](@ref)):
   - `init_state`: Initializer used when an external state is not provided.
     Default: `randn32`.
   - `use_bias`: Whether the reservoir uses a bias term. Default: `false`.
+  - `use_feedback`: Whether the reservoir uses output feedback `W_fb`.
+    Default: `false`. When `true`, `feedback_dims` must equal `out_dims`.
+  - `feedback_dims`: Width of the feedback signal. Must equal `out_dims`.
+    Default: `out_dims`.
+  - `init_feedback`: Initializer for `W_fb`. Used only if `use_feedback=true`.
+    Default: [`scaled_rand`](@ref).
 
 Composition:
 
@@ -57,7 +69,10 @@ Composition:
 
 ## Inputs
 
-  - `x :: AbstractArray (in_dims, batch)`
+  - `x :: AbstractArray (in_dims, batch)` when `use_feedback=false`.
+  - `(x, y_prev)` when `use_feedback=true`, with
+    `y_prev :: AbstractArray (out_dims, batch)`. Each driving column in `x`
+    needs a corresponding feedback column in `y_prev`.
 
 ## Returns
 
@@ -70,6 +85,8 @@ Composition:
       - `input_matrix :: (res_dims × in_dims)` — `W_in`
       - `reservoir_matrix :: (res_dims × res_dims)` — `W_res`
       - `bias :: (res_dims,)` — present only if `use_bias=true`
+      - `feedback_matrix :: (res_dims × out_dims)` — `W_fb`,
+        present only if `use_feedback=true`
   - `state_modifiers` — a `Tuple` with parameters for each modifier layer (may be empty).
   - `readout` — parameters of [`LinearReadout`](@ref), typically:
       - `weight :: (out_dims × res_dims)` — `W_out`
@@ -92,15 +109,50 @@ Composition:
     readout
 end
 
+__supports_output_feedback(::ESN) = true
+
+function collectstates(
+        rc::ESN,
+        (train_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        ps, st::NamedTuple
+    )
+    return __collectstates_feedback(rc, train_data, teacher_data, ps, st)
+end
+
+function predict(
+        rc::ESN,
+        (input_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        ps, st
+    )
+    return __predict_feedback_teacher(rc, input_data, teacher_data, ps, st)
+end
+
+function __collection_data(rc::ESN, train_data::AbstractMatrix, target_data)
+    return __has_output_feedback(rc) ? (train_data, __shift_teacher(target_data)) :
+        train_data
+end
+
 function ESN(
         in_dims::IntegerType, res_dims::IntegerType,
         out_dims::IntegerType, activation = tanh;
         readout_activation = identity,
         state_modifiers = (),
         readout_in_dims = nothing,
+        use_feedback::BoolType = False(),
+        feedback_dims::IntegerType = out_dims,
         kwargs...
     )
-    cell = StatefulLayer(ESNCell(in_dims => res_dims, activation; kwargs...))
+    Int(feedback_dims) == Int(out_dims) || throw(
+        ArgumentError(
+            "feedback_dims must equal out_dims=$out_dims in an ESN, got $feedback_dims"
+        )
+    )
+    cell = StatefulLayer(
+        ESNCell(
+            in_dims => res_dims, activation; use_feedback,
+            feedback_dims = known(static(use_feedback)) ? out_dims : 0, kwargs...
+        )
+    )
     mods_tuple = state_modifiers isa Tuple || state_modifiers isa AbstractVector ?
         Tuple(state_modifiers) : (state_modifiers,)
     mods = __wrap_layers(mods_tuple)

@@ -261,6 +261,18 @@ function has_bias(l::AbstractLuxLayer)
     return ifelse(res === nothing, false, res)
 end
 
+has_feedback(::Any) = false
+
+function collectstates(
+        ::ReservoirChain, ::Tuple{<:AbstractMatrix, <:AbstractMatrix}, _, ::NamedTuple
+    )
+    throw(
+        ArgumentError(
+            "ReservoirChain does not support output feedback; use ESN or ReservoirComputer"
+        )
+    )
+end
+
 @generated function getproperty(x::X, ::KnownSymbolType{v}) where {X, v}
     if hasfield(X, v)
         return :(getfield(x, v))

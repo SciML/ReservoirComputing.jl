@@ -98,6 +98,7 @@ function HybridESN(
         readout_in_dims = nothing,
         kwargs...
     )
+    __reject_unsupported_feedback("HybridESN", kwargs)
     esn_inp_size = in_dims + km_dims
     reservoir = StatefulLayer(ESNCell(esn_inp_size => res_dims, activation; kwargs...))
     mods_tuple = state_modifiers isa Tuple || state_modifiers isa AbstractVector ?
