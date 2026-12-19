@@ -473,3 +473,41 @@ begin
     end
 
 end
+
+@testset "generic predict passes owned column copies" begin
+    data = Float64[3 1 2; 1 3 1; 2 2 3]
+    original = copy(data)
+    chain = ReservoirChain(sort!)
+    ps, st = setup(MersenneTwister(1), chain)
+    out, _ = predict(chain, data, ps, st)
+    @test data == original
+    @test out == mapreduce(sort, hcat, eachcol(original))
+
+    onlyvector(x::Vector) = 2 .* x
+    chain_v = ReservoirChain(onlyvector)
+    ps_v, st_v = setup(MersenneTwister(1), chain_v)
+    out_v, _ = predict(chain_v, data, ps_v, st_v)
+    @test out_v == 2 .* original
+end
+
+struct ColumnReadMatrix{T} <: AbstractMatrix{T}
+    data::Matrix{T}
+    reads::Vector{Int}
+end
+Base.size(a::ColumnReadMatrix) = size(a.data)
+function Base.getindex(a::ColumnReadMatrix, ::Colon, j::Int)
+    push!(a.reads, j)
+    return a.data[:, j]
+end
+
+@testset "generic predict reads each column once" begin
+    chain = ReservoirChain(identity)
+    ps, st = setup(MersenneTwister(1), chain)
+    for n in (1, 3)
+        data = reshape(collect(1.0:(3 * n)), 3, n)
+        tracked = ColumnReadMatrix(data, Int[])
+        out, _ = predict(chain, tracked, ps, st)
+        @test out == data
+        @test tracked.reads == collect(1:n)
+    end
+end
