@@ -214,6 +214,7 @@ begin
         init_bias
         init_state
         use_bias
+        use_feedback
     end
 
     function (cell::ExternalESNCell)(
@@ -221,6 +222,9 @@ begin
             st::NamedTuple
         )
         input, (carry,) = input_and_carry
+        if cell.use_feedback isa True
+            carry = 0.5f0 .* carry
+        end
         output = ps.input_matrix * input + ps.reservoir_matrix * carry + ps.bias
         return (output, (output,)), st
     end
@@ -267,7 +271,7 @@ begin
         vector_init = (rng, m) -> zeros(Float32, m)
         state_init = (rng, m, batch_size) -> zeros(Float32, m, batch_size)
         cell = ExternalESNCell(
-            2, 2, matrix_init, matrix_init, vector_init, state_init, True()
+            2, 2, matrix_init, matrix_init, vector_init, state_init, True(), True()
         )
 
         cell_ps = LuxCore.initialparameters(rng, cell)
@@ -285,7 +289,7 @@ begin
 
         reservoir = StatefulLayer(cell)
         components = (reservoir, (ExternalCollect(),), ExternalReadout())
-        for Model in (ExternalReservoirComputer, ExternalEchoStateNetwork)
+        for Model in (ReservoirComputer, ExternalReservoirComputer, ExternalEchoStateNetwork)
             model = Model(components...)
             model_ps, model_st = LuxCore.setup(rng, model)
             model_output, model_next_st = LuxCore.apply(model, Float32[3, 4], model_ps, model_st)
@@ -296,7 +300,7 @@ begin
             states, collected_st = collectstates(
                 model, Float32[3 4; 4 5], model_ps, model_st
             )
-            @test states == Float32[3 7; 4 9]
+            @test states == Float32[3 5.5; 4 7]
             @test keys(collected_st) == (:reservoir, :state_modifiers, :readout)
         end
 

@@ -188,6 +188,18 @@ function __train_ridge(
     return Matrix((design \ rhs)')
 end
 
+function __shift_teacher(target_data::AbstractMatrix)
+    teacher = fill!(similar(target_data), zero(eltype(target_data)))
+    teacher[:, 2:end] .= view(target_data, :, 1:(size(target_data, 2) - 1))
+    return teacher
+end
+
+__collection_data(_, train_data, _) = train_data
+function __collection_data(rc, train_data::AbstractMatrix, target_data)
+    return __has_output_feedback(rc) ? (train_data, __shift_teacher(target_data)) :
+        train_data
+end
+
 __readout_out_dims(::Any) = nothing
 __readout_out_dims(ro::Union{LinearReadout, SVMReadout}) = ro.out_dims
 function __readout_out_dims(rc::AbstractReservoirComputer)
@@ -233,7 +245,11 @@ and returns new parameters and states (inputs `ps` / `st` are not mutated).
 
   - `rc`: model with a trainable readout (e.g. [`ESN`](@ref),
     [`ReservoirChain`](@ref)).
-  - `train_data`: inputs; columns are time steps.
+  - `train_data`: inputs; columns are time steps. For a reservoir with
+    output feedback, pass `(train_data, teacher_data)` to supply the
+    feedback ``\mathbf{y}(t-1)`` aligned with each input column. If only the
+    input matrix is given, the teacher is `target_data` shifted one step,
+    with a zero column at the first time step.
   - `target_data`: targets aligned with `train_data`.
   - `ps`: model parameters.
   - `st`: model states.
@@ -268,7 +284,9 @@ function train(
         kwargs...
     )
     __check_target_rows(rc, target_data)
-    raw_states, st_after = collectstates(rc, train_data, ps, st)
+    raw_states, st_after = collectstates(
+        rc, __collection_data(rc, train_data, target_data), ps, st
+    )
     states_wo,
         targets_wo = washout != 0 ? __apply_washout(raw_states, target_data, washout) :
         (raw_states, target_data)
