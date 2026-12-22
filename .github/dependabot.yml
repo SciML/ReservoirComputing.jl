@@ -9,7 +9,7 @@ updates:
     directories:
       - "/"
       - "/docs"
-      - "/test/nopre"
+      - "/test/qa"
     schedule:
       interval: "daily"
     groups:
