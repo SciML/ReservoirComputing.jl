@@ -183,7 +183,8 @@ Evaluate a reservoir computing model on the NARMA-N task. Generates a uniform
 ``[-1, 1]`` input (unless `input` is supplied), drives `rc` via
 [`collectstates`](@ref), and forwards remaining keywords (`order`, `metric`,
 `train_ratio`, `reg`, `washout`, `normalize`, `input_bounds`, and NARMA
-coefficients) to the array-based [`narma`](@ref).
+coefficients) to the array-based [`narma`](@ref), whose readout includes a bias
+term.
 
 When `normalize=true` and `input_bounds=nothing`, input scaling is fit on the
 training prefix only. Pass `input_bounds=(-1.0, 1.0)` for fixed scaling on the

@@ -81,6 +81,29 @@ function _ridge_regression(
     return convert(Vector{work_type}, weights)
 end
 
+# Measured from the first value, so that the mean of identical values is exact.
+function _mean(values::AbstractVector)
+    offset = first(values)
+    return offset + sum(value -> value - offset, values) / length(values)
+end
+
+# Ridge readout with a bias term. Centering on the training means leaves the bias out
+# of the penalty, so `reg` does not pull predictions towards zero.
+function _biased_ridge_prediction(
+        design_train::AbstractMatrix{T},
+        target_train::AbstractVector,
+        design_test::AbstractMatrix{T};
+        reg::Real = 1.0,
+    ) where {T <: AbstractFloat}
+    target_work = convert(Vector{T}, target_train)
+    target_mean = _mean(target_work)
+    feature_means = permutedims(T[_mean(feature) for feature in eachcol(design_train)])
+    weights = _ridge_regression(
+        design_train .- feature_means, target_work .- target_mean; reg = reg
+    )
+    return (design_test .- feature_means) * weights .+ target_mean
+end
+
 # Predictions from features that never change are constant, but the matrix product may
 # round rows differently, and that noise would be scored as signal.
 function _predict(design_matrix::AbstractMatrix, weights::AbstractVector, is_static::Bool)

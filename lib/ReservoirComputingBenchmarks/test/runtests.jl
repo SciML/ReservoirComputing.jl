@@ -144,6 +144,38 @@ using ReservoirComputing
         @test r_base.score == r_tail.score
     end
 
+    @testset "NARMA readout bias" begin
+        rng_bias = Random.MersenneTwister(31)
+        u = rand(rng_bias, 400)
+        target = narma(u, randn(rng_bias, 3, 400)).target
+
+        # A feature that differs from the target only by an offset fits it exactly
+        shifted = permutedims(target .- 5)
+        @test narma(u, shifted; reg = 0.0).score < 1.0e-20
+
+        # Offsets in the states change nothing, whatever the penalty
+        states = randn(rng_bias, 5, 400)
+        for reg in (0.0, 1.0, 1.0e3)
+            @test narma(u, states .+ 10; reg = reg).score ≈ narma(u, states; reg = reg).score
+        end
+
+        # Without information, or with an overwhelming penalty, the readout predicts
+        # the training mean
+        train = 11:(10 + floor(Int, 390 * 0.8))
+        held_out = target[(last(train) + 1):end]
+        baseline = nmse(held_out, fill(mean(target[train]), length(held_out)))
+        @test narma(u, fill(0.1, 4, 400)).score ≈ baseline
+        @test narma(u, states; reg = 1.0e12).score ≈ baseline rtol = 1.0e-6
+
+        # A plain reservoir does better than that
+        model = ESN(1, 50, 1)
+        ps, st = setup(Random.MersenneTwister(32), model)
+        score = narma(
+            model, ps, st; T = 1000, reg = 1.0e-4, rng = Random.MersenneTwister(33)
+        ).score
+        @test score < 1
+    end
+
     @testset "IPC Analytic Controls" begin
         rng_ipc = Random.MersenneTwister(7)
         n_steps = 200

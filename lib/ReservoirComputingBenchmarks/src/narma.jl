@@ -162,7 +162,8 @@ Evaluate reservoir performance on the NARMA-N task.
 
 Determines the temporal train/test split first, generates the NARMA target from
 `input`, trains a ridge regression readout from `states` to the target, and
-computes the error metric on held-out data.
+computes the error metric on held-out data. The readout has a bias term, which
+`reg` does not penalize, because the NARMA target has a nonzero mean.
 
 When `normalize=true` and `input_bounds=nothing`, input extrema are fit on the
 training prefix `input[1:train_end]` only so held-out inputs cannot leak into
@@ -272,12 +273,12 @@ function narma(
     copyto!(design_matrix, view(states, :, valid)')
     target_valid = view(target, valid)
 
-    weights = _ridge_regression(
+    prediction = _biased_ridge_prediction(
         view(design_matrix, train_idx, :),
-        view(target_valid, train_idx);
+        view(target_valid, train_idx),
+        view(design_matrix, test_idx, :);
         reg = convert(work_type, reg),
     )
-    prediction = view(design_matrix, test_idx, :) * weights
     # A copy, so that a mutating metric cannot alter the returned target.
     score = metric(target_valid[test_idx], prediction)
 
