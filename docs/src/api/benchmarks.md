@@ -14,28 +14,7 @@ using Pkg
 Pkg.develop(path = "lib/ReservoirComputingBenchmarks")
 ```
 
-## Usage
-
-Array-based interface (no `ReservoirComputing` dependency):
-
-```julia
-using ReservoirComputingBenchmarks
-
-input = rand(1000) .* 2 .- 1
-states = randn(50, 1000)
-mc = memory_capacity(input, states; max_delay = 10, reg = 1.0e-4)
-```
-
-Model interface (when `ReservoirComputing` is loaded):
-
-```julia
-using ReservoirComputing, ReservoirComputingBenchmarks, Random
-
-rng = MersenneTwister(42)
-model = ESN(1, 50, 1)
-ps, st = setup(rng, model)
-mc = memory_capacity(model, ps, st; T = 1000, max_delay = 10, reg = 1.0e-4, rng)
-```
+See [Benchmarking a reservoir](../tutorials/benchmarks.md) for worked examples.
 
 ## Capacity Benchmarks
 
