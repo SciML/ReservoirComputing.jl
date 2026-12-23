@@ -4,7 +4,8 @@
 
 Evaluate how well a reservoir approximates ``\sin(\omega\, u(t))``.
 
-Use [`nonlinear_transformation`](@ref) directly for custom transformations.
+The readout has a bias term, which `reg` does not penalize. Use
+[`nonlinear_transformation`](@ref) directly for custom transformations.
 
 ## Arguments
 

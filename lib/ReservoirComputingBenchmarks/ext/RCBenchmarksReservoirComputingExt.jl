@@ -115,7 +115,7 @@ Memoryless nonlinear transformation benchmark on a reservoir computing model.
 Generates a uniform ``[-1, 1]`` input (unless `input` is supplied), drives `rc`
 via [`collectstates`](@ref), and forwards remaining keywords (`f`,
 `train_ratio`, `reg`, `metric`, `washout`) to the array-based
-[`nonlinear_transformation`](@ref).
+[`nonlinear_transformation`](@ref), whose readout includes a bias term.
 
 The model must accept scalar inputs (shape `(1, T)`).
 
@@ -142,7 +142,7 @@ end
 Sin-approximation benchmark on a reservoir computing model. Generates a
 uniform ``[-1, 1]`` input (unless `input` is supplied), drives `rc` via
 [`collectstates`](@ref), and delegates to the array-based
-[`sin_approximation`](@ref).
+[`sin_approximation`](@ref), whose readout includes a bias term.
 
 Use [`nonlinear_transformation`](@ref) directly for custom transformations.
 The model must accept scalar inputs (shape `(1, T)`).

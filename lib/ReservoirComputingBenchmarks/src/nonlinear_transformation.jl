@@ -6,7 +6,9 @@ Evaluate how well a reservoir reproduces a memoryless nonlinear transformation
 ``f(u(t))`` of the current input.
 
 A ridge regression readout is trained from `states` to the target `f.(input)`,
-and the metric is reported on a held-out tail of the trajectory.
+and the metric is reported on a held-out tail of the trajectory. The readout has
+a bias term, which `reg` does not penalize, so that targets with a nonzero mean
+can be fitted.
 
 ## Arguments
 
@@ -74,12 +76,12 @@ function nonlinear_transformation(
     train_idx, test_idx = _train_test_split(n_valid, train_ratio)
 
     target_valid = view(target, valid)
-    weights = _ridge_regression(
+    prediction = _biased_ridge_prediction(
         view(design_matrix, train_idx, :),
-        view(target_valid, train_idx);
+        view(target_valid, train_idx),
+        view(design_matrix, test_idx, :);
         reg = convert(work_type, reg),
     )
-    prediction = view(design_matrix, test_idx, :) * weights
     # A copy, so that a mutating metric cannot alter the returned target.
     score = metric(target_valid[test_idx], prediction)
 

@@ -144,30 +144,38 @@ using ReservoirComputing
         @test r_base.score == r_tail.score
     end
 
-    @testset "NARMA readout bias" begin
+    @testset "Readout bias" begin
         rng_bias = Random.MersenneTwister(31)
         u = rand(rng_bias, 400)
-        target = narma(u, randn(rng_bias, 3, 400)).target
-
-        # A feature that differs from the target only by an offset fits it exactly
-        shifted = permutedims(target .- 5)
-        @test narma(u, shifted; reg = 0.0).score < 1.0e-20
-
-        # Offsets in the states change nothing, whatever the penalty
         states = randn(rng_bias, 5, 400)
-        for reg in (0.0, 1.0, 1.0e3)
-            @test narma(u, states .+ 10; reg = reg).score ≈ narma(u, states; reg = reg).score
+        for (benchmark, washout) in (
+                (narma, 10),
+                (sin_approximation, 0),
+                ((args...; kw...) -> nonlinear_transformation(args...; f = abs2, kw...), 0),
+            )
+            target = benchmark(u, states).target
+
+            # A feature that differs from the target only by an offset fits it exactly
+            shifted = permutedims(target .- 5)
+            @test benchmark(u, shifted; reg = 0.0).score < 1.0e-20
+
+            # Offsets in the states change nothing, whatever the penalty
+            for reg in (0.0, 1.0, 1.0e3)
+                @test benchmark(u, states .+ 10; reg = reg).score ≈
+                    benchmark(u, states; reg = reg).score
+            end
+
+            # Without information, or with an overwhelming penalty, the readout predicts
+            # the training mean
+            n_train = floor(Int, (400 - washout) * 0.8)
+            train = washout .+ (1:n_train)
+            held_out = target[(last(train) + 1):end]
+            baseline = nmse(held_out, fill(mean(target[train]), length(held_out)))
+            @test benchmark(u, fill(0.1, 4, 400)).score ≈ baseline
+            @test benchmark(u, states; reg = 1.0e12).score ≈ baseline rtol = 1.0e-6
         end
 
-        # Without information, or with an overwhelming penalty, the readout predicts
-        # the training mean
-        train = 11:(10 + floor(Int, 390 * 0.8))
-        held_out = target[(last(train) + 1):end]
-        baseline = nmse(held_out, fill(mean(target[train]), length(held_out)))
-        @test narma(u, fill(0.1, 4, 400)).score ≈ baseline
-        @test narma(u, states; reg = 1.0e12).score ≈ baseline rtol = 1.0e-6
-
-        # A plain reservoir does better than that
+        # A plain reservoir beats the mean on NARMA-10
         model = ESN(1, 50, 1)
         ps, st = setup(Random.MersenneTwister(32), model)
         score = narma(
@@ -332,10 +340,11 @@ using ReservoirComputing
         ridge = ReservoirComputingBenchmarks._ridge_regression
         rng_ridge = Random.MersenneTwister(1)
 
-        # Full rank with condition number near 3e7: the target is the first feature
-        u = randn(rng_ridge, 6)
-        noise, other, third = (randn(rng_ridge, 6) for _ in 1:3)
-        near_copy = [t <= 3 ? u[t] + 1.0e-6 * noise[t] : other[t] for t in 1:6]
+        # Two features that nearly coincide during training (condition number near 1e7)
+        # but not afterwards. The target is the first feature, so the fit is exact.
+        u = randn(rng_ridge, 20)
+        noise, other, third = (randn(rng_ridge, 20) for _ in 1:3)
+        near_copy = [t <= 10 ? u[t] + 1.0e-7 * noise[t] : other[t] for t in 1:20]
         ill_conditioned = permutedims([u near_copy third])
         result = nonlinear_transformation(
             u, ill_conditioned; f = identity, reg = 0.0, train_ratio = 0.5, metric = mse
