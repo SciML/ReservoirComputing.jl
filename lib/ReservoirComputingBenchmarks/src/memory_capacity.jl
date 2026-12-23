@@ -30,6 +30,7 @@ held-out split with fewer than 3 samples throw `ArgumentError`.
   - `train_ratio::Real=0.8`: fraction of valid data used for training. The
     held-out split must contain at least 3 samples.
   - `reg::Real=1.0`: non-negative ridge regression regularization coefficient ``\lambda``.
+    With `reg = 0`, redundant features give the minimum-norm least-squares readout.
 
 ## Returns
 
@@ -78,6 +79,7 @@ function memory_capacity(
     design_test = view(design_matrix, test_idx, :)
 
     ridge = _ridge_factor(design_train; reg = convert(work_type, reg))
+    is_static = _is_static(design_test)
 
     delay_capacities = zeros(work_type, max_delay)
 
@@ -86,8 +88,8 @@ function memory_capacity(
         target_train = view(target, train_idx)
         target_test = view(target, test_idx)
 
-        weights = _ridge_solve!(ridge, design_train, target_train)
-        prediction = design_test * weights
+        weights = _ridge_solve!(ridge, target_train)
+        prediction = _predict(design_test, weights, is_static)
 
         delay_capacities[delay] = _squared_correlation(target_test, prediction)
     end

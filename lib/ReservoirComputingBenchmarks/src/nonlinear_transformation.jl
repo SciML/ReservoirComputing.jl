@@ -18,6 +18,7 @@ and the metric is reported on a held-out tail of the trajectory.
   - `f`: scalar nonlinearity applied element-wise to `input`. Default ``\sin(\pi x)``.
   - `train_ratio::Real=0.8`: fraction of valid data used for training.
   - `reg::Real=1.0`: non-negative ridge regression regularization coefficient.
+    With `reg = 0`, redundant features give the minimum-norm least-squares readout.
   - `metric`: error metric `(y_true, y_pred) -> score`. Built-ins:
     [`nmse`](@ref), [`rnmse`](@ref), [`mse`](@ref).
   - `washout::Integer=0`: number of initial time steps discarded before
@@ -79,7 +80,8 @@ function nonlinear_transformation(
         reg = convert(work_type, reg),
     )
     prediction = view(design_matrix, test_idx, :) * weights
-    score = metric(view(target_valid, test_idx), prediction)
+    # A copy, so that a mutating metric cannot alter the returned target.
+    score = metric(target_valid[test_idx], prediction)
 
     return (score = score, target = target)
 end

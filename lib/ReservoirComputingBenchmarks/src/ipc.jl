@@ -42,6 +42,7 @@ differ.
   - `train_ratio::Real=0.8`: fraction of valid data used for training. The
     held-out split must contain at least 3 samples.
   - `reg::Real=1.0`: non-negative ridge regression regularization coefficient.
+    With `reg = 0`, redundant features give the minimum-norm least-squares readout.
 
 ## Returns
 
@@ -151,7 +152,7 @@ function ipc(
         target_train = view(target, train_idx)
         target_test = view(target, test_idx)
 
-        weights = _ridge_solve!(ridge, design_train, target_train)
+        weights = _ridge_solve!(ridge, target_train)
         mul!(prediction, design_test, weights)
 
         cap = _ipc_capacity(target_test, prediction)

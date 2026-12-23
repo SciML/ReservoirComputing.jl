@@ -1,5 +1,10 @@
+# Reusable ridge factorization. With the thin factors of `[X; sqrt(reg) * I]`
+# stored as `left * lower * right'`, the weights for a target `y` are
+# `right * (lower \ (left' * y))`.
 struct _RidgeFactor{T <: AbstractFloat}
-    factor::Cholesky{T, Matrix{T}}
+    left::Matrix{T}
+    lower::LowerTriangular{T, Matrix{T}}
+    right::Matrix{T}
     rhs_buf::Vector{T}
     weight_buf::Vector{T}
 end
@@ -20,69 +25,92 @@ function _require_matching_vectors(y_true::AbstractVector, y_pred::AbstractVecto
     return nothing
 end
 
+# Factorizing the augmented design instead of `X'X + reg * I` avoids squaring the
+# condition number. Column pivoting exposes redundant features, and the second QR
+# then selects the minimum-norm weights.
 function _ridge_factor(design_matrix::AbstractMatrix; reg::Real = 1.0)
     isfinite(reg) && reg >= 0 || throw(
         ArgumentError("Regularization coefficient must be finite and >= 0, got $reg")
     )
-    work_type = float(promote_type(eltype(design_matrix), typeof(reg)))
-    n_features = size(design_matrix, 2)
+    # Float16 rounding noise is too coarse to tell redundant features from real ones.
+    work_type = promote_type(float(promote_type(eltype(design_matrix), typeof(reg))), Float32)
+    n_samples, n_features = size(design_matrix)
     n_features >= 1 || throw(
         ArgumentError("states must have at least 1 feature row, got $n_features")
     )
-    reg_val = convert(work_type, reg)
-    design_work = convert(Matrix{work_type}, design_matrix)
-    gram = Matrix{work_type}(undef, n_features, n_features)
-    mul!(gram, design_work', design_work)
+    augmented = Matrix{work_type}(undef, n_samples + n_features, n_features)
+    fill!(augmented, zero(work_type))
+    copyto!(view(augmented, 1:n_samples, :), design_matrix)
+    penalty = sqrt(convert(work_type, reg))
     @inbounds for idx in 1:n_features
-        gram[idx, idx] += reg_val
+        augmented[n_samples + idx, idx] = penalty
     end
-    factor = try
-        cholesky!(Symmetric(gram, :U))
-    catch err
-        err isa PosDefException || rethrow(err)
-        throw(
-            ArgumentError(
-                "Cholesky factorization failed: X'X + reg * I is not positive definite. " *
-                    "Increase reg or provide full-rank features."
-            )
-        )
-    end
-    rhs_buf = Vector{work_type}(undef, n_features)
+
+    # `min(size...) * eps` is below the rounding noise of tall designs, so exact
+    # duplicates would pass as independent; `max(size...) * eps` would discard
+    # genuine low-amplitude Float32 features.
+    cutoff = work_type(2 * sqrt(length(augmented)) * eps(work_type))
+    pivoted = qr!(augmented, ColumnNorm())
+    pivots = abs.(diag(pivoted.R))
+    n_kept = count(>(cutoff * first(pivots)), pivots)
+
+    row_factor = qr!(permutedims(pivoted.R[1:n_kept, :]))
+    left = Matrix(pivoted.Q)[1:n_samples, 1:n_kept]
+    lower = LowerTriangular(permutedims(row_factor.R))
+    right = Matrix{work_type}(undef, n_features, n_kept)
+    right[pivoted.p, :] = Matrix(row_factor.Q)
+    rhs_buf = Vector{work_type}(undef, n_kept)
     weight_buf = Vector{work_type}(undef, n_features)
-    return _RidgeFactor(factor, rhs_buf, weight_buf)
+    return _RidgeFactor(left, lower, right, rhs_buf, weight_buf)
 end
 
-function _ridge_solve!(
-        ridge::_RidgeFactor{T},
-        design_matrix::AbstractMatrix{T},
-        target::AbstractVector{T},
-    ) where {T <: AbstractFloat}
-    mul!(ridge.rhs_buf, design_matrix', target)
-    ldiv!(ridge.weight_buf, ridge.factor, ridge.rhs_buf)
-    return ridge.weight_buf
-end
-
-function _ridge_solve(
-        ridge::_RidgeFactor{T},
-        design_matrix::AbstractMatrix{T},
-        target::AbstractVector{T},
-    ) where {T <: AbstractFloat}
-    mul!(ridge.rhs_buf, design_matrix', target)
-    return ridge.factor \ ridge.rhs_buf
+# Returns the internal buffer, which the next solve overwrites.
+function _ridge_solve!(ridge::_RidgeFactor, target::AbstractVector)
+    mul!(ridge.rhs_buf, ridge.left', target)
+    ldiv!(ridge.lower, ridge.rhs_buf)
+    return mul!(ridge.weight_buf, ridge.right, ridge.rhs_buf)
 end
 
 function _ridge_regression(
         design_matrix::AbstractMatrix, target::AbstractVector; reg::Real = 1.0
     )
-    isfinite(reg) && reg >= 0 || throw(
-        ArgumentError("Regularization coefficient must be finite and >= 0, got $reg")
-    )
     work_type = float(promote_type(eltype(design_matrix), eltype(target), typeof(reg)))
     design_work = convert(Matrix{work_type}, design_matrix)
-    target_work = convert(Vector{work_type}, target)
-    ridge = _ridge_factor(design_work; reg = convert(work_type, reg))
-    return _ridge_solve(ridge, design_work, target_work)
+    ridge = _ridge_factor(design_work; reg = reg)
+    weights = _ridge_solve!(ridge, convert(Vector{work_type}, target))
+    return convert(Vector{work_type}, weights)
 end
+
+# Predictions from features that never change are constant, but the matrix product may
+# round rows differently, and that noise would be scored as signal.
+function _predict(design_matrix::AbstractMatrix, weights::AbstractVector, is_static::Bool)
+    prediction = design_matrix * weights
+    is_static && fill!(prediction, first(prediction))
+    return prediction
+end
+
+_is_static(design_matrix::AbstractMatrix) =
+    all(feature -> all(==(first(feature)), feature), eachcol(design_matrix))
+
+# Exact for integers: distinct large values can round to the same float.
+_exact_integer(value::Integer) = signed(widen(value))
+_exact_integer(value::Bool) = Int(value)
+
+# `(minuend - subtrahend) / scale` without losing integer precision or overflowing
+# on finite floats. `scale` must be a power of two so that dividing by it is exact.
+function _scaled_difference(
+        ::Type{T}, minuend::Integer, subtrahend::Integer, scale::T
+    ) where {T <: Real}
+    return T(_exact_integer(minuend) - _exact_integer(subtrahend)) / scale
+end
+function _scaled_difference(
+        ::Type{T}, minuend::Real, subtrahend::Real, scale::T
+    ) where {T <: Real}
+    return T(minuend) / scale - T(subtrahend) / scale
+end
+
+# Largest power of two not above `magnitude`, which must be finite and positive.
+_binary_scale(magnitude::Real) = ldexp(one(magnitude), exponent(magnitude))
 
 function _squared_correlation(y_true::AbstractVector, y_pred::AbstractVector)
     _require_matching_vectors(y_true, y_pred)
@@ -106,6 +134,8 @@ function _squared_correlation(y_true::AbstractVector, y_pred::AbstractVector)
         @warn "Squared correlation is 0 for constant target or prediction."
         return zero(work_type)
     end
+    mag_true = _binary_scale(mag_true)
+    mag_pred = _binary_scale(mag_pred)
     mean_true = sum(val -> work_type(val) / mag_true, y_true) / n_samples
     mean_pred = sum(val -> work_type(val) / mag_pred, y_pred) / n_samples
     scale_true = maximum(val -> abs(work_type(val) / mag_true - mean_true), y_true)
@@ -139,11 +169,12 @@ function _ipc_capacity(y_true::AbstractVector, y_pred::AbstractVector)
         @warn "IPC capacity is 0 for an identically zero basis target."
         return zero(work_type)
     end
+    scale = _binary_scale(scale)
     sse_scaled = zero(work_type)
     energy_scaled = zero(work_type)
     @inbounds for idx in eachindex(y_true, y_pred)
         true_scaled = work_type(y_true[idx]) / scale
-        diff_scaled = (work_type(y_true[idx]) - work_type(y_pred[idx])) / scale
+        diff_scaled = _scaled_difference(work_type, y_true[idx], y_pred[idx], scale)
         sse_scaled += diff_scaled * diff_scaled
         energy_scaled += true_scaled * true_scaled
     end
@@ -161,18 +192,17 @@ function _nmse(y_true::AbstractVector, y_pred::AbstractVector)
         @warn "NMSE is undefined for fewer than 2 samples."
         return work_type(NaN)
     end
-    first_true = work_type(first(y_true))
-    if all(val -> work_type(val) == first_true, y_true)
+    first_true = first(y_true)
+    if all(==(first_true), y_true)
         @warn "NMSE: target variance is zero. NMSE is undefined for constant targets."
         return work_type(NaN)
     end
-    mag = maximum(val -> abs(work_type(val)), y_true)
-    if iszero(mag)
-        @warn "NMSE: target variance is zero. NMSE is undefined for constant targets."
-        return work_type(NaN)
-    end
-    mean_scaled = sum(val -> work_type(val) / mag, y_true) / n_samples
-    rel_scale = maximum(val -> abs(work_type(val) / mag - mean_scaled), y_true)
+    # Deviations are taken from the first sample, so a large common offset cancels
+    # before it can absorb the variation.
+    scale = _binary_scale(maximum(val -> abs(work_type(val)), y_true))
+    deviation(val) = _scaled_difference(work_type, val, first_true, scale)
+    mean_dev = sum(deviation, y_true) / n_samples
+    rel_scale = maximum(val -> abs(deviation(val) - mean_dev), y_true)
     if iszero(rel_scale)
         @warn "NMSE: target variance is zero. NMSE is undefined for constant targets."
         return work_type(NaN)
@@ -180,10 +210,9 @@ function _nmse(y_true::AbstractVector, y_pred::AbstractVector)
     sse_scaled = zero(work_type)
     var_scaled = zero(work_type)
     @inbounds for idx in eachindex(y_true, y_pred)
-        true_scaled = work_type(y_true[idx]) / mag
-        pred_scaled = work_type(y_pred[idx]) / mag
-        diff_scaled = (true_scaled - pred_scaled) / rel_scale
-        dev_scaled = (true_scaled - mean_scaled) / rel_scale
+        diff_scaled =
+            _scaled_difference(work_type, y_true[idx], y_pred[idx], scale) / rel_scale
+        dev_scaled = (deviation(y_true[idx]) - mean_dev) / rel_scale
         sse_scaled += diff_scaled * diff_scaled
         var_scaled += dev_scaled * dev_scaled
     end
@@ -250,7 +279,9 @@ end
 
 Normalized Mean Squared Error: ``\text{mean}((y_\text{true} - y_\text{pred})^2) / \text{var}(y_\text{true})``.
 
-Computed in scale-invariant floating-point arithmetic. Returns `NaN` with a
+Computed in scale-invariant floating-point arithmetic. Differences between
+integers are taken exactly before converting to floating point, so small
+residuals survive a large common offset. Returns `NaN` with a
 warning when `y_true` is constant or has fewer than 2 samples, and `NaN`
 without a warning when either input contains nonfinite values.
 """
@@ -278,16 +309,20 @@ end
 Mean Squared Error: ``\text{mean}((y_\text{true} - y_\text{pred})^2)``.
 
 Accumulates squared residuals in floating-point arithmetic derived from the
-input element types. Throws `DimensionMismatch` on unequal lengths and
-`ArgumentError` on empty vectors.
+input element types, scaled so that intermediate sums do not overflow. Residuals
+between integers are taken exactly before converting to floating point. Throws
+`DimensionMismatch` on unequal lengths and `ArgumentError` on empty vectors.
 """
 function mse(y_true::AbstractVector, y_pred::AbstractVector)
     _require_matching_vectors(y_true, y_pred)
     work_type = float(promote_type(eltype(y_true), eltype(y_pred)))
-    total = zero(work_type)
-    @inbounds for idx in eachindex(y_true, y_pred)
-        diff = work_type(y_true[idx]) - work_type(y_pred[idx])
-        total += diff * diff
-    end
-    return total / length(y_true)
+    residual(idx) = _scaled_difference(
+        work_type, y_true[idx], y_pred[idx], one(work_type)
+    )
+    largest = maximum(idx -> abs(residual(idx)), eachindex(y_true, y_pred))
+    isfinite(largest) && !iszero(largest) || return largest
+    scale = _binary_scale(largest)
+    mean_scaled = sum(idx -> abs2(residual(idx) / scale), eachindex(y_true, y_pred)) /
+        length(y_true)
+    return mean_scaled * scale * scale
 end

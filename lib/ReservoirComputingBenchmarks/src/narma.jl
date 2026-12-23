@@ -181,6 +181,7 @@ datasets.
     Built-in options: [`nmse`](@ref), [`rnmse`](@ref), [`mse`](@ref).
   - `train_ratio::Real=0.8`: fraction of valid data used for training.
   - `reg::Real=1.0`: non-negative ridge regression regularization coefficient.
+    With `reg = 0`, redundant features give the minimum-norm least-squares readout.
   - `washout::Union{Int,Nothing}=nothing`: number of initial time steps to
     discard. Defaults to `order`.
   - `normalize::Bool=true`: linearly map input to ``[0, 0.5]`` before
@@ -277,9 +278,8 @@ function narma(
         reg = convert(work_type, reg),
     )
     prediction = view(design_matrix, test_idx, :) * weights
-    target_test = view(target_valid, test_idx)
-
-    score = metric(target_test, prediction)
+    # A copy, so that a mutating metric cannot alter the returned target.
+    score = metric(target_valid[test_idx], prediction)
 
     return (score = score, target = target)
 end

@@ -63,6 +63,9 @@ Linear memory capacity of a reservoir computing model. Generates a uniform
 `train_ratio`, `reg`) to the array-based [`memory_capacity`](@ref).
 
 The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.memory_capacity(
         rc, ps, st::NamedTuple;
@@ -87,6 +90,9 @@ Nonlinear memory capacity of a reservoir computing model. Generates a uniform
 `train_ratio`, `reg`) to the array-based [`nonlinear_memory`](@ref).
 
 The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.nonlinear_memory(
         rc, ps, st::NamedTuple;
@@ -112,6 +118,9 @@ via [`collectstates`](@ref), and forwards remaining keywords (`f`,
 [`nonlinear_transformation`](@ref).
 
 The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.nonlinear_transformation(
         rc, ps, st::NamedTuple;
@@ -137,6 +146,9 @@ uniform ``[-1, 1]`` input (unless `input` is supplied), drives `rc` via
 
 Use [`nonlinear_transformation`](@ref) directly for custom transformations.
 The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.sin_approximation(
         rc, ps, st::NamedTuple;
@@ -176,6 +188,9 @@ coefficients) to the array-based [`narma`](@ref).
 When `normalize=true` and `input_bounds=nothing`, input scaling is fit on the
 training prefix only. Pass `input_bounds=(-1.0, 1.0)` for fixed scaling on the
 generated uniform signal. The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.narma(
         rc, ps, st::NamedTuple;
@@ -201,6 +216,9 @@ uniform ``[-1, 1]`` input (unless `input` is supplied), drives `rc` via
 array-based [`ipc`](@ref).
 
 The model must accept scalar inputs (shape `(1, T)`).
+
+A generated input is `Float64`, and so are the results. To evaluate a `Float32`
+model in `Float32`, pass both `input` and `reg` as `Float32`.
 """
 function ReservoirComputingBenchmarks.ipc(
         rc, ps, st::NamedTuple;
@@ -226,6 +244,8 @@ length `stream_length`, collect the final state of each run via
 Each stream receives an independent `deepcopy(st)` snapshot, so mutable model
 state does not leak across trials and the caller-owned `st` is left unchanged.
 The model must accept scalar inputs (shape `(1, stream_length)`).
+
+The generated streams are `Float64`, so a `Float32` model also runs in `Float64`.
 """
 function ReservoirComputingBenchmarks.kernel_rank(
         rc, ps, st::NamedTuple;
@@ -256,6 +276,9 @@ The base stream is sampled uniformly in ``[-1, 1]`` unless supplied via
 `perturbation`. Each stream receives an independent `deepcopy(st)` snapshot, so
 mutable model state does not leak across trials and the caller-owned `st` is
 left unchanged. The model must accept scalar inputs (shape `(1, stream_length)`).
+
+The perturbations are `Float64`, so a `Float32` model runs in `Float64` even with a
+`Float32` `base_input`.
 """
 function ReservoirComputingBenchmarks.generalization_rank(
         rc, ps, st::NamedTuple;

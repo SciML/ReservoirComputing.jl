@@ -1,6 +1,6 @@
 module ReservoirComputingBenchmarks
 
-using LinearAlgebra: Cholesky, PosDefException, Symmetric, cholesky!, ldiv!, mul!, svdvals
+using LinearAlgebra: ColumnNorm, LowerTriangular, diag, ldiv!, mul!, qr!, rank
 
 include("utils.jl")
 include("memory_capacity.jl")

@@ -1,5 +1,6 @@
 using ReservoirComputingBenchmarks
 using Test
+using LinearAlgebra
 using Random
 using Statistics
 using ReservoirComputing
@@ -295,6 +296,121 @@ using ReservoirComputing
         @test_throws DimensionMismatch nonlinear_memory(rand(50), randn(rng, 10, 100))
     end
 
+    @testset "Ridge solver conditioning" begin
+        ridge = ReservoirComputingBenchmarks._ridge_regression
+        rng_ridge = Random.MersenneTwister(1)
+
+        # Full rank with condition number near 3e7: the target is the first feature
+        u = randn(rng_ridge, 6)
+        noise, other, third = (randn(rng_ridge, 6) for _ in 1:3)
+        near_copy = [t <= 3 ? u[t] + 1.0e-6 * noise[t] : other[t] for t in 1:6]
+        ill_conditioned = permutedims([u near_copy third])
+        result = nonlinear_transformation(
+            u, ill_conditioned; f = identity, reg = 0.0, train_ratio = 0.5, metric = mse
+        )
+        @test result.score < 1.0e-12
+
+        # Exact duplicates with reg = 0 share the weight equally (minimum norm). Tall
+        # designs have enough rounding noise to look full rank under a naive cutoff.
+        for n_samples in (10, 1000, 10_000), scale in (1.0e-3, 1.0, 1.0e3)
+            feature = scale .* randn(rng_ridge, n_samples)
+            target = 3 .* feature .+ randn(rng_ridge, n_samples)
+            expected = dot(feature, target) / dot(feature, feature)
+            @test ridge([feature feature], target; reg = 0.0) ≈ fill(expected / 2, 2)
+        end
+
+        # More features than samples, and features that never activate
+        wide = randn(rng_ridge, 5, 12)
+        wide_target = randn(rng_ridge, 5)
+        @test ridge(wide, wide_target; reg = 0.0) ≈ pinv(wide) * wide_target
+        @test ridge(zeros(10, 3), randn(rng_ridge, 10); reg = 0.0) == zeros(3)
+
+        # Regularized weights match the closed form, also in extended precision
+        design = randn(rng_ridge, 80, 6)
+        target = randn(rng_ridge, 80)
+        closed_form = (design'design + 0.3 * I) \ (design'target)
+        @test ridge(design, target; reg = 0.3) ≈ closed_form
+        big_weights = ridge(big.(design), big.(target); reg = big(0.3))
+        @test eltype(big_weights) === BigFloat
+        @test big_weights ≈ closed_form
+
+        # A Float32 penalty must survive large duplicate features
+        alternating = Float32[isodd(t) ? 1 : -1 for t in 1:1281]
+        delayed = vcat(0.0f0, alternating[1:(end - 1)])
+        for amplitude in (1.0f0, 4096.0f0)
+            duplicated = amplitude .* permutedims([delayed delayed])
+            result = memory_capacity(alternating, duplicated; max_delay = 1, reg = 1.0f0)
+            @test result.total isa Float32
+            @test result.total ≈ 1.0f0
+        end
+
+        # Float16 keeps its element type and does not drop informative features
+        signal = 2 .* rand(rng_ridge, 600) .- 1
+        delay_line = zeros(10, 600)
+        for delay in 1:10
+            delay_line[delay, (delay + 1):end] = 0.8^delay .* signal[1:(end - delay)]
+        end
+        full = memory_capacity(signal, delay_line; max_delay = 10, reg = 0.1)
+        half = memory_capacity(
+            Float16.(signal), Float16.(delay_line); max_delay = 10, reg = Float16(0.1)
+        )
+        @test eltype(half.delays) === Float16
+        @test half.total ≈ full.total rtol = 0.02
+
+        # A reservoir stuck in one state has no memory. The lengths leave remainders in
+        # vectorized matrix products, whose rows can then differ in the last bit.
+        for benchmark in (memory_capacity, nonlinear_memory), n_steps in (100, 103, 600)
+            stuck = repeat(rand(rng_ridge, 7), 1, n_steps)
+            for reg in (0.0, 1.0e-6, 1.0)
+                result = @test_logs (:warn, r"constant") match_mode = :any benchmark(
+                    signal[1:n_steps], stuck; max_delay = 2, reg = reg
+                )
+                @test result.total == 0
+            end
+        end
+    end
+
+    @testset "Metric precision and overflow" begin
+        # Unix nanosecond ticks: every residual and the sample variance are exactly 1
+        ticks = Int64(1_700_000_000_000_000_000) .+ (0:2)
+        for metric in (mse, nmse, rnmse)
+            @test metric(ticks, ticks .+ 1) == 1
+        end
+        @test nmse(1.0e15 .+ (0:2), 1.0e15 .+ (1:3)) ≈ 1
+
+        # Differences that do not fit the input type, and mixed signedness
+        @test mse(Int8[127], Int8[-128]) == 255^2
+        @test mse([-1], UInt64[1]) == 4
+        @test mse([typemax(UInt128)], [typemax(UInt128) - 2]) == 4
+        @test mse(big.([1, 2]), big.([3, 4])) == 4
+        @test mse([true, false], [false, false]) == 0.5
+
+        # Finite results must not overflow on the way
+        @test mse([1.0e154, 1.0e154], [0.0, 0.0]) ≈ Float64(big(1.0e154)^2)
+        @test ReservoirComputingBenchmarks._ipc_capacity(
+            [1.0e308, -1.0e308], [-1.0e308, 1.0e308]
+        ) ≈ -3.0
+
+        @test mse([1.0], [1.0]) == 0
+        @test isnan(mse([NaN, 1.0], [0.0, 1.0]))
+        @test mse([Inf, 1.0], [0.0, 1.0]) == Inf
+    end
+
+    @testset "Custom metrics cannot modify results" begin
+        u = randn(Random.MersenneTwister(2), 40)
+        u_original = copy(u)
+        states = randn(Random.MersenneTwister(3), 3, 40)
+        function overwriting_metric(y_true, y_pred)
+            fill!(y_true, 999.0)
+            return 0.0
+        end
+        for benchmark in (nonlinear_transformation, sin_approximation, narma)
+            clean = benchmark(u, states; metric = mse).target
+            @test benchmark(u, states; metric = overwriting_metric).target == clean
+            @test u == u_original
+        end
+    end
+
     @testset "Integer inputs and floating working type" begin
         n_steps = 40
         int_input = [mod(i, 5) - 2 for i in 1:n_steps]
@@ -343,6 +459,11 @@ using ReservoirComputing
         M_mixed = randn(rng, 5, 5)
         @test kernel_rank(M_mixed; threshold = 1.0e-12) >=
             kernel_rank(M_mixed; threshold = 0.5)
+
+        # A singular value exactly on the threshold does not count
+        @test kernel_rank([1.0 0.0; 0.0 0.5]; threshold = 0.5) == 1
+        @test kernel_rank([1.0 0.0; 0.0 0.5]; threshold = 0.49) == 2
+        @test kernel_rank(zeros(0, 5)) == 0
 
         @test_throws ArgumentError kernel_rank(M_full; threshold = 0.0)
         @test_throws ArgumentError kernel_rank(M_full; threshold = -0.1)
@@ -605,6 +726,15 @@ using ReservoirComputing
         narma32 = narma(esn32, ps32, st32; input = u32, order = 10, reg = 1.0f-3)
         @test eltype(narma32.target) === Float32
         @test narma32.score isa Float32
+
+        # Generated inputs are Float64, as is the default `reg`
+        generated = memory_capacity(
+            esn32, ps32, st32;
+            T = 120, max_delay = 4, reg = 1.0f-3, rng = Random.MersenneTwister(132),
+        )
+        @test eltype(generated.delays) === Float64
+        default_reg = memory_capacity(esn32, ps32, st32; input = u32, max_delay = 4)
+        @test eltype(default_reg.delays) === Float64
     end
 
     @testset "Warmed NGRC rank state isolation" begin

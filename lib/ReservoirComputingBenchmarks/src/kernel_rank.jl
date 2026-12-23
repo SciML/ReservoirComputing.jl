@@ -1,13 +1,8 @@
 function _effective_rank(state_matrix::AbstractMatrix; threshold::Real = 0.01)
     isfinite(threshold) && threshold > 0 ||
         throw(ArgumentError("threshold must be finite and positive, got $threshold"))
-    isempty(state_matrix) && return 0
     _require_finite(state_matrix, "states")
-    singular_values = svdvals(state_matrix)
-    max_singular = isempty(singular_values) ? zero(eltype(singular_values)) :
-        maximum(singular_values)
-    max_singular <= 0 && return 0
-    return count(>(threshold * max_singular), singular_values)
+    return rank(state_matrix; rtol = threshold)
 end
 
 @doc raw"""
