@@ -13,22 +13,22 @@ Pkg.add(url = &quot;https://github.com/SciML/ReservoirComputing.jl.git&quot;)</c
 }</code></pre><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of this SciML package was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Status `~/_work/ReservoirComputing.jl/ReservoirComputing.jl/docs/Project.toml`
   [878138dc] CellularAutomata v0.1.4
   [2569d6c7] ConcreteStructs v0.2.9
-  [82cc6244] DataInterpolations v10.1.7
+  [82cc6244] DataInterpolations v10.1.8
   [e30172f5] Documenter v1.20.0
   [daee34ce] DocumenterCitations v1.5.0
   [d12716ef] DocumenterInterLinks v1.1.0
   [7a1cc6ca] FFTW v1.10.0
   [033835bb] JLD2 v0.6.8
   [b1bec4e5] LIBSVM v0.8.1
-  [7ed4a6bd] LinearSolve v5.22.0
+  [7ed4a6bd] LinearSolve v5.24.0
   [bb33d45b] LuxCore v1.5.5
   [6ee0df7b] MLJLinearModels v0.10.4
   [89bda076] OrdinaryDiffEqAdamsBashforthMoulton v2.3.1
-  [bbf590c4] OrdinaryDiffEqCore v4.23.1
+  [bbf590c4] OrdinaryDiffEqCore v4.23.2
   [b1df2697] OrdinaryDiffEqTsit5 v2.2.1
   [91a5bcdd] Plots v1.41.11
   [7c2d2b1e] ReservoirComputing v0.12.49 `~/_work/ReservoirComputing.jl/ReservoirComputing.jl`
-  [0bca4576] SciMLBase v3.63.0
+  [0bca4576] SciMLBase v3.63.1
   [aedffcd0] Static v1.4.7
   [2913bbd2] StatsBase v0.34.14
   [d49dbf32] WeightInitializers v1.3.8
@@ -48,8 +48,7 @@ Platform Info:
 Threads: 1 default, 1 interactive, 1 GC (on 8 virtual cores)
 Environment:
   JULIA_CPU_THREADS = 8
-  JULIA_NUM_PRECOMPILE_TASKS = 8
-  JULIA_PKG_SERVER = http://pkg-cache.pkg-cache.svc.cluster.local</code></pre></details><details><summary>A more complete overview of all dependencies and their versions is also provided.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Status `~/_work/ReservoirComputing.jl/ReservoirComputing.jl/docs/Manifest.toml`
+  JULIA_NUM_PRECOMPILE_TASKS = 8</code></pre></details><details><summary>A more complete overview of all dependencies and their versions is also provided.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Status `~/_work/ReservoirComputing.jl/ReservoirComputing.jl/docs/Manifest.toml`
   [47edcb42] ADTypes v1.25.1
   [14f7f29c] AMD v0.5.4
   [a4c015fc] ANSIColoredPrinters v0.0.1
@@ -89,7 +88,7 @@ Environment:
   [d38c429a] Contour v0.6.3
   [a8cc5b0e] Crayons v4.2.0
   [9a962f9c] DataAPI v1.16.0
-  [82cc6244] DataInterpolations v10.1.7
+  [82cc6244] DataInterpolations v10.1.8
   [864edb3b] DataStructures v0.19.7
   [e2d170a0] DataValueInterfaces v1.0.0
   [8bb1440f] DelimitedFiles v1.9.1
@@ -121,8 +120,8 @@ Environment:
   [069b7b12] FunctionWrappers v1.1.3
   [77dc65aa] FunctionWrappersWrappers v1.13.1
   [46192b85] GPUArraysCore v0.2.2
-  [61eb1bfa] GPUCompiler v2.32.0
-  [096a3bc2] GPUToolbox v3.10.1
+  [61eb1bfa] GPUCompiler v2.33.0
+  [096a3bc2] GPUToolbox v3.11.0
   [28b8d3ca] GR v0.73.30
   [d7ba0133] Git v1.6.0
   [076d061b] HashArrayMappedTries v0.2.0
@@ -137,21 +136,22 @@ Environment:
   [692b3bcd] JLLWrappers v1.8.0
   [682c06a0] JSON v1.14.0
   [7d188eb4] JSONSchema v1.6.0
+  [3913dba9] JuliaIR v0.4.0
   [63c18a36] KernelAbstractions v0.10.10
   [4ee993da] KernelInterface v0.5.0
   [ba0b0d4f] Krylov v0.10.13
-  [2faa5264] LHLFactorization v2.5.0
+  [2faa5264] LHLFactorization v2.6.0
   [2d691ee1] LIBLINEAR v0.7.1
   [b1bec4e5] LIBSVM v0.8.1
-  [929cbde3] LLVM v10.12.0
+  [929cbde3] LLVM v10.14.0
   [11f193de] LMDB v3.0.2
   [b964fa9f] LaTeXStrings v1.4.1
 ⌅ [23fbe1c1] Latexify v0.16.18
   [0e77f7df] LazilyInitializedFields v1.3.0
   [21706172] LazyJLLWrappers v1.2.7
   [d3d80556] LineSearches v7.8.2
-  [7a12625a] LinearMaps v3.11.5
-  [7ed4a6bd] LinearSolve v5.22.0
+  [7a12625a] LinearMaps v3.11.6
+  [7ed4a6bd] LinearSolve v5.24.0
   [2ab3a3ac] LogExpFunctions v1.0.6
   [e6f89c97] LoggingExtras v1.3.0
   [bb33d45b] LuxCore v1.5.5
@@ -166,11 +166,11 @@ Environment:
   [d41bc354] NLSolversBase v8.0.1
   [872c559c] NNlib v0.9.62
   [77ba4419] NaNMath v1.2.0
-  [be0214bd] NonlinearSolveBase v2.58.1
+  [be0214bd] NonlinearSolveBase v2.58.2
   [429524aa] Optim v2.3.2
   [bac558e1] OrderedCollections v2.0.3
   [89bda076] OrdinaryDiffEqAdamsBashforthMoulton v2.3.1
-  [bbf590c4] OrdinaryDiffEqCore v4.23.1
+  [bbf590c4] OrdinaryDiffEqCore v4.23.2
   [1344f307] OrdinaryDiffEqLowOrderRK v2.5.1
   [b1df2697] OrdinaryDiffEqTsit5 v2.2.1
   [d96e819e] Parameters v0.13.1
@@ -184,7 +184,7 @@ Environment:
   [21216c6a] Preferences v1.6.1
   [08abe8d2] PrettyTables v3.5.1
   [43287f4e] PtrArrays v1.4.0
-  [0c0d3e7f] PureKLU v1.7.2
+  [0c0d3e7f] PureKLU v1.8.0
   [74087812] Random123 v1.7.1
   [e6cf234a] RandomNumbers v1.6.0
   [3cdcf5f2] RecipesBase v1.4.0
@@ -198,7 +198,7 @@ Environment:
   [9fe22ead] RespecializeParams v1.3.1
   [7e49a35a] RuntimeGeneratedFunctions v0.5.28
   [71d1d633] SPIRVIntrinsics v1.6.2
-  [0bca4576] SciMLBase v3.63.0
+  [0bca4576] SciMLBase v3.63.1
   [19f34311] SciMLJacobianOperators v0.1.21
   [a6db7da4] SciMLLogging v2.1.1
   [c0aeaf25] SciMLOperators v1.30.7
@@ -214,7 +214,7 @@ Environment:
   [a2af1166] SortingAlgorithms v1.2.3
   [a57abbd0] SparseColumnPivotedQR v2.2.1
   [276daf66] SpecialFunctions v2.9.2
-⌅ [d9f839d0] SpecializedDeepcopy v0.2.2
+⌅ [d9f839d0] SpecializedDeepcopy v0.2.3
   [aedffcd0] Static v1.4.7
   [90137ffa] StaticArrays v1.9.26
   [1e83bf80] StaticArraysCore v1.4.5
@@ -267,6 +267,7 @@ Environment:
   [c1c5ebd0] LAME_jll v4.1.0
   [88015f11] LERC_jll v4.3.1
   [dad2f222] LLVMExtra_jll v0.0.62+0
+  [a5c41ef1] LLVMGPU_jll v1.6.1+0
   [1d63c593] LLVMOpenMP_jll v23.1.1+0
   [6206cf0b] LMDB_jll v1.0.4+0
   [ad6e5548] LibTracyClient_jll v0.13.1+0
@@ -392,4 +393,4 @@ Environment:
   [8e850b90] libblastrampoline_jll v5.15.0+0
   [8e850ede] nghttp2_jll v1.70.0+0
   [3f19e933] p7zip_jll v17.8.5+0
-Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/ReservoirComputing.jl/tree/gh-pages/v0.12.49/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/ReservoirComputing.jl/tree/gh-pages/v0.12.49/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="migration_to_v1/">Migrating to v1 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 19:04">Tuesday 22 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+Info Packages marked with ⌅ have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/ReservoirComputing.jl/tree/gh-pages/v0.12.49/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/ReservoirComputing.jl/tree/gh-pages/v0.12.49/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="migration_to_v1/">Migrating to v1 »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 23 December 2026 13:12">Wednesday 23 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
