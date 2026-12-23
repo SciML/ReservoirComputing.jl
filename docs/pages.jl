@@ -30,6 +30,7 @@ pages = [
         "Predict" => "api/predict.md",
         "States" => "api/states.md",
         "Initializers" => "api/inits.md",
+        "Benchmarks" => "api/benchmarks.md",
         "Developer Interfaces" => "api/developer.md",
         "Reexported API" => "api/reexports.md",
     ],

@@ -1,9 +1,17 @@
-using Documenter, DocumenterCitations, DocumenterInterLinks, ReservoirComputing, SparseArrays, Test
+using Documenter, DocumenterCitations, DocumenterInterLinks, ReservoirComputing,
+    ReservoirComputingBenchmarks, SparseArrays, Test
 
 DocMeta.setdocmeta!(
     ReservoirComputing,
     :DocTestSetup,
     :(using ReservoirComputing, Random, SparseArrays, LinearAlgebra, Test);
+    recursive = true,
+)
+
+DocMeta.setdocmeta!(
+    ReservoirComputingBenchmarks,
+    :DocTestSetup,
+    :(using ReservoirComputingBenchmarks, ReservoirComputing, Random);
     recursive = true,
 )
 
@@ -24,8 +32,12 @@ links = InterLinks(
     "Lux" => "https://lux.csail.mit.edu/stable/"
 )
 
+const RCBenchmarksExt = Base.get_extension(
+    ReservoirComputingBenchmarks, :RCBenchmarksReservoirComputingExt
+)
+
 makedocs(;
-    modules = [ReservoirComputing],
+    modules = [ReservoirComputing, ReservoirComputingBenchmarks, RCBenchmarksExt],
     sitename = "ReservoirComputing.jl",
     clean = true,
     doctest = true,
