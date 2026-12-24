@@ -280,6 +280,13 @@ end
     @test_throws DimensionMismatch fit(recursion, states[1:3, :], targets)
     @test_throws DimensionMismatch fit(recursion, states, targets[1:1, :])
     @test_throws DimensionMismatch fit(recursion, vcat(states, states), targets)
+    single = RecursiveLeastSquares(forgetting_factor = 0.9f0, reg = 1.0f-3)
+    single_recursion = RecursiveLeastSquaresState(single, 4 => 2)
+    too_large = copy(states)
+    too_large[3, 10] = 1.0e300 # finite, but not in the `Float32` of the state
+    @test_throws ArgumentError fit(single_recursion, too_large, targets)
+    @test single_recursion.factor == RecursiveLeastSquaresState(single, 4 => 2).factor
+
     @test recursion.factor == before.factor
     @test recursion.feature_scale == before.feature_scale
     @test fit(recursion, states, targets; solver = nothing) ==

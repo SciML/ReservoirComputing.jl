@@ -228,19 +228,24 @@ function __factorize_samples!(
 end
 
 function __add_samples!(
-        recursion::RecursiveLeastSquaresState, samples::AbstractMatrix{T}
-    ) where {T <: Real}
+        recursion::RecursiveLeastSquaresState,
+        states::AbstractMatrix, target_data::AbstractMatrix
+    )
     (; factor, feature_scale) = recursion
+    T = eltype(factor)
     n_features = size(factor, 2)
-    n_samples = size(samples, 2)
+    n_samples = size(states, 2)
     decay = sqrt(convert(T, recursion.objective.forgetting_factor))
     # Decaying `factor` by much more than 1/10 at once would round away what it knows about
     # features that are silent in the block. This allows blocks of about 4.6 times the
     # memory `1 / (1 - forgetting_factor)`.
     longest_block = abs(log(T(0.1)) / log(decay))
-    block_length = max(1, floor(Int, min(n_samples, longest_block)))
+    # Blocks longer than `16 * n_features` would take more memory without being faster.
+    block_length = max(1, floor(Int, min(n_samples, longest_block, 16 * n_features)))
     for block in Iterators.partition(1:n_samples, block_length)
-        block_samples = view(samples, :, block)
+        block_samples = convert(
+            Matrix{T}, [view(states, :, block); view(target_data, :, block)]
+        )
         if length(block) < n_features
             for sample in eachcol(block_samples)
                 __rotate_sample!(factor, feature_scale, sample, decay)
@@ -251,6 +256,9 @@ function __add_samples!(
     end
     return recursion
 end
+
+# `T` can have a smaller range than the data, for example `Float32` for `Float64` data.
+__all_finite(::Type{T}, data) where {T <: Real} = all(x -> isfinite(T(x)), data)
 
 function __readout_weight(recursion::RecursiveLeastSquaresState)
     (; factor) = recursion
@@ -296,12 +304,12 @@ function __fit_readout(
                 "outputs"
         )
     )
-    samples = convert(Matrix{eltype(factor)}, [states; target_data])
     # Checked before the first update because a NaN could never be removed from the factor.
-    all(isfinite, samples) || throw(
+    T = eltype(factor)
+    __all_finite(T, states) && __all_finite(T, target_data) || throw(
         ArgumentError("recursive least squares requires finite features and targets")
     )
-    __add_samples!(recursion, samples)
+    __add_samples!(recursion, states, target_data)
     return __readout_weight(recursion)
 end
 
