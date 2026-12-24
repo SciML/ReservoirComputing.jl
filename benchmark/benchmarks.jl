@@ -43,14 +43,17 @@ SUITE["train"]["train"] = @benchmarkable train(
     $esn, $train_data, $target_data, $ps, $st; objective = $ridge
 )
 
-recursive = RecursiveLeastSquares(forgetting_factor = 0.999)
-recursion = RecursiveLeastSquaresState(recursive, res_dims => out_dims)
-SUITE["train"]["train_rls"] = @benchmarkable train(
-    $esn, $train_data, $target_data, $ps, $st; objective = $recursive
-)
-SUITE["train"]["train_rls_step"] = @benchmarkable train(
-    $esn, $(train_data[:, 1:1]), $(target_data[:, 1:1]), $ps, $st; objective = $recursion
-)
+# This script also runs on older revisions, to compare them with the current one.
+if isdefined(ReservoirComputing, :RecursiveLeastSquares)
+    recursive = RecursiveLeastSquares(forgetting_factor = 0.999)
+    recursion = RecursiveLeastSquaresState(recursive, res_dims => out_dims)
+    SUITE["train"]["train_rls"] = @benchmarkable train(
+        $esn, $train_data, $target_data, $ps, $st; objective = $recursive
+    )
+    SUITE["train"]["train_rls_step"] = @benchmarkable train(
+        $esn, $(train_data[:, 1:1]), $(target_data[:, 1:1]), $ps, $st; objective = $recursion
+    )
+end
 
 # =============================================================================
 # Reservoir inits
