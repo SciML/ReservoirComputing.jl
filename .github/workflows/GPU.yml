@@ -28,7 +28,10 @@ jobs:
           julia --project=docs -e '
             println("--- Instantiating project")
             using Pkg
-            Pkg.develop(PackageSpec(path=pwd()))
+            Pkg.develop([
+                PackageSpec(path=pwd()),
+                PackageSpec(path=joinpath(pwd(), "lib", "ReservoirComputingBenchmarks")),
+            ])
             Pkg.instantiate()
             println("+++ Building documentation")
             include("docs/make.jl")'

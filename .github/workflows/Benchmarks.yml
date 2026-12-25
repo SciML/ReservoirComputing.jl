@@ -1,0 +1,48 @@
+name: "Benchmarks"
+
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - 'lib/ReservoirComputingBenchmarks/**'
+      - 'src/**'
+      - 'Project.toml'
+      - '.github/workflows/Benchmarks.yml'
+  push:
+    branches:
+      - master
+    paths:
+      - 'lib/ReservoirComputingBenchmarks/**'
+      - 'src/**'
+      - 'Project.toml'
+      - '.github/workflows/Benchmarks.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}
+
+jobs:
+  benchmarks:
+    name: "ReservoirComputingBenchmarks (Julia ${{ matrix.version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version:
+          - 'lts'
+          - '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: ${{ matrix.version }}
+      - run: |
+          julia --startup-file=no -e '
+            using Pkg
+            Pkg.activate(; temp = true)
+            Pkg.develop([
+                Pkg.PackageSpec(path = pwd()),
+                Pkg.PackageSpec(path = joinpath(pwd(), "lib", "ReservoirComputingBenchmarks")),
+            ])
+            Pkg.test("ReservoirComputingBenchmarks")'

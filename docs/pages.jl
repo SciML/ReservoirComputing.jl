@@ -15,6 +15,7 @@ pages = [
         #"Hybrid Echo State Networks" => "tutorials/hybrid.md",
         "Reservoir Computing with Cellular Automata" => "tutorials/reca.md",
         "Saving and loading models" => "tutorials/saveload.md",
+        "Benchmarking a reservoir" => "tutorials/benchmarks.md",
     ],
     "Examples" => Any[
         "Building a model to add to ReservoirComputing.jl" => "examples/model_es2n.md",
@@ -30,6 +31,7 @@ pages = [
         "Predict" => "api/predict.md",
         "States" => "api/states.md",
         "Initializers" => "api/inits.md",
+        "Benchmarks" => "api/benchmarks.md",
         "Developer Interfaces" => "api/developer.md",
         "Reexported API" => "api/reexports.md",
     ],
