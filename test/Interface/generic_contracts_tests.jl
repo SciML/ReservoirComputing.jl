@@ -312,6 +312,87 @@ begin
             solver = ExternalSolver()
         )
     end
+
+    struct ExternalFeedbackFieldCell <: ReservoirComputing.AbstractEchoStateNetworkCell
+        in_dims::Int
+        out_dims::Int
+        init_input
+        init_reservoir
+        init_bias
+        init_state
+        use_bias
+        use_feedback
+    end
+
+    function (cell::ExternalFeedbackFieldCell)(
+            input_and_carry::Tuple{<:AbstractArray, Tuple{<:AbstractArray}}, ps,
+            st::NamedTuple
+        )
+        input, (carry,) = input_and_carry
+        if cell.use_feedback isa True
+            carry = 0.5f0 .* carry
+        end
+        output = ps.input_matrix * input + ps.reservoir_matrix * carry + ps.bias
+        return (output, (output,)), st
+    end
+
+    struct ExternalTupleLuxLayer <: LuxCore.AbstractLuxLayer end
+    function ReservoirComputing.collectstates(
+            ::ExternalTupleLuxLayer, data::Tuple, _, st::NamedTuple
+        )
+        return first(data) .+ last(data), st
+    end
+
+    struct ExternalTupleModel <:
+        ReservoirComputing.AbstractReservoirComputer{
+            (:reservoir, :state_modifiers, :readout),
+        }
+        reservoir
+        state_modifiers
+        readout
+    end
+    function ReservoirComputing.collectstates(
+            ::ExternalTupleModel, data::Tuple, _, st::NamedTuple
+        )
+        return first(data) .+ last(data), st
+    end
+    function ReservoirComputing.predict(
+            ::ExternalTupleModel, data::Tuple, _, st
+        )
+        return first(data) .- last(data), st
+    end
+
+    @testset "Output feedback does not capture external extensions" begin
+        rng = MersenneTwister(45)
+        matrix_init = (rng, m, n) -> Matrix{Float32}(I, m, n)
+        vector_init = (rng, m) -> zeros(Float32, m)
+        state_init = (rng, m, batch_size) -> zeros(Float32, m, batch_size)
+        cell = ExternalFeedbackFieldCell(
+            2, 2, matrix_init, matrix_init, vector_init, state_init, True(), True()
+        )
+        cell_ps = LuxCore.initialparameters(rng, cell)
+        @test keys(cell_ps) == (:input_matrix, :reservoir_matrix, :bias)
+        @test !haskey(cell_ps, :feedback_matrix)
+
+        reservoir = StatefulLayer(cell)
+        components = (reservoir, (ExternalCollect(),), ExternalReadout())
+        for Model in (ReservoirComputer, ExternalReservoirComputer, ExternalEchoStateNetwork)
+            model = Model(components...)
+            model_ps, model_st = LuxCore.setup(rng, model)
+            states, _ = collectstates(model, Float32[3 4; 4 5], model_ps, model_st)
+            @test states == Float32[3 5.5; 4 7]
+        end
+
+        left = Float32[1 2; 3 4]
+        right = Float32[4 5; 6 7]
+        @test first(collectstates(ExternalTupleLuxLayer(), (left, right), NamedTuple(), NamedTuple())) ==
+            Float32[5 7; 9 11]
+        tuple_model = ExternalTupleModel(nothing, (), nothing)
+        @test first(collectstates(tuple_model, (left, right), NamedTuple(), NamedTuple())) ==
+            Float32[5 7; 9 11]
+        @test first(predict(tuple_model, (left, right), NamedTuple(), NamedTuple())) ==
+            Float32[-3 -3; -3 -3]
+    end
 end
 
 begin

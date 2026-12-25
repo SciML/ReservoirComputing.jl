@@ -1,6 +1,6 @@
 @doc raw"""
     predict(rc, steps::Integer, ps, st; initialdata)
-    predict(rc, data::AbstractMatrix, ps, st)
+    predict(rc, data::AbstractMatrix, ps, st; initial_feedback=nothing)
 
 Run the model either in (1) closed-loop (auto-regressive) mode for a fixed number
 of steps, or in (2) teacher-forced (point-by-point) mode over a given input
@@ -39,13 +39,23 @@ sequence.
 
 - Feeds each column of `data` as input; the model state is threaded across time,
   and an output is produced for each input column.
+- For [`ESN`](@ref) and [`ReservoirComputer`](@ref) with output feedback
+  (`use_feedback=true`), previous model outputs are fed back through `W_fb`. Pass
+  `(data, teacher_data)` to teacher-force that feedback instead.
 
 ### Arguments
 
 - `rc`: The reservoir chain / model.
-- `data`: Input sequence of shape `(in_dims, T)` (columns are time).
+- `data`: Input sequence of shape `(in_dims, T)` (columns are time), or
+  `(data, teacher_data)` when forcing output feedback.
 - `ps`: Model parameters.
 - `st`: Model states.
+
+### Keyword Arguments
+
+- `initial_feedback`: Output fed back at the first column, for models with output
+  feedback. Pass the last target or last prediction to continue a sequence.
+  Default: zeros.
 
 ### Returns
 
@@ -113,9 +123,86 @@ function predict(
     return __predict(res, rc, steps, ps, st; initialdata = initialdata)
 end
 
-function predict(rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st)
+function predict(
+        rc::AbstractReservoirComputer, data::AbstractMatrix, ps, st;
+        initial_feedback::Union{Nothing, AbstractVector} = nothing
+    )
+    __has_output_feedback(rc) &&
+        return __driven_feedback_predict(rc, data, ps, st, initial_feedback)
+    initial_feedback === nothing || throw(
+        ArgumentError("initial_feedback requires a model with output feedback")
+    )
     res = hasfield(typeof(rc), :reservoir) ? rc.reservoir : nothing
     return __predict(res, rc, data, ps, st)
+end
+
+function __require_feedback_output_dimension(output, feedback_dims::Integer, step::Integer)
+    output_length = length(output)
+    output_length == feedback_dims || throw(
+        DimensionMismatch(
+            "output feedback requires each output to have length $feedback_dims " *
+                "to match feedback_dims; step $step produced length $output_length"
+        )
+    )
+    return nothing
+end
+
+function __initial_feedback(::Nothing, data::AbstractMatrix, feedback_dims::Integer)
+    return fill!(similar(data, feedback_dims), zero(eltype(data)))
+end
+
+function __initial_feedback(
+        initial_feedback::AbstractVector, ::AbstractMatrix, feedback_dims::Integer
+    )
+    length(initial_feedback) == feedback_dims || throw(
+        DimensionMismatch(
+            "initial_feedback has length $(length(initial_feedback)), expected " *
+                "feedback_dims=$feedback_dims"
+        )
+    )
+    return initial_feedback
+end
+
+function __predict_feedback_teacher(rc, input_data, teacher_data, ps, st)
+    __validate_feedback_data(rc, input_data, teacher_data, "predict")
+    return __teacher_forced_predict(
+        rc, input_data, zip(eachcol(input_data), eachcol(teacher_data)), ps, st
+    )
+end
+
+function __driven_feedback_predict(rc, data::AbstractMatrix, ps, st, initial_feedback)
+    __require_nonempty_data(data, "predict")
+    feedback_dims = Int(__reservoir_cell(rc).feedback_dims)
+    feedback = __initial_feedback(initial_feedback, data, feedback_dims)
+    input_cols = eachcol(data)
+    current_output, st = apply(rc, (first(input_cols), feedback), ps, st)
+    __require_feedback_output_dimension(current_output, feedback_dims, 1)
+    outputs = similar(current_output, length(current_output), size(data, 2))
+    outputs[:, 1] .= current_output
+    for (idx, input_col) in Iterators.drop(enumerate(input_cols), 1)
+        current_output, st = apply(rc, (input_col, vec(current_output)), ps, st)
+        __require_feedback_output_dimension(current_output, feedback_dims, idx)
+        outputs[:, idx] .= current_output
+    end
+    return outputs, st
+end
+
+function predict(
+        rc::ReservoirComputer,
+        (input_data, teacher_data)::Tuple{<:AbstractMatrix, <:AbstractMatrix},
+        ps, st
+    )
+    return __predict_feedback_teacher(rc, input_data, teacher_data, ps, st)
+end
+
+function predict(
+        ::ReservoirChain, ::Tuple{<:AbstractMatrix, <:AbstractMatrix}, _, _
+    )
+    throw(
+        ArgumentError(
+            "ReservoirChain does not support output feedback; use ESN or ReservoirComputer"
+        )
+    )
 end
 
 function __predict(
@@ -146,6 +233,12 @@ end
 function __predict(
         ::Any, rc::AbstractReservoirComputer, steps::Integer, ps, st;
         initialdata::AbstractVector
+    )
+    __has_output_feedback(rc) && throw(
+        ArgumentError(
+            "autoregressive predict is not defined for models with output " *
+                "feedback; use predict(rc, data, ps, st) with a driving input"
+        )
     )
     return __autoregressive_predict(rc, steps, ps, st, initialdata)
 end

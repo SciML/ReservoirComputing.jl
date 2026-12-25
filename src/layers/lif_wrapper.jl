@@ -102,6 +102,7 @@ function LocalInformationFlow(
         cell, (in_dims, out_dims)::Pair{<:IntegerType, <:IntegerType},
         lookback_horizon::IntegerType, args...; init_buffer = zeros32, kwargs...
     )
+    cell === ESNCell && __reject_unsupported_feedback("LocalInformationFlow", kwargs)
     built_cell = cell(in_dims => out_dims, args...; kwargs...)
 
     return LocalInformationFlow(built_cell, lookback_horizon, init_buffer)
