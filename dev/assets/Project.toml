@@ -18,6 +18,7 @@ OrdinaryDiffEqTsit5 = "b1df2697-797e-41e3-8120-5422d3b24e4a"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 ReservoirComputing = "7c2d2b1e-3dd4-11ea-355a-8f6a8116e294"
+ReservoirComputingBenchmarks = "03eff81b-b261-4f82-8cea-c13df0f346ab"
 SciMLBase = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 Static = "aedffcd0-7271-4cad-89d0-dc628f76c6d3"
@@ -27,6 +28,7 @@ WeightInitializers = "d49dbf32-c5c2-4618-8acc-27bb2598ef2d"
 
 [sources]
 ReservoirComputing = {path = "/home/runner/_work/ReservoirComputing.jl/ReservoirComputing.jl"}
+ReservoirComputingBenchmarks = {path = "/home/runner/_work/ReservoirComputing.jl/ReservoirComputing.jl/lib/ReservoirComputingBenchmarks"}
 
 [compat]
 CellularAutomata = "0.0.6, 0.1"
@@ -48,6 +50,7 @@ OrdinaryDiffEqTsit5 = "1, 2"
 Plots = "1"
 Random = "< 0.0.1, 1"
 ReservoirComputing = "0.12.0"
+ReservoirComputingBenchmarks = "0.1"
 SciMLBase = "2.51, 3"
 SparseArrays = "< 0.0.1, 1"
 Static = "1"
