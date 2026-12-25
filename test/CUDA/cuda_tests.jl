@@ -156,6 +156,35 @@ begin
                 @test Array(ar_gpu) ≈ ar_cpu
                 @test propertynames(ar_st_gpu) == propertynames(ar_st)
             end
+
+            @testset "RLS trains a readout on CuArray inputs and targets" begin
+                rng = MersenneTwister(704)
+                rc = ReservoirChain(x -> x .^ 2, LinearReadout(3 => 2, identity))
+                ps_cpu, st = setup(rng, rc)
+                ps_gpu = to_device(ps_cpu)
+                data_cpu = randn(rng, Float32, 3, 40)
+                target_cpu = randn(rng, Float32, 2, 40)
+                data_gpu, target_gpu = CUDA.cu(data_cpu), CUDA.cu(target_cpu)
+
+                objective = RecursiveLeastSquares(forgetting_factor = 0.9f0, reg = 1.0f-3)
+                whole_cpu, _ = train(rc, data_cpu, target_cpu, ps_cpu, st; objective)
+                whole_gpu, _ = train(rc, data_gpu, target_gpu, ps_gpu, st; objective)
+                @test Array(last(whole_gpu).weight) ≈ last(whole_cpu).weight
+
+                recursion = RecursiveLeastSquaresState(objective, 3 => 2)
+                online_gpu = ps_gpu
+                for chunk in (1:1, 2:3, 4:40)
+                    online_gpu, st = train(
+                        rc, data_gpu[:, chunk], target_gpu[:, chunk], online_gpu, st;
+                        objective = recursion
+                    )
+                end
+                @test Array(last(online_gpu).weight) ≈ last(whole_cpu).weight
+
+                warm_cpu = RecursiveLeastSquaresState(objective, last(ps_cpu).weight)
+                warm_gpu = RecursiveLeastSquaresState(objective, last(ps_gpu).weight)
+                @test warm_gpu.factor == warm_cpu.factor
+            end
         end
     end
 end

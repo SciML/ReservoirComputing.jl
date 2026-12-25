@@ -5,6 +5,8 @@
     train!
     QRSolver
     RidgeRegression
+    RecursiveLeastSquares
+    RecursiveLeastSquaresState
 ```
 
 ## Ridge solvers
