@@ -74,5 +74,5 @@ function dale_sparse(
     end
     scale_radius!(W, T(radius))
     check_inf_nan(W)
-    return return_init_as(Val(return_sparse), W)
+    return _return_init(return_sparse, W)
 end

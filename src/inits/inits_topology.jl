@@ -138,7 +138,7 @@ function __topology_expand(name::Symbol, body)
             reservoir_matrix = $DeviceAgnostic.zeros(rng, T, dims...)
             $(calls...)
             $scale_radius!(reservoir_matrix, radius)
-            return $return_init_as(Val(return_sparse), reservoir_matrix)
+            return $_return_init(return_sparse, reservoir_matrix)
         end,
     )
     return quote

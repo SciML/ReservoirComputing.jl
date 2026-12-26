@@ -61,6 +61,15 @@ function return_init_as(::Val{false}, layer_matrix::AbstractVecOrMat)
     return layer_matrix
 end
 
+# Internal entry point used by every initializer. The sparse branch goes through
+# `invokelatest` because the `return_init_as(::Val{true}, ...)` method is only added by
+# the SparseArrays extension: a statically dispatched call would be invalidated, together
+# with every initializer compiled into the package image, as soon as that extension loads.
+@inline function _return_init(return_sparse::Bool, layer_matrix::AbstractVecOrMat)
+    return_sparse || return return_init_as(Val(false), layer_matrix)
+    return Base.invokelatest(return_init_as, Val(true), layer_matrix)::AbstractVecOrMat
+end
+
 # error for sparse inits with no SparseArrays.jl call
 function throw_sparse_error(return_sparse::Bool)
     return if return_sparse && Base.get_extension(@__MODULE__, :RCSparseArraysExt) === nothing
