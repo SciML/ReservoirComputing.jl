@@ -76,7 +76,7 @@ function rand_sparse(
     reservoir_matrix = __sparse_init(rng, T, dims...; sparsity = lcl_sparsity, std = std)
     reservoir_matrix = scale_radius!(reservoir_matrix, T(radius))
     check_inf_nan(reservoir_matrix)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -183,7 +183,7 @@ function small_world(
     reservoir_matrix = scale_radius!(reservoir_matrix, radius)
     check_inf_nan(reservoir_matrix)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -363,7 +363,7 @@ function scale_free(
     )
     check_inf_nan(reservoir_matrix)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 """
@@ -450,7 +450,7 @@ function rand_hyper(
     W = scale_radius!(W, T(radius))
     check_inf_nan(W)
 
-    return return_init_as(Val(return_sparse), W)
+    return _return_init(return_sparse, W)
 end
 
 function hyperbolic_distance_poincare(pi::AbstractVector{T}, pj::AbstractVector{T}) where {T}
@@ -614,7 +614,7 @@ function pseudo_svd(
     if return_diag
         return Diagonal(diag(reservoir_matrix))
     else
-        return return_init_as(Val(return_sparse), reservoir_matrix)
+        return _return_init(return_sparse, reservoir_matrix)
     end
 end
 
@@ -747,7 +747,7 @@ function chaotic_init(
     end
     check_inf_nan(reservoir_matrix)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 function digital_chaotic_adjacency(
@@ -840,7 +840,7 @@ function low_connectivity(
     scale_radius!(reservoir_matrix, radius)
     check_inf_nan(reservoir_matrix)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 function build_cycle(
@@ -1017,7 +1017,7 @@ function delay_line(
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
     delay_line!(rng, reservoir_matrix, T.(delay_weight), delay_shift; kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1178,7 +1178,7 @@ function delayline_backward(
     delay_line!(rng, reservoir_matrix, T.(delay_weight), delay_shift; delay_kwargs...)
     backward_connection!(rng, reservoir_matrix, T.(fb_weight), fb_shift; fb_kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1336,7 +1336,7 @@ function cycle_jumps(
     simple_cycle!(rng, reservoir_matrix, T.(cycle_weight); cycle_kwargs...)
     add_jumps!(rng, reservoir_matrix, T.(jump_weight), jump_size; jump_kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1452,7 +1452,7 @@ function simple_cycle(
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
     simple_cycle!(rng, reservoir_matrix, T.(cycle_weight); kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1544,7 +1544,7 @@ function double_cycle(
     reservoir_matrix[1, dims[1]] = second_weights[end]
     reservoir_matrix[dims[1], 1] = first_weights[end]
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1679,7 +1679,7 @@ function true_doublecycle(
         rng, reservoir_matrix, second_cycle_weight; second_cycle_kwargs...
     )
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1822,7 +1822,7 @@ function selfloop_cycle(
     self_loop!(rng, reservoir_matrix, T.(selfloop_weight); selfloop_kwargs...)
     simple_cycle!(rng, reservoir_matrix, T.(cycle_weight); cycle_kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -1919,7 +1919,7 @@ function selfloop_backward_cycle(
         end
     end
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2099,7 +2099,7 @@ function selfloop_delayline_backward(
     delay_line!(rng, reservoir_matrix, T.(delay_weight), delay_shift; delay_kwargs...)
     backward_connection!(rng, reservoir_matrix, T.(fb_weight), fb_shift; fb_kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2242,7 +2242,7 @@ function selfloop_forwardconnection(
     self_loop!(rng, reservoir_matrix, T.(selfloop_weight); selfloop_kwargs...)
     delay_line!(rng, reservoir_matrix, T.(forward_weight), shift; delay_kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2364,7 +2364,7 @@ function forward_connection(
     reservoir_matrix = DeviceAgnostic.zeros(rng, T, dims...)
     delay_line!(rng, reservoir_matrix, T.(forward_weight), 2; kwargs...)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2485,7 +2485,7 @@ function block_diagonal(
     end
     scale_radius!(reservoir_matrix, radius)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2591,7 +2591,7 @@ function permutation_init(
     self_loop!(rng, reservoir_matrix, weight; kwargs...)
     permute_matrix!(rng, reservoir_matrix, permutation_matrix)
     scale_radius!(reservoir_matrix, radius)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -2710,7 +2710,7 @@ function diagonal_init(
     if return_diag
         return Diagonal(diag(reservoir_matrix))
     else
-        return return_init_as(Val(return_sparse), reservoir_matrix)
+        return _return_init(return_sparse, reservoir_matrix)
     end
 end
 
@@ -2886,7 +2886,7 @@ function lower_triangular(
 
     scale_radius!(reservoir_matrix, radius)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -3002,7 +3002,7 @@ function band_init(
 
     scale_radius!(reservoir_matrix, radius)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 @doc raw"""
@@ -3116,7 +3116,7 @@ function toeplitz_init(
 
     scale_radius!(reservoir_matrix, radius)
 
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    return _return_init(return_sparse, reservoir_matrix)
 end
 
 ### fallbacks

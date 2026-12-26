@@ -9,12 +9,12 @@ using LinearSolve: LinearProblem, solve, QRFactorization
 using LuxCore: AbstractLuxLayer, AbstractLuxContainerLayer, AbstractLuxWrapperLayer,
     setup, apply, replicate
 import LuxCore: initialparameters, initialstates, parameterlength, statelength, outputsize
-using NNlib: tanh_fast
 using Random: Random, AbstractRNG, randperm
 using SciMLBase: AbstractLinearAlgorithm, AbstractSciMLAlgorithm, successful_retcode
 using Static: StaticBool, StaticSymbol, StaticInt, True, False, static, known
 using WeightInitializers: orthogonal, rand32, randn32, sparse_init, zeros32
 
+include("activations.jl")
 include("initializer_utils.jl")
 
 #reservoir computers

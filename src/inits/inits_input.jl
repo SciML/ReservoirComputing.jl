@@ -208,7 +208,7 @@ function weighted_init(
         layer_matrix[blocks[idx], idx] = sc_rand
     end
 
-    return return_init_as(Val(return_sparse), layer_matrix)
+    return _return_init(return_sparse, layer_matrix)
 end
 
 """
@@ -291,7 +291,7 @@ function weighted_minimal(
         layer_matrix[blocks[idx], idx] = T(weight) .* ones(T, length(blocks[idx]))
     end
     __apply_signs_compat!(rng, signs, layer_matrix, sampling_type, kwargs)
-    return return_init_as(Val(return_sparse), layer_matrix)
+    return _return_init(return_sparse, layer_matrix)
 end
 
 """
@@ -533,7 +533,7 @@ function chebyshev_mapping(
         end
     end
 
-    return return_init_as(Val(return_sparse), input_matrix)
+    return _return_init(return_sparse, input_matrix)
 end
 
 @doc raw"""
@@ -606,7 +606,7 @@ function logistic_mapping(
         end
     end
 
-    return return_init_as(Val(return_sparse), input_matrix)
+    return _return_init(return_sparse, input_matrix)
 end
 
 @doc raw"""
@@ -704,5 +704,5 @@ function modified_lm(
         end
     end
 
-    return return_init_as(Val(return_sparse), output_matrix)
+    return _return_init(return_sparse, output_matrix)
 end
