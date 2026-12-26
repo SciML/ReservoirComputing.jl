@@ -24,7 +24,7 @@ using PrecompileTools: @compile_workload, @setup_workload
         out_batch, st_cell3 = apply(esn_cell, x_batch, ps_cell, st_cell)
 
         # ESN model creation
-        esn = ESN(input_size, reservoir_size, output_size, identity)
+        esn = ESN(input_size, reservoir_size, output_size)
         ps, st = setup(rng, esn)
 
         # ESN forward pass (single)
@@ -91,5 +91,34 @@ using PrecompileTools: @compile_workload, @setup_workload
 
         # resetcarry!
         st_reset = resetcarry!(rng, esn, st_trained)
+
+        # Documented workflows: teacher-forced and closed-loop `predict` for the
+        # default-typed ESN on `Float32` and on `Float64` data (as produced by the Lorenz
+        # tutorials), and the getting-started model with a custom `init_reservoir` and
+        # `state_modifiers`.
+        out_tf, _ = predict(esn, train_data, ps_trained, st_trained)
+
+        esn_ar = ESN(input_size, reservoir_size, input_size)
+        ps_ar, st_ar = setup(rng, esn_ar)
+        ps_ar, st_ar = train(esn_ar, train_data, train_data, ps_ar, st_ar)
+        out_ar, _ = predict(
+            esn_ar, seq_length, ps_ar, st_ar; initialdata = train_data[:, 1]
+        )
+
+        data64 = randn(input_size, seq_length)
+        ps64, st64 = setup(rng, esn_ar)
+        ps64, st64 = train(esn_ar, data64, data64, ps64, st64)
+        out64, _ = predict(esn_ar, seq_length, ps64, st64; initialdata = data64[:, 1])
+
+        esn_doc = ESN(
+            input_size, reservoir_size, input_size;
+            init_reservoir = rand_sparse(; radius = 1.2, sparsity = 6 / reservoir_size),
+            state_modifiers = NLAT2
+        )
+        ps_doc, st_doc = setup(rng, esn_doc)
+        ps_doc, st_doc = train(esn_doc, train_data, train_data, ps_doc, st_doc)
+        out_doc, _ = predict(
+            esn_doc, seq_length, ps_doc, st_doc; initialdata = train_data[:, 1]
+        )
     end
 end
