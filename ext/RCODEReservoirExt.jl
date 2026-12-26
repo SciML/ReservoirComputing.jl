@@ -1,6 +1,5 @@
 module RCODEReservoirExt
 
-using DataInterpolations: ConstantInterpolation
 using LinearAlgebra: mul!
 using LuxCore: apply, replicate
 using Random: AbstractRNG, randexp
@@ -122,10 +121,6 @@ end
 
 function __make_input_fn(data::AbstractMatrix, ts::AbstractVector)
     return ZeroOrderHoldInterp(data, ts)
-end
-
-function __make_const_input_fn(u_vec::AbstractVector, t_lo, t_hi)
-    return ConstantInterpolation([u_vec, u_vec], [t_lo, t_hi]; cache_parameters = true)
 end
 
 mutable struct ConstantInputWindow{T <: AbstractVector}
