@@ -1,9 +1,5 @@
-# `tanh_fast` is the default activation of the reservoir cells. It used to be imported from
-# NNlib.jl, which pulls KernelAbstractions.jl, GPUCompiler.jl and LLVM.jl into every
-# `using ReservoirComputing` for this single function. The methods below use the same
-# coefficients and algorithm as NNlib.jl (MIT license, https://github.com/FluxML/NNlib.jl):
-# `Float32` results are identical to NNlib's, `Float64` results differ by at most 1 ulp
-# because NNlib evaluates `exp` through its own helper.
+# The floating-point approximations are adapted from NNlib.jl (see LICENSE).
+# The Float64 approximation evaluates exp differently from NNlib.jl.
 """
     tanh_fast(x)
 

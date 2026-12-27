@@ -67,7 +67,7 @@ end
 # with every initializer compiled into the package image, as soon as that extension loads.
 @inline function _return_init(return_sparse::Bool, layer_matrix::AbstractVecOrMat)
     return_sparse || return return_init_as(Val(false), layer_matrix)
-    return Base.invokelatest(return_init_as, Val(true), layer_matrix)::AbstractVecOrMat
+    return Base.invokelatest(return_init_as, Val(true), layer_matrix)
 end
 
 # error for sparse inits with no SparseArrays.jl call
