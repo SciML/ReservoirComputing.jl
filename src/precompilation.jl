@@ -92,23 +92,18 @@ using PrecompileTools: @compile_workload, @setup_workload
         # resetcarry!
         st_reset = resetcarry!(rng, esn, st_trained)
 
-        # Documented workflows: teacher-forced and closed-loop `predict` for the
-        # default-typed ESN on `Float32` and on `Float64` data (as produced by the Lorenz
-        # tutorials), and the getting-started model with a custom `init_reservoir` and
-        # `state_modifiers`.
-        out_tf, _ = predict(esn, train_data, ps_trained, st_trained)
+        # Documented prediction workflows.
+        predict(esn, train_data, ps_trained, st_trained)
 
         esn_ar = ESN(input_size, reservoir_size, input_size)
         ps_ar, st_ar = setup(rng, esn_ar)
         ps_ar, st_ar = train(esn_ar, train_data, train_data, ps_ar, st_ar)
-        out_ar, _ = predict(
-            esn_ar, seq_length, ps_ar, st_ar; initialdata = train_data[:, 1]
-        )
+        predict(esn_ar, seq_length, ps_ar, st_ar; initialdata = train_data[:, 1])
 
         data64 = randn(input_size, seq_length)
         ps64, st64 = setup(rng, esn_ar)
         ps64, st64 = train(esn_ar, data64, data64, ps64, st64)
-        out64, _ = predict(esn_ar, seq_length, ps64, st64; initialdata = data64[:, 1])
+        predict(esn_ar, seq_length, ps64, st64; initialdata = data64[:, 1])
 
         esn_doc = ESN(
             input_size, reservoir_size, input_size;
@@ -117,8 +112,6 @@ using PrecompileTools: @compile_workload, @setup_workload
         )
         ps_doc, st_doc = setup(rng, esn_doc)
         ps_doc, st_doc = train(esn_doc, train_data, train_data, ps_doc, st_doc)
-        out_doc, _ = predict(
-            esn_doc, seq_length, ps_doc, st_doc; initialdata = train_data[:, 1]
-        )
+        predict(esn_doc, seq_length, ps_doc, st_doc; initialdata = train_data[:, 1])
     end
 end
