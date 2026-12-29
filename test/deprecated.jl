@@ -1,3 +1,7 @@
+# Flushed start marker for issue #599: localizes a signal 11 to the file that was
+# running (the previous log stopped at the prior Test Summary and a 10-15 s gap
+# was ambiguous between this file's teardown and the next file's startup).
+println("Core/deprecated.jl starting"); flush(stdout)
 using Test
 using Random
 using ReservoirComputing
