@@ -1,3 +1,7 @@
+# Flushed start marker: if a later signal 11 follows, the log will show this
+# line and the exit is in this file (not in `deprecated.jl` teardown). Added
+# for issue #599 (minimum-dependency Core signal 11 after `Core/deprecated.jl`).
+println("Core/inits_tests.jl starting"); flush(stdout)
 begin
     using ReservoirComputing, LinearAlgebra, Random, SparseArrays
     using ReservoirComputing: AbstractSignPattern
