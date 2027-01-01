@@ -98,3 +98,16 @@ function dense_bias(
     )
     return generic_mat * generic_vec
 end
+
+function dense_bias(
+        weight::Matrix{T}, input::Matrix{T}, ::Nothing
+    ) where {T <: Union{Float32, Float64}}
+    size(input, 2) == 1 || return weight * input
+    return reshape(weight * vec(input), size(weight, 1), 1)
+end
+
+function dense_bias(
+        weight::Matrix{T}, input::Matrix{T}, bias::Vector{T}
+    ) where {T <: Union{Float32, Float64}}
+    return dense_bias(weight, input, nothing) .+ bias
+end

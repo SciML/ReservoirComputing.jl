@@ -8,6 +8,33 @@ begin
     using WeightInitializers: zeros32
     using LinearAlgebra
 
+    @testset "Dense products with optional bias" begin
+        rng = MersenneTwister(42)
+        for T in (Float32, Float64)
+            weight = randn(rng, T, 7, 5)
+            bias = randn(rng, T, 7)
+            for columns in (0, 1, 3)
+                input = randn(rng, T, 5, columns)
+                for offset in (nothing, bias)
+                    output = ReservoirComputing.dense_bias(weight, input, offset)
+                    expected = offset === nothing ? weight * input : weight * input .+ offset
+                    @test output isa Matrix{T}
+                    @test size(output) == (7, columns)
+                    @test output ≈ expected
+                end
+            end
+            @test_throws DimensionMismatch ReservoirComputing.dense_bias(weight, zeros(T, 4, 1), nothing)
+            @test_throws DimensionMismatch ReservoirComputing.dense_bias(weight, zeros(T, 5, 1), zeros(T, 6))
+        end
+
+        weight = randn(rng, Float32, 7, 5)
+        input = randn(rng, Float32, 5, 1)
+        bias = randn(rng, Float64, 7)
+        output = ReservoirComputing.dense_bias(weight, input, bias)
+        @test output isa Matrix{Float64}
+        @test output == weight * input .+ bias
+    end
+
     @testset "LinearReadout" begin
         rng = MersenneTwister(123)
 
