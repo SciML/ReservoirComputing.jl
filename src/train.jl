@@ -240,7 +240,10 @@ and returns new parameters and states (inputs `ps` / `st` are not mutated).
 
 ## Keyword arguments
 
-  - `objective`: what to fit. Default [`RidgeRegression`](@ref).
+  - `objective`: what to fit. Default [`RidgeRegression`](@ref). Use
+    [`RecursiveLeastSquares`](@ref) to give recent samples more weight, or a
+    [`RecursiveLeastSquaresState`](@ref), which is updated in place, to continue
+    training from earlier calls.
   - `solver`: how to solve when needed. For ridge, `nothing` uses
     `QRFactorization()` from LinearSolve.jl, which ReservoirComputing reexports. If
     that factorization fails because the features are rank deficient, a pivoted QR

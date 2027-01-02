@@ -71,6 +71,7 @@ reservoir computing models. More specifically the software offers:
   and [MLJLinearModels.jl](https://github.com/JuliaAI/MLJLinearModels.jl)
 - Ridge training via [LinearSolve.jl](https://github.com/SciML/LinearSolve.jl)
   (`QRFactorization` default; other algorithms selectable)
+- Online training with recursive least squares
 
 ## Installation
 

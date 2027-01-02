@@ -55,6 +55,54 @@ ps, st = train(model, input_data, target_data, ps, st;
 See LinearSolve's
 [solver list](https://docs.sciml.ai/LinearSolve/stable/solvers/solvers/).
 
+## Recursive least squares
+
+[`RecursiveLeastSquares`](@ref) processes the samples in order and gives recent ones more
+weight, which helps when the system changes over time. A sample that is `k` steps old is
+weighted by `forgetting_factor^k`:
+
+```@example training
+ps, st = train(model, input_data, target_data, ps, st;
+    objective = RecursiveLeastSquares(forgetting_factor = 0.999))
+```
+
+### Online training
+
+To keep training as new data arrives, create a [`RecursiveLeastSquaresState`](@ref) and
+pass it as the `objective`. Every call to [`train`](@ref) then continues from the previous
+one instead of starting over.
+
+Here the system changes halfway through the sequence. Each chunk is predicted before it is
+used for training, so the errors show how well the readout follows the system:
+
+```@example online_training
+using ReservoirComputing, Random
+
+rng = MersenneTwister(17)
+input_data = rand(rng, Float32, 1, 4000)
+target_data = input_data .* circshift(input_data, (0, 1))
+target_data[:, 2001:end] .*= -1
+
+model = ESN(1, 50, 1)
+ps, st = setup(rng, model)
+recursion = RecursiveLeastSquaresState(
+    RecursiveLeastSquares(forgetting_factor = 0.99), 50 => 1)
+
+chunk_errors = map(Iterators.partition(1:4000, 100)) do chunk
+    input_chunk, target_chunk = input_data[:, chunk], target_data[:, chunk]
+    prediction, _ = predict(model, input_chunk, ps, st)
+    global ps, st = train(model, input_chunk, target_chunk, ps, st;
+        objective = recursion)
+    return sum(abs2, prediction - target_chunk) / sum(abs2, target_chunk)
+end
+
+(before_change = chunk_errors[20], at_change = chunk_errors[21],
+    after_change = chunk_errors[end])
+```
+
+A chunk can also be a single time step. If a chunk needs a `washout`, use it only for the
+first one: later chunks continue from a reservoir that is already warmed up.
+
 ## Other linear objectives
 
 [MLJLinearModels.jl](https://github.com/JuliaAI/MLJLinearModels.jl) provides

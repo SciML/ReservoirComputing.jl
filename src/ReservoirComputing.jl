@@ -4,7 +4,7 @@ using ArrayInterface: ArrayInterface
 using ConcreteStructs: @concrete
 using LinearAlgebra: eigvals, eigen, I, Diagonal, diag, mul!, Symmetric, norm,
     svd, svdvals, nullspace, pinv, tr, checksquare, issymmetric, LAPACKException,
-    QRIteration
+    QRIteration, LowerTriangular, ldiv!, qr!
 using LinearSolve: LinearProblem, solve, QRFactorization
 using LuxCore: AbstractLuxLayer, AbstractLuxContainerLayer, AbstractLuxWrapperLayer,
     setup, apply, replicate
@@ -41,6 +41,7 @@ include("layers/deep_reservoir.jl")
 include("states.jl")
 include("predict.jl")
 include("train.jl")
+include("recursive_least_squares.jl")
 #initializers
 include("inits/inits_components.jl")
 include("inits/inits_topology.jl")
@@ -100,6 +101,7 @@ export SVMReadout
 export LocalInformationFlow
 export Extend, ExtendedSquare, NLAT1, NLAT2, NLAT3, Pad, PartialSquare
 export RidgeRegression, StandardRidge
+export RecursiveLeastSquares, RecursiveLeastSquaresState
 export chebyshev_mapping, informed_init, logistic_mapping, minimal_init,
     modified_lm, scaled_rand, weighted_init, weighted_minimal
 export band_init, block_diagonal, chaotic_init, cycle_jumps, delay_line, delayline_backward,

@@ -117,6 +117,7 @@ or `dev` the package.
 - Ridge training via [LinearSolve.jl](https://github.com/SciML/LinearSolve.jl)
   (LinearSolve's `QRFactorization`, reexported by ReservoirComputing, is the default;
   other algorithms selectable)
+- Online training with recursive least squares
   
 ## Contributing
 
