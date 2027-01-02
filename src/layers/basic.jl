@@ -270,6 +270,10 @@ that time step.
 
 - `rc`: A [`ReservoirChain`](@ref) (or compatible `AbstractLuxLayer` with `.layers`).
 - `data`: Input sequence of shape `(in_dims, T)`, where columns are time steps.
+  For [`ESN`](@ref) and [`ReservoirComputer`](@ref) with output feedback
+  (`use_feedback=true`), pass `(train_data, teacher_data)` with matching column
+  counts, where column `t` of `teacher_data` is the feedback ``\mathbf{y}(t-1)``
+  aligned with input column `t`.
 - `ps`, `st`: Current parameters and state for `rc`.
 
 ## Returns

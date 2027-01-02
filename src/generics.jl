@@ -1,8 +1,22 @@
 const BoolType = Union{StaticBool, Bool, Val{true}, Val{false}}
 const InputType = Tuple{<:AbstractArray, Tuple{<:AbstractArray}}
+const FeedbackInputType = Tuple{
+    Tuple{<:AbstractArray, <:AbstractArray}, Tuple{<:AbstractArray},
+}
 const IntegerType = Union{Integer, StaticInt}
 
 __quote_keys(t) = Expr(:tuple, (QuoteNode(s) for s in t)...)
+
+function __reject_unsupported_feedback(model_name::AbstractString, kwargs)
+    if haskey(kwargs, :use_feedback) && known(static(kwargs[:use_feedback]))
+        throw(
+            ArgumentError(
+                "$model_name does not support output feedback (`use_feedback=true`)"
+            )
+        )
+    end
+    return nothing
+end
 
 """
     AbstractReservoirComputer{Fields} <: AbstractLuxContainerLayer{Fields}

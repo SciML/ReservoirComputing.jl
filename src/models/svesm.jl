@@ -66,6 +66,7 @@ function SVESM(
         state_modifiers = (),
         kwargs...
     )
+    __reject_unsupported_feedback("SVESM", kwargs)
     cell = StatefulLayer(ESNCell(in_dims => res_dims, activation; kwargs...))
     mods_tuple = state_modifiers isa Tuple || state_modifiers isa AbstractVector ?
         Tuple(state_modifiers) : (state_modifiers,)

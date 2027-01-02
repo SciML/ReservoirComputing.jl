@@ -55,6 +55,33 @@ ps, st = train(model, input_data, target_data, ps, st;
 See LinearSolve's
 [solver list](https://docs.sciml.ai/LinearSolve/stable/solvers/solvers/).
 
+## Output feedback
+
+An [`ESN`](@ref) / [`ESNCell`](@ref) with `use_feedback=true` injects the
+previous output through `W_fb`. Training uses teacher forcing: pass
+`(train_data, teacher_data)`, or pass only `train_data` and the teacher is
+`target_data` shifted by one step (zeros at the first column).
+
+```@example training
+feedback_model = ESN(3, 100, 5; use_feedback = true)
+ps_feedback, st_feedback = setup(rng, feedback_model)
+ps_feedback, st_feedback = train(
+    feedback_model, input_data, target_data, ps_feedback, st_feedback
+)
+```
+
+After training, [`predict`](@ref) feeds the model's own previous output through
+`W_fb` while still consuming the driving input. `initial_feedback` sets the output
+fed back at the first step; pass the last target to continue from the training data:
+
+```@example training
+output, st_feedback = predict(
+    feedback_model, rand(Float32, 3, 10), ps_feedback, st_feedback;
+    initial_feedback = target_data[:, end],
+)
+size(output)
+```
+
 ## Other linear objectives
 
 [MLJLinearModels.jl](https://github.com/JuliaAI/MLJLinearModels.jl) provides
