@@ -11,10 +11,15 @@ module InitializerOutputExtension
     function ReservoirComputing.return_init_as(::Val{true}, output::Vector{Float64})
         return WrappedInitializerOutput(output)
     end
+
+    function ReservoirComputing.return_init_as(::Val{true}, output::Matrix{Float16})
+        return WrappedInitializerOutput(output)
+    end
 end
 
 begin
     using Random
+    using SparseArrays
     using Static
     using ReservoirComputing
     using LuxCore: initialparameters, initialstates
@@ -25,6 +30,11 @@ begin
         @test wrapped isa InitializerOutputExtension.WrappedInitializerOutput
         @test wrapped.data == output
         @test ReservoirComputing.return_init_as(Val(false), output) === output
+
+        dense = rand_sparse(MersenneTwister(1), Float16, 4, 4)
+        wrapped = rand_sparse(MersenneTwister(1), Float16, 4, 4; return_sparse = true)
+        @test wrapped isa InitializerOutputExtension.WrappedInitializerOutput
+        @test wrapped.data == dense
     end
 
     function has_anykey(nt::NamedTuple, names)

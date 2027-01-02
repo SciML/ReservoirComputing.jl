@@ -76,7 +76,9 @@ function rand_sparse(
     reservoir_matrix = __sparse_init(rng, T, dims...; sparsity = lcl_sparsity, std = std)
     reservoir_matrix = scale_radius!(reservoir_matrix, T(radius))
     check_inf_nan(reservoir_matrix)
-    return return_init_as(Val(return_sparse), reservoir_matrix)
+    # Keep the precompiled ESN setup independent of sparse extension methods.
+    return_sparse || return return_init_as(Val(false), reservoir_matrix)
+    return Base.invokelatest(return_init_as, Val(true), reservoir_matrix)
 end
 
 @doc raw"""
