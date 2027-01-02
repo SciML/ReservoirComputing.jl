@@ -21,6 +21,7 @@ pages = [
         "Building a model to add to ReservoirComputing.jl" => "examples/model_es2n.md",
         "Parallel reservoirs for spatiotemporal chaos" => "examples/ks_pathak.md",
         "A hydrodynamic reservoir: KdV solitons" => "examples/kdv_soliton.md",
+        "Closed-loop Jacobian and Lyapunov exponents" => "examples/lyapunov_jacobian.md",
     ],
     "API Documentation" => Any[
         "Layers" => "api/layers.md",
