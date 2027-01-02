@@ -1,0 +1,900 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 4000 4000">
+<defs>
+  <clipPath id="clip920">
+    <rect x="0" y="0" width="4000" height="4000"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip920)" d="M0 4000 L4000 4000 L4000 0 L0 0  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip921">
+    <rect x="3602" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip920)" d="M47.2441 397.2 L397.2 397.2 L397.2 47.2441 L47.2441 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip922">
+    <rect x="47" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,397.2 397.2,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,47.2441 397.2,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,397.2 47.2441,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,397.2 397.2,47.2441 "/>
+<polyline clip-path="url(#clip922)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,223.077 80.7305,84.6217 104.312,442.598 127.894,24.8209 151.476,383.721 175.058,120.957 198.64,308.899 222.222,295.715 245.804,4.55213 269.386,439.088 292.968,67.6096 316.55,361.406 340.132,126.743 363.714,216.406 387.296,416.794 "/>
+<path clip-path="url(#clip920)" d="M491.689 397.2 L841.645 397.2 L841.645 47.2441 L491.689 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip923">
+    <rect x="491" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,397.2 841.645,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,47.2441 841.645,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,397.2 491.689,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,397.2 841.645,47.2441 "/>
+<polyline clip-path="url(#clip923)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,140.511 525.175,215.861 548.757,409.696 572.339,18.2418 595.921,417.805 619.503,75.9163 643.085,337.388 666.667,198.907 690.249,148.09 713.831,437.906 737.413,22.3049 760.994,390.889 784.576,112.537 808.158,322.348 831.74,255.508 "/>
+<path clip-path="url(#clip920)" d="M936.133 397.2 L1286.09 397.2 L1286.09 47.2441 L936.133 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip924">
+    <rect x="936" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,397.2 1286.09,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,47.2441 1286.09,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,397.2 936.133,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,397.2 1286.09,47.2441 "/>
+<polyline clip-path="url(#clip924)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,64.4293 969.619,344.281 993.201,252.937 1016.78,178.641 1040.37,405.085 1063.95,15.6735 1087.53,408.806 1111.11,136.824 1134.69,327.804 1158.28,190.122 1181.86,55.7416 1205.44,448.522 1229.02,70.8935 1252.6,364.132 1276.18,99.6472 "/>
+<path clip-path="url(#clip920)" d="M1380.58 397.2 L1730.53 397.2 L1730.53 47.2441 L1380.58 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip925">
+    <rect x="1380" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,397.2 1730.53,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,47.2441 1730.53,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,397.2 1380.58,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,397.2 1730.53,47.2441 "/>
+<polyline clip-path="url(#clip925)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,65.9282 1414.06,311.735 1437.65,304.722 1461.23,167.461 1484.81,410.453 1508.39,18.5356 1531.97,391.816 1555.56,188.228 1579.14,323.571 1602.72,217.314 1626.3,20.0616 1649.88,443.509 1673.47,116.447 1697.05,357.463 1720.63,113.527 "/>
+<path clip-path="url(#clip920)" d="M1825.02 397.2 L2174.98 397.2 L2174.98 47.2441 L1825.02 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip926">
+    <rect x="1825" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,397.2 2174.98,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,47.2441 2174.98,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,397.2 1825.02,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,397.2 2174.98,47.2441 "/>
+<polyline clip-path="url(#clip926)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,416.136 1858.51,24.6585 1882.09,371.109 1905.67,229.914 1929.25,314.341 1952.84,263.836 1976.42,8.77222 2000,436.473 2023.58,160.246 2047.16,350.596 2070.75,136.228 2094.33,117.931 2117.91,434.568 2141.49,128.078 2165.07,389.801 "/>
+<path clip-path="url(#clip920)" d="M2269.47 397.2 L2619.42 397.2 L2619.42 47.2441 L2269.47 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip927">
+    <rect x="2269" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,397.2 2619.42,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,47.2441 2619.42,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,397.2 2269.47,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,397.2 2619.42,47.2441 "/>
+<polyline clip-path="url(#clip927)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,309.471 2302.95,304.167 2326.53,9.80641 2350.12,429.795 2373.7,206.406 2397.28,345.924 2420.86,165.085 2444.44,61.998 2468.03,443.739 2491.61,157.935 2515.19,375.28 2538.77,98.5077 2562.35,188.255 2585.94,393.237 2609.52,168.934 "/>
+<path clip-path="url(#clip920)" d="M2713.91 397.2 L3063.87 397.2 L3063.87 47.2441 L2713.91 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip928">
+    <rect x="2713" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,397.2 3063.87,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,47.2441 3063.87,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,397.2 2713.91,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,397.2 3063.87,47.2441 "/>
+<polyline clip-path="url(#clip928)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,210.059 2747.4,355.039 2770.98,148.829 2794.56,87.5217 2818.14,442.032 2841.72,182.168 2865.31,382.586 2888.89,96.8284 2912.47,178.268 2936.05,395.724 2959.63,204.994 2983.22,411.997 3006.8,46.4399 3030.38,280.862 3053.96,319.025 "/>
+<path clip-path="url(#clip920)" d="M3158.36 397.2 L3508.31 397.2 L3508.31 47.2441 L3158.36 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip929">
+    <rect x="3158" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,397.2 3508.31,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,47.2441 3508.31,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,397.2 3158.36,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,397.2 3508.31,47.2441 "/>
+<polyline clip-path="url(#clip929)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,254.494 3191.84,342.13 3215.42,273.787 3239.01,414.711 3262.59,23.4344 3286.17,318.152 3309.75,314.351 3333.33,321.029 3356.92,345.646 3380.5,23.4044 3404.08,423.582 3427.66,296.239 3451.24,352.406 3474.83,231.088 3498.41,23.9504 "/>
+<path clip-path="url(#clip920)" d="M3602.8 397.2 L3952.76 397.2 L3952.76 47.2441 L3602.8 47.2441  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9210">
+    <rect x="3602" y="47" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,397.2 3952.76,397.2 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,47.2441 3952.76,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,397.2 3602.8,47.2441 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,397.2 3952.76,47.2441 "/>
+<polyline clip-path="url(#clip9210)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,213.051 3636.29,383.69 3659.87,115.51 3683.45,154.586 3707.03,431.648 3730.61,222.82 3754.2,404.428 3777.78,67.5134 3801.36,223.623 3824.94,386.901 3848.52,259.105 3872.11,418.826 3895.69,32.9233 3919.27,275.046 3942.85,350.47 "/>
+<path clip-path="url(#clip920)" d="M47.2441 841.645 L397.2 841.645 L397.2 491.689 L47.2441 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9211">
+    <rect x="47" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,841.645 397.2,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,491.689 397.2,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,841.645 47.2441,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,841.645 397.2,491.689 "/>
+<polyline clip-path="url(#clip9211)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,793.448 80.7305,585.459 104.312,573.559 127.894,869.902 151.476,547.355 175.058,806.536 198.64,562.874 222.222,642.544 245.804,847.903 269.386,520.165 292.968,825.594 316.55,549.836 340.132,690.503 363.714,806.777 387.296,506.863 "/>
+<path clip-path="url(#clip920)" d="M491.689 841.645 L841.645 841.645 L841.645 491.689 L491.689 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9212">
+    <rect x="491" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,841.645 841.645,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,491.689 841.645,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,841.645 491.689,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,841.645 841.645,491.689 "/>
+<polyline clip-path="url(#clip9212)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,844.043 525.175,528.662 548.757,706.683 572.339,760.735 595.921,559.715 619.503,855.642 643.085,509.14 666.667,733.705 690.249,715.918 713.831,634.233 737.413,851.9 760.994,483.617 784.576,767.925 808.158,681.356 831.74,724.438 "/>
+<path clip-path="url(#clip920)" d="M936.133 841.645 L1286.09 841.645 L1286.09 491.689 L936.133 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9213">
+    <rect x="936" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,841.645 1286.09,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,491.689 1286.09,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,841.645 936.133,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,841.645 1286.09,491.689 "/>
+<polyline clip-path="url(#clip9213)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,851.376 969.619,493.448 993.201,746.111 1016.78,705.849 1040.37,701.934 1063.95,810.345 1087.53,474.036 1111.11,802.063 1134.69,679.591 1158.28,757.91 1181.86,701.349 1205.44,468.401 1229.02,853.437 1252.6,640.209 1276.18,781.936 "/>
+<path clip-path="url(#clip920)" d="M1380.58 841.645 L1730.53 841.645 L1730.53 491.689 L1380.58 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9214">
+    <rect x="1380" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,841.645 1730.53,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,491.689 1730.53,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,841.645 1380.58,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,841.645 1730.53,491.689 "/>
+<polyline clip-path="url(#clip9214)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,841.996 1414.06,490.069 1437.65,745.25 1461.23,719.083 1484.81,716.611 1508.39,788.592 1531.97,473.972 1555.56,811.422 1579.14,695.461 1602.72,760.857 1626.3,677.496 1649.88,473.16 1673.47,855.174 1697.05,657.367 1720.63,778.562 "/>
+<path clip-path="url(#clip920)" d="M1825.02 841.645 L2174.98 841.645 L2174.98 491.689 L1825.02 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9215">
+    <rect x="1825" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,841.645 2174.98,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,491.689 2174.98,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,841.645 1825.02,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,841.645 2174.98,491.689 "/>
+<polyline clip-path="url(#clip9215)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,838.631 1858.51,496.025 1882.09,717.455 1905.67,743.417 1929.25,710.972 1952.84,806.321 1976.42,479.958 2000,780.915 2023.58,732.405 2047.16,747.141 2070.75,715.326 2094.33,470.84 2117.91,843.964 2141.49,697.768 2165.07,767.721 "/>
+<path clip-path="url(#clip920)" d="M2269.47 841.645 L2619.42 841.645 L2619.42 491.689 L2269.47 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9216">
+    <rect x="2269" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,841.645 2619.42,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,491.689 2619.42,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,841.645 2269.47,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,841.645 2619.42,491.689 "/>
+<polyline clip-path="url(#clip9216)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,770.122 2302.95,620.603 2326.53,504.651 2350.12,865.964 2373.7,673.756 2397.28,775.642 2420.86,605.331 2444.44,528.682 2468.03,865.834 2491.61,659.102 2515.19,784.984 2538.77,588.812 2562.35,556.072 2585.94,858.947 2609.52,654.195 "/>
+<path clip-path="url(#clip920)" d="M2713.91 841.645 L3063.87 841.645 L3063.87 491.689 L2713.91 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9217">
+    <rect x="2713" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,841.645 3063.87,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,491.689 3063.87,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,841.645 2713.91,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,841.645 3063.87,491.689 "/>
+<polyline clip-path="url(#clip9217)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,616.065 2747.4,787.133 2770.98,749.803 2794.56,834.159 2818.14,504.583 2841.72,636.641 2865.31,768.152 2888.89,767.219 2912.47,826.112 2936.05,496.078 2959.63,657.915 2983.22,769.795 3006.8,773.041 3030.38,814.052 3053.96,493.183 "/>
+<path clip-path="url(#clip920)" d="M3158.36 841.645 L3508.31 841.645 L3508.31 491.689 L3158.36 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9218">
+    <rect x="3158" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,841.645 3508.31,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,491.689 3508.31,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,841.645 3158.36,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,841.645 3508.31,491.689 "/>
+<polyline clip-path="url(#clip9218)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,774.715 3191.84,653.794 3215.42,507.325 3239.01,874.145 3262.59,723.245 3286.17,774.715 3309.75,653.794 3333.33,507.325 3356.92,874.145 3380.5,723.245 3404.08,774.715 3427.66,653.794 3451.24,507.325 3474.83,874.145 3498.41,723.245 "/>
+<path clip-path="url(#clip920)" d="M3602.8 841.645 L3952.76 841.645 L3952.76 491.689 L3602.8 491.689  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9219">
+    <rect x="3602" y="491" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,841.645 3952.76,841.645 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,491.689 3952.76,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,841.645 3602.8,491.689 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,841.645 3952.76,491.689 "/>
+<polyline clip-path="url(#clip9219)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,762.616 3636.29,793.757 3659.87,679.353 3683.45,502.882 3707.03,876.003 3730.61,762.616 3754.2,793.757 3777.78,679.353 3801.36,502.882 3824.94,876.003 3848.52,762.616 3872.11,793.757 3895.69,679.353 3919.27,502.882 3942.85,876.003 "/>
+<path clip-path="url(#clip920)" d="M47.2441 1286.09 L397.2 1286.09 L397.2 936.133 L47.2441 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9220">
+    <rect x="47" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1286.09 397.2,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,936.133 397.2,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1286.09 47.2441,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,1286.09 397.2,936.133 "/>
+<polyline clip-path="url(#clip9220)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,1223.79 80.7305,1073.97 104.312,969.084 127.894,1280.75 151.476,1102.9 175.058,1223.79 198.64,1073.97 222.222,969.084 245.804,1280.75 269.386,1102.9 292.968,1223.79 316.55,1073.97 340.132,969.084 363.714,1280.75 387.296,1102.9 "/>
+<path clip-path="url(#clip920)" d="M491.689 1286.09 L841.645 1286.09 L841.645 936.133 L491.689 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9221">
+    <rect x="491" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1286.09 841.645,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,936.133 841.645,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1286.09 491.689,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,1286.09 841.645,936.133 "/>
+<polyline clip-path="url(#clip9221)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,1216.77 525.175,1078.52 548.757,962.118 572.339,1273.47 595.921,1124 619.503,1216.77 643.085,1078.52 666.667,962.118 690.249,1273.47 713.831,1124 737.413,1216.77 760.994,1078.52 784.576,962.118 808.158,1273.47 831.74,1124 "/>
+<path clip-path="url(#clip920)" d="M936.133 1286.09 L1286.09 1286.09 L1286.09 936.133 L936.133 936.133  Z" fill="#e0e0e0" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9222">
+    <rect x="936" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1286.09 1286.09,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,936.133 1286.09,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1286.09 936.133,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,1286.09 1286.09,936.133 "/>
+<polyline clip-path="url(#clip9222)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:10; stroke-opacity:1; fill:none" points="946.037,1204.22 969.619,1084.61 993.201,955.537 1016.78,1267.26 1040.37,1147.41 1063.95,1204.22 1087.53,1084.61 1111.11,955.537 1134.69,1267.26 1158.28,1147.41 1181.86,1204.22 1205.44,1084.61 1229.02,955.537 1252.6,1267.26 1276.18,1147.41 "/>
+<path clip-path="url(#clip920)" d="M1380.58 1286.09 L1730.53 1286.09 L1730.53 936.133 L1380.58 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9223">
+    <rect x="1380" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1286.09 1730.53,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,936.133 1730.53,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1286.09 1380.58,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,1286.09 1730.53,936.133 "/>
+<polyline clip-path="url(#clip9223)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,1191.77 1414.06,1087.13 1437.65,953.207 1461.23,1264.34 1484.81,1167.85 1508.39,1191.77 1531.97,1087.13 1555.56,953.207 1579.14,1264.34 1602.72,1167.85 1626.3,1191.77 1649.88,1087.13 1673.47,953.207 1697.05,1264.34 1720.63,1167.85 "/>
+<path clip-path="url(#clip920)" d="M1825.02 1286.09 L2174.98 1286.09 L2174.98 936.133 L1825.02 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9224">
+    <rect x="1825" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1286.09 2174.98,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,936.133 2174.98,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1286.09 1825.02,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,1286.09 2174.98,936.133 "/>
+<polyline clip-path="url(#clip9224)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,1185.93 1858.51,1085.71 1882.09,953.941 1905.67,1264.46 1929.25,1185.51 1952.84,1185.93 1976.42,1085.71 2000,953.941 2023.58,1264.46 2047.16,1185.51 2070.75,1185.93 2094.33,1085.71 2117.91,953.941 2141.49,1264.46 2165.07,1185.51 "/>
+<path clip-path="url(#clip920)" d="M2269.47 1286.09 L2619.42 1286.09 L2619.42 936.133 L2269.47 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9225">
+    <rect x="2269" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1286.09 2619.42,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,936.133 2619.42,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1286.09 2269.47,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,1286.09 2619.42,936.133 "/>
+<polyline clip-path="url(#clip9225)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,1189.55 2302.95,1084.89 2326.53,954.851 2350.12,1265.36 2373.7,1204.72 2397.28,1189.55 2420.86,1084.89 2444.44,954.851 2468.03,1265.36 2491.61,1204.72 2515.19,1189.55 2538.77,1084.89 2562.35,954.851 2585.94,1265.36 2609.52,1204.72 "/>
+<path clip-path="url(#clip920)" d="M2713.91 1286.09 L3063.87 1286.09 L3063.87 936.133 L2713.91 936.133  Z" fill="#e0e0e0" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9226">
+    <rect x="2713" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1286.09 3063.87,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,936.133 3063.87,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1286.09 2713.91,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,1286.09 3063.87,936.133 "/>
+<polyline clip-path="url(#clip9226)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:10; stroke-opacity:1; fill:none" points="2723.82,1203 2747.4,1090.94 2770.98,956.101 2794.56,1266.83 2818.14,1225.54 2841.72,1203 2865.31,1090.94 2888.89,956.101 2912.47,1266.83 2936.05,1225.54 2959.63,1203 2983.22,1090.94 3006.8,956.101 3030.38,1266.83 3053.96,1225.54 "/>
+<path clip-path="url(#clip920)" d="M3158.36 1286.09 L3508.31 1286.09 L3508.31 936.133 L3158.36 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9227">
+    <rect x="3158" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1286.09 3508.31,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,936.133 3508.31,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1286.09 3158.36,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,1286.09 3508.31,936.133 "/>
+<polyline clip-path="url(#clip9227)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,1245.58 3191.84,1223.42 3215.42,1111.87 3239.01,961.877 3262.59,1269.27 3286.17,1245.58 3309.75,1223.42 3333.33,1111.87 3356.92,961.877 3380.5,1269.27 3404.08,1245.58 3427.66,1223.42 3451.24,1111.87 3474.83,961.877 3498.41,1269.27 "/>
+<path clip-path="url(#clip920)" d="M3602.8 1286.09 L3952.76 1286.09 L3952.76 936.133 L3602.8 936.133  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9228">
+    <rect x="3602" y="936" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1286.09 3952.76,1286.09 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,936.133 3952.76,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1286.09 3602.8,936.133 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,1286.09 3952.76,936.133 "/>
+<polyline clip-path="url(#clip9228)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,1268.52 3636.29,1248.85 3659.87,1153.25 3683.45,985.974 3707.03,1262.17 3730.61,1268.52 3754.2,1248.85 3777.78,1153.25 3801.36,985.974 3824.94,1262.17 3848.52,1268.52 3872.11,1248.85 3895.69,1153.25 3919.27,985.974 3942.85,1262.17 "/>
+<path clip-path="url(#clip920)" d="M47.2441 1730.53 L397.2 1730.53 L397.2 1380.58 L47.2441 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9229">
+    <rect x="47" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1730.53 397.2,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1380.58 397.2,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1730.53 47.2441,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,1730.53 397.2,1380.58 "/>
+<polyline clip-path="url(#clip9229)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,1594.76 80.7305,1599.82 104.312,1601.96 127.894,1598.13 151.476,1594.11 175.058,1594.88 198.64,1599.58 222.222,1601.71 245.804,1598.22 269.386,1594.4 292.968,1595.01 316.55,1599.37 340.132,1601.47 363.714,1598.29 387.296,1594.66 "/>
+<path clip-path="url(#clip920)" d="M491.689 1730.53 L841.645 1730.53 L841.645 1380.58 L491.689 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9230">
+    <rect x="491" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1730.53 841.645,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1380.58 841.645,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1730.53 491.689,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,1730.53 841.645,1380.58 "/>
+<polyline clip-path="url(#clip9230)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,1660.14 525.175,1597.41 548.757,1536.17 572.339,1482.12 595.921,1625.04 619.503,1669.53 643.085,1604.77 666.667,1539.8 690.249,1483.08 713.831,1601.94 737.413,1676.79 760.994,1610.75 784.576,1544.89 808.158,1489.6 831.74,1576 "/>
+<path clip-path="url(#clip920)" d="M936.133 1730.53 L1286.09 1730.53 L1286.09 1380.58 L936.133 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9231">
+    <rect x="936" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1730.53 1286.09,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1380.58 1286.09,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1730.53 936.133,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,1730.53 1286.09,1380.58 "/>
+<polyline clip-path="url(#clip9231)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,1636.53 969.619,1555.49 993.201,1479.07 1016.78,1524.01 1040.37,1679.9 1063.95,1644.84 1087.53,1570.79 1111.11,1490.25 1134.69,1503.19 1158.28,1669.55 1181.86,1654.86 1205.44,1585.55 1229.02,1500.48 1252.6,1484.87 1276.18,1653.15 "/>
+<path clip-path="url(#clip920)" d="M1380.58 1730.53 L1730.53 1730.53 L1730.53 1380.58 L1380.58 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9232">
+    <rect x="1380" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1730.53 1730.53,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1380.58 1730.53,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1730.53 1380.58,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,1730.53 1730.53,1380.58 "/>
+<polyline clip-path="url(#clip9232)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,1599.31 1414.06,1489.69 1437.65,1478.1 1461.23,1638.2 1484.81,1678.69 1508.39,1612.31 1531.97,1499.28 1555.56,1462.17 1579.14,1615.51 1602.72,1685.98 1626.3,1621.5 1649.88,1508.81 1673.47,1453.53 1697.05,1595.55 1720.63,1688.92 "/>
+<path clip-path="url(#clip920)" d="M1825.02 1730.53 L2174.98 1730.53 L2174.98 1380.58 L1825.02 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9233">
+    <rect x="1825" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1730.53 2174.98,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1380.58 2174.98,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1730.53 1825.02,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,1730.53 2174.98,1380.58 "/>
+<polyline clip-path="url(#clip9233)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,1528.05 1858.51,1443.46 1882.09,1576.23 1905.67,1690.69 1929.25,1642.22 1952.84,1535.98 1976.42,1444.67 2000,1568.77 2023.58,1689.02 2047.16,1645.3 2070.75,1543.56 2094.33,1446.84 2117.91,1561.59 2141.49,1686.94 2165.07,1648.41 "/>
+<path clip-path="url(#clip920)" d="M2269.47 1730.53 L2619.42 1730.53 L2619.42 1380.58 L2269.47 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9234">
+    <rect x="2269" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1730.53 2619.42,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1380.58 2619.42,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1730.53 2269.47,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,1730.53 2619.42,1380.58 "/>
+<polyline clip-path="url(#clip9234)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,1533.8 2302.95,1440.49 2326.53,1585.39 2350.12,1694.44 2373.7,1649.6 2397.28,1540.71 2420.86,1441.57 2444.44,1579.48 2468.03,1693.13 2491.61,1651.86 2515.19,1546.94 2538.77,1443.52 2562.35,1574.27 2585.94,1691.6 2609.52,1654.05 "/>
+<path clip-path="url(#clip920)" d="M2713.91 1730.53 L3063.87 1730.53 L3063.87 1380.58 L2713.91 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9235">
+    <rect x="2713" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1730.53 3063.87,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1380.58 3063.87,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1730.53 2713.91,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,1730.53 3063.87,1380.58 "/>
+<polyline clip-path="url(#clip9235)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,1698.5 2747.4,1660.9 2770.98,1556.17 2794.56,1449.32 2818.14,1589.16 2841.72,1696.68 2865.31,1663.78 2888.89,1566.92 2912.47,1453 2936.05,1578.21 2959.63,1693.71 2983.22,1666.92 3006.8,1578.72 3030.38,1460.33 3053.96,1565.18 "/>
+<path clip-path="url(#clip920)" d="M3158.36 1730.53 L3508.31 1730.53 L3508.31 1380.58 L3158.36 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9236">
+    <rect x="3158" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1730.53 3508.31,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1380.58 3508.31,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1730.53 3158.36,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,1730.53 3508.31,1380.58 "/>
+<polyline clip-path="url(#clip9236)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,1674.75 3191.84,1688.09 3215.42,1647.19 3239.01,1539.11 3262.59,1506.7 3286.17,1637.84 3309.75,1697.17 3333.33,1669.9 3356.92,1578.36 3380.5,1487 3404.08,1598.29 3427.66,1695.23 3451.24,1679.28 3474.83,1608.58 3498.41,1496.4 "/>
+<path clip-path="url(#clip920)" d="M3602.8 1730.53 L3952.76 1730.53 L3952.76 1380.58 L3602.8 1380.58  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9237">
+    <rect x="3602" y="1380" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1730.53 3952.76,1730.53 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1380.58 3952.76,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1730.53 3602.8,1380.58 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,1730.53 3952.76,1380.58 "/>
+<polyline clip-path="url(#clip9237)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,1607.01 3636.29,1552.09 3659.87,1604.69 3683.45,1678.52 3707.03,1683.02 3730.61,1644.21 3754.2,1573.57 3777.78,1564 3801.36,1643.98 3824.94,1687.72 3848.52,1670.64 3872.11,1613.7 3895.69,1553.14 3919.27,1597.15 3942.85,1674.71 "/>
+<path clip-path="url(#clip920)" d="M47.2441 2174.98 L397.2 2174.98 L397.2 1825.02 L47.2441 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9238">
+    <rect x="47" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2174.98 397.2,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,1825.02 397.2,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2174.98 47.2441,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,2174.98 397.2,1825.02 "/>
+<polyline clip-path="url(#clip9238)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,2114.56 80.7305,2091.99 104.312,1993.55 127.894,1921.03 151.476,1959.09 175.058,2078.26 198.64,2117.31 222.222,2058.58 245.804,1953.39 269.386,1921.97 292.968,2002.47 316.55,2107.17 340.132,2104.06 363.714,2016.59 387.296,1928.2 "/>
+<path clip-path="url(#clip920)" d="M491.689 2174.98 L841.645 2174.98 L841.645 1825.02 L491.689 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9239">
+    <rect x="491" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2174.98 841.645,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,1825.02 841.645,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2174.98 491.689,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,2174.98 841.645,1825.02 "/>
+<polyline clip-path="url(#clip9239)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,1963.97 525.175,2086.31 548.757,2118.94 572.339,2051.31 595.921,1942.7 619.503,1917.77 643.085,2004.27 666.667,2110.7 690.249,2104.26 713.831,2011.85 737.413,1920.09 760.994,1939.48 784.576,2053.85 808.158,2120.95 831.74,2077.71 "/>
+<path clip-path="url(#clip920)" d="M936.133 2174.98 L1286.09 2174.98 L1286.09 1825.02 L936.133 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9240">
+    <rect x="936" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2174.98 1286.09,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,1825.02 1286.09,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2174.98 936.133,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,2174.98 1286.09,1825.02 "/>
+<polyline clip-path="url(#clip9240)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,1934.69 969.619,1918.89 993.201,2009.17 1016.78,2113.52 1040.37,2102.83 1063.95,2007.41 1087.53,1915.46 1111.11,1939.76 1134.69,2053.04 1158.28,2122.57 1181.86,2078.61 1205.44,1968.89 1229.02,1907.39 1252.6,1966.42 1276.18,2088.45 "/>
+<path clip-path="url(#clip920)" d="M1380.58 2174.98 L1730.53 2174.98 L1730.53 1825.02 L1380.58 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9241">
+    <rect x="1380" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2174.98 1730.53,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,1825.02 1730.53,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2174.98 1380.58,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,2174.98 1730.53,1825.02 "/>
+<polyline clip-path="url(#clip9241)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,2099.09 1414.06,2000.65 1437.65,1912.24 1461.23,1943.9 1484.81,2056.41 1508.39,2123.85 1531.97,2077.47 1555.56,1967.74 1579.14,1906.5 1602.72,1965.97 1626.3,2086.35 1649.88,2121.83 1673.47,2053.43 1697.05,1942.57 1720.63,1913.18 "/>
+<path clip-path="url(#clip920)" d="M1825.02 2174.98 L2174.98 2174.98 L2174.98 1825.02 L1825.02 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9242">
+    <rect x="1825" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2174.98 2174.98,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,1825.02 2174.98,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2174.98 1825.02,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,2174.98 2174.98,1825.02 "/>
+<polyline clip-path="url(#clip9242)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,2067.54 1858.51,2124.96 1882.09,2071.81 1905.67,1962.24 1929.25,1908.57 1952.84,1971.8 1976.42,2089.47 2000,2121.98 2023.58,2052.62 2047.16,1943.21 2070.75,1915.25 2094.33,1992.54 2117.91,2105.04 2141.49,2114.04 2165.07,2031.61 "/>
+<path clip-path="url(#clip920)" d="M2269.47 2174.98 L2619.42 2174.98 L2619.42 1825.02 L2269.47 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9243">
+    <rect x="2269" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2174.98 2619.42,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,1825.02 2619.42,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2174.98 2269.47,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,2174.98 2619.42,1825.02 "/>
+<polyline clip-path="url(#clip9243)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,1914.42 2302.95,1980.8 2326.53,2094.24 2350.12,2121.29 2373.7,2051.23 2397.28,1945.03 2420.86,1920.47 2444.44,1996.28 2468.03,2105.19 2491.61,2115.11 2515.19,2035.96 2538.77,1934.34 2562.35,1929.38 2585.94,2014.79 2609.52,2114.25 "/>
+<path clip-path="url(#clip920)" d="M2713.91 2174.98 L3063.87 2174.98 L3063.87 1825.02 L2713.91 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9244">
+    <rect x="2713" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2174.98 3063.87,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,1825.02 3063.87,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2174.98 2713.91,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,2174.98 3063.87,1825.02 "/>
+<polyline clip-path="url(#clip9244)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,2069.31 2747.4,1967.16 2770.98,1921.88 2794.56,1982.39 2818.14,2090.61 2841.72,2123.22 2865.31,2061.06 2888.89,1958.97 2912.47,1924.54 2936.05,1991.01 2959.63,2097.86 2983.22,2120.45 3006.8,2052.82 3030.38,1952.14 3053.96,1928.45 "/>
+<path clip-path="url(#clip920)" d="M3158.36 2174.98 L3508.31 2174.98 L3508.31 1825.02 L3158.36 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9245">
+    <rect x="3158" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2174.98 3508.31,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,1825.02 3508.31,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2174.98 3158.36,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,2174.98 3508.31,1825.02 "/>
+<polyline clip-path="url(#clip9245)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,1995.81 3191.84,2093.31 3215.42,2120.78 3239.01,2065.28 3262.59,1974.13 3286.17,1939.32 3309.75,1996.19 3333.33,2093.6 3356.92,2120.67 3380.5,2064.95 3404.08,1973.84 3427.66,1939.44 3451.24,1996.54 3474.83,2093.88 3498.41,2120.56 "/>
+<path clip-path="url(#clip920)" d="M3602.8 2174.98 L3952.76 2174.98 L3952.76 1825.02 L3602.8 1825.02  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9246">
+    <rect x="3602" y="1825" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2174.98 3952.76,2174.98 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,1825.02 3952.76,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2174.98 3602.8,1825.02 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,2174.98 3952.76,1825.02 "/>
+<polyline clip-path="url(#clip9246)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,2116.78 3636.29,2082.27 3659.87,2010.19 3683.45,1962 3707.03,1989.7 3730.61,2069.66 3754.2,2116.54 3777.78,2088.71 3801.36,2019.18 3824.94,1964 3848.52,1982.98 3872.11,2059.66 3895.69,2115.12 3919.27,2094.75 3942.85,2028.64 "/>
+<path clip-path="url(#clip920)" d="M47.2441 2619.42 L397.2 2619.42 L397.2 2269.47 L47.2441 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9247">
+    <rect x="47" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2619.42 397.2,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2269.47 397.2,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2619.42 47.2441,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,2619.42 397.2,2269.47 "/>
+<polyline clip-path="url(#clip9247)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,2587.94 80.7305,2544.56 104.312,2412.22 127.894,2313.95 151.476,2325.6 175.058,2434.79 198.64,2564.1 222.222,2584.6 245.804,2521.92 269.386,2383.28 292.968,2308.82 316.55,2337.07 340.132,2463.34 363.714,2575.98 387.296,2579.5 "/>
+<path clip-path="url(#clip920)" d="M491.689 2619.42 L841.645 2619.42 L841.645 2269.47 L491.689 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9248">
+    <rect x="491" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2619.42 841.645,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2269.47 841.645,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2619.42 491.689,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,2619.42 841.645,2269.47 "/>
+<polyline clip-path="url(#clip9248)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,2310.45 525.175,2349.79 548.757,2481.41 572.339,2580.18 595.921,2575.17 619.503,2484.67 643.085,2353.78 666.667,2311.4 690.249,2359.44 713.831,2495.9 737.413,2583.56 760.994,2570.84 784.576,2471.07 808.158,2343.69 831.74,2313.11 "/>
+<path clip-path="url(#clip920)" d="M936.133 2619.42 L1286.09 2619.42 L1286.09 2269.47 L936.133 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9249">
+    <rect x="936" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2619.42 1286.09,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2269.47 1286.09,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2619.42 936.133,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,2619.42 1286.09,2269.47 "/>
+<polyline clip-path="url(#clip9249)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,2586.16 969.619,2550.44 993.201,2435.11 1016.78,2326.49 1040.37,2318.64 1063.95,2399.59 1087.53,2535.21 1111.11,2586.2 1134.69,2551.95 1158.28,2437.6 1181.86,2327.66 1205.44,2318.21 1229.02,2397.24 1252.6,2533.19 1276.18,2586.21 "/>
+<path clip-path="url(#clip920)" d="M1380.58 2619.42 L1730.53 2619.42 L1730.53 2269.47 L1380.58 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9250">
+    <rect x="1380" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2619.42 1730.53,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2269.47 1730.53,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2619.42 1380.58,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,2619.42 1730.53,2269.47 "/>
+<polyline clip-path="url(#clip9250)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,2351.39 1414.06,2315.01 1437.65,2359.15 1461.23,2484.03 1484.81,2578.14 1508.39,2575.34 1531.97,2493.6 1555.56,2371.5 1579.14,2314.89 1602.72,2340.76 1626.3,2454.07 1649.88,2567.08 1673.47,2581.31 1697.05,2517.91 1720.63,2397.05 "/>
+<path clip-path="url(#clip920)" d="M1825.02 2619.42 L2174.98 2619.42 L2174.98 2269.47 L1825.02 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9251">
+    <rect x="1825" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2619.42 2174.98,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2269.47 2174.98,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2619.42 1825.02,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,2619.42 2174.98,2269.47 "/>
+<polyline clip-path="url(#clip9251)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,2420.34 1858.51,2544.95 1882.09,2583.85 1905.67,2546.51 1929.25,2442.27 1952.84,2337.3 1976.42,2317.93 2000,2377.82 2023.58,2504.16 2047.16,2581.13 2070.75,2570.01 2094.33,2484.08 2117.91,2367.92 2141.49,2317.22 2165.07,2342.63 "/>
+<path clip-path="url(#clip920)" d="M2269.47 2619.42 L2619.42 2619.42 L2619.42 2269.47 L2269.47 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9252">
+    <rect x="2269" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2619.42 2619.42,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2269.47 2619.42,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2619.42 2269.47,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,2619.42 2619.42,2269.47 "/>
+<polyline clip-path="url(#clip9252)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,2579.06 2302.95,2514.98 2326.53,2404.81 2350.12,2326.93 2373.7,2325.81 2397.28,2404.99 2420.86,2529.07 2444.44,2582.25 2468.03,2559.45 2491.61,2469.76 2515.19,2361.09 2538.77,2319.04 2562.35,2347.9 2585.94,2453.66 2609.52,2562.36 "/>
+<path clip-path="url(#clip920)" d="M2713.91 2619.42 L3063.87 2619.42 L3063.87 2269.47 L2713.91 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9253">
+    <rect x="2713" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2619.42 3063.87,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2269.47 3063.87,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2619.42 2713.91,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,2619.42 3063.87,2269.47 "/>
+<polyline clip-path="url(#clip9253)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,2382.99 2747.4,2325.76 2770.98,2334.66 2794.56,2420.37 2818.14,2538.27 2841.72,2581.11 2865.31,2554.88 2888.89,2468.57 2912.47,2365.67 2936.05,2322.26 2959.63,2344.7 2983.22,2441.32 3006.8,2552.67 3030.38,2581.69 3053.96,2542.8 "/>
+<path clip-path="url(#clip920)" d="M3158.36 2619.42 L3508.31 2619.42 L3508.31 2269.47 L3158.36 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9254">
+    <rect x="3158" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2619.42 3508.31,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2269.47 3508.31,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2619.42 3158.36,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,2619.42 3508.31,2269.47 "/>
+<polyline clip-path="url(#clip9254)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,2399 3191.84,2514.19 3215.42,2575.71 3239.01,2568.78 3262.59,2499.75 3286.17,2399.37 3309.75,2334.97 3333.33,2331.07 3356.92,2398.97 3380.5,2514.16 3404.08,2575.71 3427.66,2568.79 3451.24,2499.77 3474.83,2399.4 3498.41,2334.98 "/>
+<path clip-path="url(#clip920)" d="M3602.8 2619.42 L3952.76 2619.42 L3952.76 2269.47 L3602.8 2269.47  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9255">
+    <rect x="3602" y="2269" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2619.42 3952.76,2619.42 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2269.47 3952.76,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2619.42 3602.8,2269.47 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,2619.42 3952.76,2269.47 "/>
+<polyline clip-path="url(#clip9255)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,2554.81 3636.29,2578.68 3659.87,2542.89 3683.45,2461.37 3707.03,2373.38 3730.61,2331.12 3754.2,2343.64 3777.78,2424.37 3801.36,2532.97 3824.94,2575.31 3848.52,2560 3872.11,2490.77 3895.69,2396.07 3919.27,2338.46 3942.85,2334.44 "/>
+<path clip-path="url(#clip920)" d="M47.2441 3063.87 L397.2 3063.87 L397.2 2713.91 L47.2441 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9256">
+    <rect x="47" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3063.87 397.2,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,2713.91 397.2,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3063.87 47.2441,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,3063.87 397.2,2713.91 "/>
+<polyline clip-path="url(#clip9256)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,2720.35 80.7305,2733.12 104.312,2834.98 127.894,2960.98 151.476,3046.08 175.058,3057.18 198.64,2967.72 222.222,2838.85 245.804,2744.15 269.386,2716.53 292.968,2787.98 316.55,2913.14 340.132,3019.56 363.714,3063.33 387.296,3016.29 "/>
+<path clip-path="url(#clip920)" d="M491.689 3063.87 L841.645 3063.87 L841.645 2713.91 L491.689 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9257">
+    <rect x="491" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3063.87 841.645,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,2713.91 841.645,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3063.87 491.689,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,3063.87 841.645,2713.91 "/>
+<polyline clip-path="url(#clip9257)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,3043.97 525.175,3059.13 548.757,2983.7 572.339,2859.84 595.921,2751.66 619.503,2713.04 643.085,2765.9 666.667,2879.41 690.249,2997.33 713.831,3059.21 737.413,3041.85 760.994,2943.83 784.576,2817.97 808.158,2730.52 831.74,2719.59 "/>
+<path clip-path="url(#clip920)" d="M936.133 3063.87 L1286.09 3063.87 L1286.09 2713.91 L936.133 2713.91  Z" fill="#e0e0e0" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9258">
+    <rect x="936" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3063.87 1286.09,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,2713.91 1286.09,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3063.87 936.133,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,3063.87 1286.09,2713.91 "/>
+<polyline clip-path="url(#clip9258)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:10; stroke-opacity:1; fill:none" points="946.037,2748.3 969.619,2712.6 993.201,2762.08 1016.78,2868.67 1040.37,2989.66 1063.95,3056.77 1087.53,3047.93 1111.11,2963.39 1134.69,2839.64 1158.28,2739.5 1181.86,2714.39 1205.44,2772.86 1229.02,2884.31 1252.6,3002.21 1276.18,3060.11 "/>
+<path clip-path="url(#clip920)" d="M1380.58 3063.87 L1730.53 3063.87 L1730.53 2713.91 L1380.58 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9259">
+    <rect x="1380" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3063.87 1730.53,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,2713.91 1730.53,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3063.87 1380.58,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,3063.87 1730.53,2713.91 "/>
+<polyline clip-path="url(#clip9259)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,3029.74 1414.06,3063.13 1437.65,3018.36 1461.23,2917.93 1484.81,2792.98 1508.39,2718.46 1531.97,2724.38 1555.56,2797.63 1579.14,2914.39 1602.72,3023.33 1626.3,3063.12 1649.88,3025.4 1673.47,2929.31 1697.05,2804.4 1720.63,2722.88 "/>
+<path clip-path="url(#clip920)" d="M1825.02 3063.87 L2174.98 3063.87 L2174.98 2713.91 L1825.02 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9260">
+    <rect x="1825" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3063.87 2174.98,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,2713.91 2174.98,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3063.87 1825.02,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,3063.87 2174.98,2713.91 "/>
+<polyline clip-path="url(#clip9260)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,2785 1858.51,2716.23 1882.09,2724.78 1905.67,2795.4 1929.25,2908.8 1952.84,3018.31 1976.42,3062.7 2000,3033.48 2023.58,2947.05 2047.16,2825.41 2070.75,2732.9 2094.33,2714.66 2117.91,2768.44 2141.49,2870.69 2165.07,2989.48 "/>
+<path clip-path="url(#clip920)" d="M2269.47 3063.87 L2619.42 3063.87 L2619.42 2713.91 L2269.47 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9261">
+    <rect x="2269" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3063.87 2619.42,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,2713.91 2619.42,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3063.87 2269.47,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,3063.87 2619.42,2713.91 "/>
+<polyline clip-path="url(#clip9261)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,2947.21 2302.95,3038.71 2326.53,3063.22 2350.12,3017.26 2373.7,2922.72 2397.28,2803.4 2420.86,2724.05 2444.44,2717.19 2468.03,2775.29 2491.61,2878.13 2515.19,2992.29 2538.77,3055.98 2562.35,3052.64 2585.94,2986.15 2609.52,2876.2 "/>
+<path clip-path="url(#clip920)" d="M2713.91 3063.87 L3063.87 3063.87 L3063.87 2713.91 L2713.91 2713.91  Z" fill="#e0e0e0" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9262">
+    <rect x="2713" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3063.87 3063.87,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,2713.91 3063.87,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3063.87 2713.91,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,3063.87 3063.87,2713.91 "/>
+<polyline clip-path="url(#clip9262)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:10; stroke-opacity:1; fill:none" points="2723.82,2896.19 2747.4,2784.87 2770.98,2718.49 2794.56,2720.37 2818.14,2781.48 2841.72,2884.92 2865.31,2992.21 2888.89,3054.92 2912.47,3054.95 2936.05,2992.01 2959.63,2887.1 2983.22,2777.21 3006.8,2715.99 3030.38,2723.44 3053.96,2788.15 "/>
+<path clip-path="url(#clip920)" d="M3158.36 3063.87 L3508.31 3063.87 L3508.31 2713.91 L3158.36 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9263">
+    <rect x="3158" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3063.87 3508.31,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,2713.91 3508.31,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3063.87 3158.36,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,3063.87 3508.31,2713.91 "/>
+<polyline clip-path="url(#clip9263)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,3032.53 3191.84,3064.54 3215.42,3024.13 3239.01,2936.93 3262.59,2834.23 3286.17,2743.24 3309.75,2713.92 3333.33,2755.12 3356.92,2846.09 3380.5,2948.89 3404.08,3032.53 3427.66,3064.54 3451.24,3024.13 3474.83,2936.94 3498.41,2834.24 "/>
+<path clip-path="url(#clip920)" d="M3602.8 3063.87 L3952.76 3063.87 L3952.76 2713.91 L3602.8 2713.91  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9264">
+    <rect x="3602" y="2713" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3063.87 3952.76,3063.87 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,2713.91 3952.76,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3063.87 3602.8,2713.91 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,3063.87 3952.76,2713.91 "/>
+<polyline clip-path="url(#clip9264)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,2715.03 3636.29,2741.5 3659.87,2825.68 3683.45,2914.58 3707.03,3006.79 3730.61,3062.21 3754.2,3042.54 3777.78,2969.01 3801.36,2880.01 3824.94,2774.08 3848.52,2714.4 3872.11,2728.17 3895.69,2801.96 3919.27,2893 3942.85,2991.9 "/>
+<path clip-path="url(#clip920)" d="M47.2441 3508.31 L397.2 3508.31 L397.2 3158.36 L47.2441 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9265">
+    <rect x="47" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3508.31 397.2,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3158.36 397.2,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3508.31 47.2441,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,3508.31 397.2,3158.36 "/>
+<polyline clip-path="url(#clip9265)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,3388.99 80.7305,3276.38 104.312,3158.65 127.894,3135.13 151.476,3176.62 175.058,3232.26 198.64,3314.34 222.222,3446.89 245.804,3526.86 269.386,3518.67 292.968,3464.88 316.55,3388.99 340.132,3276.38 363.714,3158.65 387.296,3135.13 "/>
+<path clip-path="url(#clip920)" d="M491.689 3508.31 L841.645 3508.31 L841.645 3158.36 L491.689 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9266">
+    <rect x="491" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3508.31 841.645,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3158.36 841.645,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3508.31 491.689,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,3508.31 841.645,3158.36 "/>
+<polyline clip-path="url(#clip9266)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,3418.26 525.175,3316.94 548.757,3183.64 572.339,3132.4 595.921,3158.52 619.503,3206.01 643.085,3279.07 666.667,3400.83 690.249,3509.28 713.831,3527.78 737.413,3484.28 760.994,3418.28 784.576,3316.96 808.158,3183.65 831.74,3132.4 "/>
+<path clip-path="url(#clip920)" d="M936.133 3508.31 L1286.09 3508.31 L1286.09 3158.36 L936.133 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9267">
+    <rect x="936" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3508.31 1286.09,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3158.36 1286.09,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3508.31 936.133,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,3508.31 1286.09,3158.36 "/>
+<polyline clip-path="url(#clip9267)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,3528.19 969.619,3487.88 993.201,3422.38 1016.78,3319.55 1040.37,3187.02 1063.95,3132.36 1087.53,3153.42 1111.11,3198.03 1134.69,3270.33 1158.28,3388.43 1181.86,3501.62 1205.44,3529.28 1229.02,3492.05 1252.6,3428.89 1276.18,3328.88 "/>
+<path clip-path="url(#clip920)" d="M1380.58 3508.31 L1730.53 3508.31 L1730.53 3158.36 L1380.58 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9268">
+    <rect x="1380" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3508.31 1730.53,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3158.36 1730.53,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3508.31 1380.58,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,3508.31 1730.53,3158.36 "/>
+<polyline clip-path="url(#clip9268)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,3442.93 1414.06,3522.25 1437.65,3523.06 1461.23,3478.43 1484.81,3403.99 1508.39,3289.1 1531.97,3170.12 1555.56,3132.13 1579.14,3157.51 1602.72,3205.65 1626.3,3285.38 1649.88,3407.67 1673.47,3509.46 1697.05,3528.42 1720.63,3489.8 "/>
+<path clip-path="url(#clip920)" d="M1825.02 3508.31 L2174.98 3508.31 L2174.98 3158.36 L1825.02 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9269">
+    <rect x="1825" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3508.31 2174.98,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3158.36 2174.98,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3508.31 1825.02,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,3508.31 2174.98,3158.36 "/>
+<polyline clip-path="url(#clip9269)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,3251.17 1858.51,3360.95 1882.09,3480.09 1905.67,3529.96 1929.25,3508.27 1952.84,3454.17 1976.42,3362.28 2000,3232.21 2023.58,3143.67 2047.16,3135.84 2070.75,3167.95 2094.33,3225.31 2117.91,3319.68 2141.49,3442.54 2165.07,3521.25 "/>
+<path clip-path="url(#clip920)" d="M2269.47 3508.31 L2619.42 3508.31 L2619.42 3158.36 L2269.47 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9270">
+    <rect x="2269" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3508.31 2619.42,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3158.36 2619.42,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3508.31 2269.47,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,3508.31 2619.42,3158.36 "/>
+<polyline clip-path="url(#clip9270)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,3155.54 2302.95,3205.16 2326.53,3286.55 2350.12,3405.77 2373.7,3505.79 2397.28,3531.41 2420.86,3496.89 2444.44,3433.52 2468.03,3330.69 2491.61,3202.86 2515.19,3134.14 2538.77,3141.04 2562.35,3179.62 2585.94,3246.02 2609.52,3352.7 "/>
+<path clip-path="url(#clip920)" d="M2713.91 3508.31 L3063.87 3508.31 L3063.87 3158.36 L2713.91 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9271">
+    <rect x="2713" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3508.31 3063.87,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3158.36 3063.87,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3508.31 2713.91,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,3508.31 3063.87,3158.36 "/>
+<polyline clip-path="url(#clip9271)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,3133.07 2747.4,3141.42 2770.98,3182.61 2794.56,3250.26 2818.14,3357.72 2841.72,3474.66 2865.31,3531.87 2888.89,3513.56 2912.47,3462.24 2936.05,3375.6 2959.63,3252.17 2983.22,3156.19 3006.8,3132.14 3030.38,3160.66 3053.96,3215.93 "/>
+<path clip-path="url(#clip920)" d="M3158.36 3508.31 L3508.31 3508.31 L3508.31 3158.36 L3158.36 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9272">
+    <rect x="3158" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3508.31 3508.31,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3158.36 3508.31,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3508.31 3158.36,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,3508.31 3508.31,3158.36 "/>
+<polyline clip-path="url(#clip9272)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,3183.5 3191.84,3131.9 3215.42,3151.69 3239.01,3203.29 3262.59,3275.11 3286.17,3389.98 3309.75,3495.47 3333.33,3536.19 3356.92,3505.98 3380.5,3447.35 3404.08,3357.77 3427.66,3233.19 3451.24,3146.42 3474.83,3132.14 3498.41,3166.91 "/>
+<path clip-path="url(#clip920)" d="M3602.8 3508.31 L3952.76 3508.31 L3952.76 3158.36 L3602.8 3158.36  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9273">
+    <rect x="3602" y="3158" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3508.31 3952.76,3508.31 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3158.36 3952.76,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3508.31 3602.8,3158.36 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,3508.31 3952.76,3158.36 "/>
+<polyline clip-path="url(#clip9273)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,3189.35 3636.29,3131.64 3659.87,3151.97 3683.45,3205.18 3707.03,3272.76 3730.61,3383.58 3754.2,3491.48 3777.78,3539.21 3801.36,3507.78 3824.94,3450.79 3848.52,3370.73 3872.11,3246.13 3895.69,3153.46 3919.27,3130.41 3942.85,3166.87 "/>
+<path clip-path="url(#clip920)" d="M47.2441 3952.76 L397.2 3952.76 L397.2 3602.8 L47.2441 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9274">
+    <rect x="47" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3952.76 397.2,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3602.8 397.2,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="47.2441,3952.76 47.2441,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="397.2,3952.76 397.2,3602.8 "/>
+<polyline clip-path="url(#clip9274)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="57.1485,3901.25 80.7305,3828.59 104.312,3720.15 127.894,3599.52 151.476,3567.54 175.058,3598.7 198.64,3610.78 222.222,3642.34 245.804,3694.17 269.386,3759.41 292.968,3869.57 316.55,3982.34 340.132,3975.37 363.714,3948.32 387.296,3918.25 "/>
+<path clip-path="url(#clip920)" d="M491.689 3952.76 L841.645 3952.76 L841.645 3602.8 L491.689 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9275">
+    <rect x="491" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3952.76 841.645,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3602.8 841.645,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="491.689,3952.76 491.689,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="841.645,3952.76 841.645,3602.8 "/>
+<polyline clip-path="url(#clip9275)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="501.593,3578.4 525.175,3571.99 548.757,3596.05 572.339,3612.84 595.921,3647.89 619.503,3706.94 643.085,3789.87 666.667,3915.24 690.249,3987.71 713.831,3970.94 737.413,3943.52 760.994,3903.12 784.576,3830.28 808.158,3716.38 831.74,3596.27 "/>
+<path clip-path="url(#clip920)" d="M936.133 3952.76 L1286.09 3952.76 L1286.09 3602.8 L936.133 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9276">
+    <rect x="936" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3952.76 1286.09,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3602.8 1286.09,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="936.133,3952.76 936.133,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1286.09,3952.76 1286.09,3602.8 "/>
+<polyline clip-path="url(#clip9276)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="946.037,3592.55 969.619,3613.45 993.201,3651.6 1016.78,3717.42 1040.37,3816.38 1063.95,3944.13 1087.53,3985.37 1111.11,3960.42 1134.69,3931.7 1158.28,3881.13 1181.86,3786.66 1205.44,3655.04 1229.02,3570.29 1252.6,3574.68 1276.18,3594.75 "/>
+<path clip-path="url(#clip920)" d="M1380.58 3952.76 L1730.53 3952.76 L1730.53 3602.8 L1380.58 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9277">
+    <rect x="1380" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3952.76 1730.53,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3602.8 1730.53,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1380.58,3952.76 1380.58,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1730.53,3952.76 1730.53,3602.8 "/>
+<polyline clip-path="url(#clip9277)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1390.48,3848.27 1414.06,3963.22 1437.65,3984.2 1461.23,3954.45 1484.81,3920.35 1508.39,3859.73 1531.97,3749.12 1555.56,3618.32 1579.14,3565.81 1602.72,3580.06 1626.3,3600 1649.88,3631.13 1673.47,3687.72 1697.05,3777.23 1720.63,3901.92 "/>
+<path clip-path="url(#clip920)" d="M1825.02 3952.76 L2174.98 3952.76 L2174.98 3602.8 L1825.02 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9278">
+    <rect x="1825" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3952.76 2174.98,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3602.8 2174.98,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1825.02,3952.76 1825.02,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2174.98,3952.76 2174.98,3602.8 "/>
+<polyline clip-path="url(#clip9278)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="1834.93,3950.05 1858.51,3908.57 1882.09,3832.2 1905.67,3709.96 1929.25,3596.23 1952.84,3565.72 1976.42,3583.29 2000,3605.21 2023.58,3643.75 2047.16,3713.91 2070.75,3822.62 2094.33,3946.17 2117.91,3985.81 2141.49,3960.71 2165.07,3927.09 "/>
+<path clip-path="url(#clip920)" d="M2269.47 3952.76 L2619.42 3952.76 L2619.42 3602.8 L2269.47 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9279">
+    <rect x="2269" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3952.76 2619.42,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3602.8 2619.42,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.47,3952.76 2269.47,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2619.42,3952.76 2619.42,3602.8 "/>
+<polyline clip-path="url(#clip9279)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2279.37,3686.55 2302.95,3586.1 2326.53,3565.47 2350.12,3584.89 2373.7,3609.45 2397.28,3654.33 2420.86,3736.5 2444.44,3853.75 2468.03,3959.84 2491.61,3987.75 2515.19,3956.41 2538.77,3918.29 2562.35,3849.92 2585.94,3731.41 2609.52,3611.51 "/>
+<path clip-path="url(#clip920)" d="M2713.91 3952.76 L3063.87 3952.76 L3063.87 3602.8 L2713.91 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9280">
+    <rect x="2713" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3952.76 3063.87,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3602.8 3063.87,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2713.91,3952.76 2713.91,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3063.87,3952.76 3063.87,3602.8 "/>
+<polyline clip-path="url(#clip9280)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="2723.82,3579.36 2747.4,3602.82 2770.98,3641.25 2794.56,3719.56 2818.14,3834.72 2841.72,3947.72 2865.31,3989.89 2888.89,3960.52 2912.47,3922.06 2936.05,3856.77 2959.63,3737.97 2983.22,3619.13 3006.8,3564.92 3030.38,3579.36 3053.96,3602.82 "/>
+<path clip-path="url(#clip920)" d="M3158.36 3952.76 L3508.31 3952.76 L3508.31 3602.8 L3158.36 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip9281">
+    <rect x="3158" y="3602" width="351" height="351"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3952.76 3508.31,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3602.8 3508.31,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3158.36,3952.76 3158.36,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3508.31,3952.76 3508.31,3602.8 "/>
+<polyline clip-path="url(#clip9281)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3168.26,3610.03 3191.84,3651.17 3215.42,3742.52 3239.01,3857.65 3262.59,3957.46 3286.17,3993.01 3309.75,3956.74 3333.33,3915.13 3356.92,3847.21 3380.5,3719.54 3404.08,3610.67 3427.66,3564.42 3451.24,3583.67 3474.83,3610.03 3498.41,3651.17 "/>
+<path clip-path="url(#clip920)" d="M3602.8 3952.76 L3952.76 3952.76 L3952.76 3602.8 L3602.8 3602.8  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3952.76 3952.76,3952.76 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3602.8 3952.76,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3602.8,3952.76 3602.8,3602.8 "/>
+<polyline clip-path="url(#clip920)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3952.76,3952.76 3952.76,3602.8 "/>
+<polyline clip-path="url(#clip921)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4.8; stroke-opacity:1; fill:none" points="3612.7,3811.14 3636.29,3923.33 3659.87,3985.37 3683.45,3976.38 3707.03,3931.86 3730.61,3867.66 3754.2,3764.07 3777.78,3638.22 3801.36,3566.26 3824.94,3588.07 3848.52,3621.12 3872.11,3653.51 3895.69,3750.85 3919.27,3860.25 3942.85,3955.56 "/>
+</svg>
